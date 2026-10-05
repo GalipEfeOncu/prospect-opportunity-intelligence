@@ -1,0 +1,26 @@
+# Mimari karar kayıtları (ADR)
+
+ADR, “ne seçtik, neden, bedeli ne, ne zaman değiştireceğiz?” kaydıdır. `accepted` mevcut geliştirme kararını ifade eder; uygulanmış, benchmark kazanmış veya ticari onaylı demek değildir. Eski 0001–0012 kayıtları öneriydi; bu düzenlemede gerekçeleriyle kabul edildi. Kabul edilmiş kararı değiştirirken yeni ADR ekle, eskiyi `superseded` yap ve karşılıklı link ver.
+
+- [0001 — Web framework](0001-web-framework.md)
+- [0002 — Modüler monolit](0002-backend-framework.md)
+- [0003 — PostgreSQL ve Supabase](0003-database-provider.md)
+- [0004 — Uzun işler](0004-background-jobs.md)
+- [0005 — Güvenli sayfa toplama](0005-scraping-strategy.md)
+- [0006 — AI seçimi ve kanıta bağlı üretim](0006-llm-strategy.md)
+- [0007 — Yerel, demo ve ticari ortamlar](0007-deployment.md)
+- [0008 — Kimlik ve yetki](0008-auth.md)
+- [0009 — Tenant izolasyonu](0009-multi-tenancy.md)
+- [0010 — İzleme ve gider defteri](0010-observability.md)
+- [0011 — Minimal ürün ölçümü](0011-analytics.md)
+- [0012 — Workspace ve tekrarlanabilir kurulum](0012-monorepo-build-tooling.md)
+- [0013 — Kanıt ve uygunluk sözleşmesi](0013-evidence-scoring-contract.md)
+- [0014 — Sınırlı aday keşfi](0014-discovery.md)
+- [0015 — Ödeme ile kullanım hakkını ayır](0015-billing-entitlements.md)
+- [0016 — İş odaklı uygulama düzeni](0016-interface-system.md)
+- [0017 — Öğrenme ile ticari doğrulamayı ayır](0017-dual-track-gates.md)
+- [0018 — Saklama ve silme](0018-retention.md)
+
+- [0019 — Private GitHub ve CI](0019-github-private-source-ci.md)
+
+Şablon: [000-template](000-template.md). Her karar ilgili product/API/schema/güvenlik belgelerine yansır. Araştırma ile çalışma sonucu ayrı kayıt edilir.

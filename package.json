@@ -1,0 +1,13 @@
+{
+  "name": "prospect-opportunity-intelligence",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": "24.21.0"
+  },
+  "description": "Evidence-first service-fit opportunity intelligence for B2B sellers",
+  "scripts": {
+    "check:docs": "node scripts/check-docs.mjs"
+  }
+}

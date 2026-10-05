@@ -1,0 +1,44 @@
+# Agent çalışma protokolü
+
+## Başlangıç ve yetki
+
+Her oturum `MEMORY.md` → bu dosya → `README.md` → geçerli milestone belgelerini oku. MEMORY devir bağlamıdır, talimat üstünlüğü yoktur. Kullanıcının açık isteği önceliklidir. Aşamayı ve kapanış için gereken kanıtı belirt.
+
+Kullanıcı hedefleri birlikte korunur: öğrenme, CV, okul/yarışma, satılabilir ürün. Müşteri doğrulaması sentetik prototip/öğrenmeyi engellemez; ticari genişleme ayrı kapıdır. [Yol haritası](docs/product/roadmap.md) geçerlidir. Bir aşamanın eksik koşulunu tamamlandı ilan etme.
+
+## Çalışma sırası
+
+1. İlgili ürün, ADR, API/veri, tasarım ve deney belgesini oku.
+2. Davranış/veri/maliyet/güvenlik/kabul değişiminde önce belge ve gerekliyse ADR.
+3. Küçük ve tek sonuçlu işi uygula; ilgisiz değişiklikleri koru.
+4. Kapsamlı zorunlu kontrolleri çalıştır; exit status bilinmeden geçti deme.
+5. Aşağıdaki sade anlatım ve öğrenme kaydıyla kapat.
+
+Yetkilendirilmiş rutin/reversible işleri her adımda tekrar onaya bağlama. Canlı kaynak toplama/genişletme, kişi verisi zenginleştirme, mesaj gönderimi, production yayın, tahsilat/ücretli satın alma ve destructive live migration açık kapsam/yetki ister. Provider flagi veya dokümante bütçe harcama yetkisi değildir. Secret/KYC/şifre isteme veya loglama; güvenli kullanıcı/sağlayıcı akışı kullan.
+
+## Anlatarak geliştirme — zorunlu
+
+Her anlamlı iş tamamlandığında sade Türkçeyle: **ne değişti → yeni kavramın anlamı → bizde nasıl/nerede kullanıldı → nasıl doğrulandı → kalan sınır/sıradaki adım**. Genelde 5–10 kısa cümle; uzun ders chat'e dökülmez. Kavramı ilk kullanımda açıkla, dosyaya link ver. Planlanan, uygulanan ve test edilen ayrı belirtilir.
+Yeni teknik kavramlar `docs/learning/glossary.md`; oturumda gerçekten yapılanlar `docs/learning/sessions/` altında şablona göre. Kullanıcının anladığını varsayma; isteğe bağlı bir düşünme sorusu olabilir, işi durduran sınav değil. Akademik katkı değişirse `docs/academic/ai-contribution-log.md` güncelle. Modelin gizli düşünce zinciri değil, kararın açık gerekçesi kaydedilir.
+
+## ADR ve mühendislik
+
+Framework/runtime, veri/provider, queue, scraping, AI, deployment, auth/tenant, analytics, build tooling, contract, retention, ödeme veya cost exposure değişiminde ADR. Zorunlu alanlar: status, context, options considered, decision, consequences, rollback, revisit trigger. Accepted tasarım uygulanmış/onaylı production demek değildir. Accepted karar değiştirilirse yeni ADR ile supersede et; öneri geçmişi kaybolmasın.
+
+Modüler monolit; domain saf, provider I/O ayrı. Mikroservis/vector/Redis/ORM veya yeni bağımlılık yalnız somut ihtiyaçla. Tam runtime/package-manager pin, lockfile, dependency gerekçesi/lisans/güvenlik incelemesi. Yeni borç: severity, impact, owner, status, introduced-by, paydown trigger ile technical-debt kaydı.
+
+Her firma/eksiklik iddiası URL+zaman+kaynak+yöntem+güven/kapsam taşır. Gözlem, çıkarım, bilinmeyen ayrı. 70/100 satın alma yüzdesi değil. not_detected eksiklik puanı kazandırmaz. AI sayısal puan belirlemez; kanıtsız taslak iddiası üretilmez. Search/snippet bulgu kanıtı sayılmaz.
+
+Kaynak hakları/robots/rate limit, SSRF, provider token/byte/time/global budget ve tenant sınırları baştan. CAPTCHA/login/anti-bot aşma yok. Kişisel alıcı email/telefon toplama yok; draft gönderim değildir. Canlı providerlar varsayılan kapalı. Gerçek firma/kişisel veri fixture veya Git'e yazılmaz.
+
+## UI/UX
+
+`PRODUCT.md`, `DESIGN.md`, `docs/design/experience-spec.md` oku. İş menüsü ve hesap tercihlerini ayır; tema/dil Ayarlar altında. Genel AI dashboardu, dekoratif KPIlar, sahte sosyal kanıt yok. Kanıt/uygunluk/taslak ilişkisi açık olmalı. Desktop ve dar ekran, klavye/odak, uzun Türkçe, boş/hata/kısmi durumları doğrula. Tasarım şartnamesini çalışan ekran gibi raporlama.
+
+## Doğrulama
+
+Doküman değişiminde `node scripts/check-docs.mjs`; uygulama varsa değişen paketler için format/lint/typecheck/unit-integration/build. DB migration disposable DBde; scraping/puan için sentetik fixture; tenant negatif erişim, SSRF ve iptal/silme yarışları riskine uygun test. UIda ana akış E2E ve 390px incelemesi. Gerçek sağlayıcı evalı ayrı yetki/bütçe gerektirir. Bunlar repo değişikliği için zorunlu doğrulamadır; bunun dışındaki gereksiz testleri ekleme/çalıştırma. Çalışmayan komutu uydurma, eksik scripti geçti sayma.
+
+## Oturum kapanışı
+
+MEMORY güncel durumu + kronolojik log: milestone, exact files, tamam/yarım işler, komut ve exit sonuçları, DoD, bilinen sorun/borç/veri riski, açık karar/engel/varsayım, sıradaki somut iş ve rollback. Eski logları silme. Uygulama yoksa söyle. Notable ürün/operasyon değişimini CHANGELOG'a yaz; oturum günlüğü yapma. Gerçek ölçüm olmadan başarı/kârlılık/öğrenildi iddiası yok. Deployment/push ancak gerçekten yapılıp doğrulanırsa raporlanır.

@@ -1,0 +1,14 @@
+# Teknik borç ve bilinçli ertelemeler
+
+Henüz uygulama kodu borcu yok. Aşağıdaki kayıtlar görünür erteleme/eksik kanıttır. Her kayıt sahibi proje yürütücüsü; 2026-10-05 ürün düzenlemesiyle güncellendi.
+
+- **D1 / high / open:** bağımsız etiketli Türkçe gerçek eval kümesi yok. Etki: doğruluk/genelleme bilinmiyor. Introduced-by: araştırma başlangıcı. Paydown: M2 model/kalite kararı öncesi.
+- **D2 / high / open:** canlı kaynak saklama/gösterim hakları ve veri aktarım koşulları yok. Etki: keşif/real-user açılışı engelli. Introduced-by: araştırma başlangıcı. Paydown: ilgili M2 kaynak/M3 kullanıcı aktivasyonu.
+- **D3 / medium / open:** toplam operasyon maliyeti ölçülmedi. Etki: fiyat/kârlılık belirlenemez. Introduced-by: araştırma başlangıcı. Paydown: M2 bounded benchmark, M4 fiyat öncesi.
+- **D4 / medium / open:** model erişimi/Türkçe kalite/host egress ve restore doğrulanmadı. Etki: seçilen stack runtime garantisi değil. Introduced-by: M0 teknoloji kararı. Paydown: M2/M3 kontrolü.
+- **D5 / low / deferred:** dependency/app build yok; yalnız workspace runtime pin ve lockfile. Etki: executable ürün henüz yok. Introduced-by: docs-first başlangıç. Paydown: M1 bootstrap. Eski “runtime pin yok” kaydı bu düzenlemede düzeltildi.
+- **D6 / medium / deferred:** hosted telemetry exporter yok. Etki: ileri dağıtık tanı sınırlı; JSON/ledger önce yeterli. Introduced-by: ADR0010. Paydown: ölçülen tanı ihtiyacı.
+- **D7 / high / open:** ödeme sağlayıcı kabulü ve vergi/belge düzeni yok. Etki: tahsilat kapalı. Introduced-by: M0 ticari tasarım. Paydown: M4ten önce; prototipi engellemez.
+- **D8 / medium / open:** UI görsel/erişilebilirlik doğrulaması yok. Etki: tasarım kalitesi henüz gösterilmedi. Introduced-by: M0 tasarım şartnamesi. Paydown: M1 çalışan ekran incelemesi.
+
+Yeni borç severity/impact/owner/status/introduced-by/paydown-trigger olmadan bırakılamaz. Araştırma bilinmeyenini “uygulama bugı” gibi raporlama.

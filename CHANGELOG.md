@@ -1,0 +1,23 @@
+# Changelog
+
+Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
+
+## 2026-10-05 — GitHub hazırlığı
+
+- Private kaynak deposu kararı, GitHub Actions belge kontrolü ve PR şablonu eklendi.
+- Actions sürümleri commit SHA ile sabitlendi; aylık Dependabot güncelleme önerisi yapılandırıldı.
+- Web uygulaması ile kaynak kodu görünürlüğünün farklı olduğu belgelendi.
+
+## 2026-10-05 — Ürün ve öğrenme yönü
+
+- Teklif→keşif→kanıtlı uygunluk→kişiselleştirilmiş taslak ilk sürüm; pazar karşılaştırması sonraki aşama.
+- Sentetik öğrenme demosu ile ticari yayın kapıları ayrıldı, tek hizmet ailesi seçildi.
+- ADR/API/veri/kaynak/AI/kota/ödeme/UI sözleşmeleri birlikte güncellendi.
+- Sade agent açıklaması, öğrenme, akademik deney/sunum ve AI katkı düzeni eklendi.
+- Uygulama, canlı veri veya ödeme devreye alınmadı.
+
+## 2026-10-05 — Research starter created
+
+- Reframed Prospect around evidence-backed service-fit opportunities for Turkish B2B freelancers and small agencies.
+- Added market/stack research, proposed architecture ADRs, validation gates, privacy/security and operating standards.
+- No application behavior is implemented; product thesis remains unvalidated.

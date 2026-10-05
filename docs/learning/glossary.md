@@ -1,0 +1,28 @@
+# Kısa teknik sözlük
+
+- **ADR:** Teknik kararın gerekçesi. “Neden PostgreSQL?” sorusunun kayıtlı cevabı.
+- **Modüler monolit:** Tek ürün/kod tabanı içinde sorumlulukları ayrılmış parçalar. Mikroservis yönetmeden düzen sağlar.
+- **API:** Ekranın sunucudan bir iş/veri istemesi için tanımlı kapı. Örneğin araştırma başlatmak.
+- **Schema/şema:** Verinin hangi alanlardan oluşacağını belirleyen sözleşme; şeklin doğru olması içeriğin doğru olduğunu kanıtlamaz.
+- **Migration:** Veri tabanı yapısına sürümlü değişiklik; herkesin aynı yapıyı kurmasını sağlar.
+- **Scraping:** Sayfayı programla okuyup gerekli bilgiyi çıkarmak. Herkese açık olmak sınırsız kullanım izni değildir.
+- **Crawler:** Hangi sayfaları hangi sırayla okuyacağını yöneten gezgin. Bizimki sınırlı ve izin kontrollü.
+- **SSRF:** Kullanıcının verdiği URL aracılığıyla sunucuyu iç ağ/özel adreslere istek attırma saldırısı. Bağlanılan adresi denetleriz.
+- **Queue/worker:** Uzun işi sıraya koyan yapı / işi arka planda yapan yürütücü. Kullanıcı ekranı bekleyerek donmaz.
+- **Idempotency:** Aynı istek tekrar geldiğinde aynı işin iki kez oluşmaması. Çift tıklama çift tüketim yapmaz.
+- **Outbox:** İş başlatma niyetinin DB işlemiyle birlikte kaydı; kuyruk geçici bozulunca iş kaybolmaz.
+- **Tenant/RLS:** Tenant müşterinin çalışma alanı; RLS veritabanının hangi satırı kimin okuyacağını sınırlar.
+- **Structured output:** AIdan belirlenen JSON biçiminde sonuç istemek. Uydurma bilgiye tek başına engel olmaz.
+- **Provenance/kanıt izi:** Bir bilginin hangi kaynaktan ne zaman ve nasıl çıkarıldığını bilmek.
+- **Rubric:** Puanlamada kullanılan açık kurallar. Aynı olgular aynı sürümde aynı puanı verir.
+- **Fixture:** Deneyde kullanılan kontrollü örnek. Bizde gerçek müşteri yerine sentetik sayfalar.
+- **Precision@10:** İlk 10 adaydan kaçının insan değerlendirmesine göre uygun olduğu. Satış oranı değildir.
+- **Ablation:** Bir parçayı çıkarıp etkisini ölçmek; örneğin AI olmadan kalite ne oluyor?
+- **Webhook:** Ödeme gibi olayları sağlayıcının sunucumuza bildirmesi. İmzası doğrulanmadan güvenmeyiz.
+- **Entitlement:** Kullanıcının ürün içinde sahip olduğu kullanım hakkı; ödeme şirketinden bağımsız tutulur.
+- **Merchant of Record:** Müşteriye satışta sözleşmesel satıcı rolünü üstlenen ödeme modeli. Kendi ülkemizdeki gelir/vergi yükümlülüğümüzün otomatik bittiği anlamına gelmez.
+- **Repo:** Dosyaların ve değişiklik geçmişinin tutulduğu proje deposu.
+- **Commit / push:** Commit yerelde kayıtlı değişiklik paketi; push bu kayıtları GitHub'a aktarır.
+- **Branch / PR:** Branch ayrı çalışma dalı; PR değişikliği ana dala almadan inceleme talebi.
+- **CI:** Her değişiklikte otomatik kontrollerin çalışması. Bizde şimdilik belge denetimi; uygulama yayını değildir.
+- **SaaS:** Kullanıcının tarayıcıdan hizmet olarak kullandığı yazılım; kullanım hakkı plan/kotayla yönetilebilir.
