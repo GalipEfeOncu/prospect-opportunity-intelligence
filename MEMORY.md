@@ -10,12 +10,12 @@
 - **Accepted product direction:** offer → bounded company discovery → evidence → explainable fit score → selected-company personalized email drafts. Later: sampled market-to-service opportunity comparisons. Fit score is not purchase probability. No sending/contact enrichment.
 - **First family:** appointment-based businesses, online request intake / WhatsApp routing. Engineering starting choice, not validated demand. Internal reminder/CRM use, budgets and lost revenue cannot be inferred from sites.
 - **Critical gate change:** M1 synthetic learning/demo does not wait for concierge sales validation. M2 live sources/models, M3 real-user pilot and M4 payments/production each have separate evidence and authorization gates. Broad databases remain excluded.
-- **Last session:** user authorized whole-project alignment. Reworked product, 18 ADRs, API/data/security/cost/payment plans, UI/UX specification, agent teaching protocol, academic/learning folders and phase prompts. Archived initial market snapshot instead of treating old gates/prices as current.
+- **Last session:** private GitHub repo created and initial foundation pushed; document CI succeeded. ADR0019, PR/Actions configuration and short learning record added. Branch protection unavailable on current private-repo plan (HTTP 403); D9 records limitation. Prior product alignment remains unchanged.
 - **DoD:** foundation reorganization complete; whole product, UI, source/model benchmark, legal/payment eligibility and customer validation incomplete. Never claim implementation from an accepted ADR.
-- **Code state:** application source, migrations, UI, app tests and deployment do not exist. GitHub document CI is configured; remote execution pending. Only documentation, workspace manifests and a dependency-free document-check script. Node 24.21.0 / pnpm 12.9.1 pinned, pnpm lock generated (includes package-manager metadata); app dependencies not installed.
+- **Code state:** application source, migrations, UI, app tests and deployment do not exist. GitHub document CI is configured and passed on initial push. Only documentation, workspace manifests and a dependency-free document-check script. Node 24.21.0 / pnpm 12.9.1 pinned, pnpm lock generated (includes package-manager metadata); app dependencies not installed.
 - **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. GPT-6 Luna initial model candidate, Gemini 3.5 Flash-Lite comparator; no benchmark winner. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
 - **Verification:** document checker and JS syntax passed; lock generation/frozen lock verification passed. No application tests/build or visual QA possible yet. Detailed evidence and exact file list: `docs/engineering/reviews/2026-10-05-foundation.md`.
-- **Git:** private remote created at https://github.com/GalipEfeOncu/prospect-opportunity-intelligence; origin configured. Initial commit/push and remote CI verification in progress; see newest session log and docs/operations/github-workflow.md.
+- **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence, origin/main tracks main. Initial commit e7aab9356501a67a6023973a7546b2f7afa34bd8 pushed and remote equality verified. Repository checks run 37328136364 succeeded. Completion evidence is being saved in a follow-up documentation commit; verify its own HEAD/run before final report. Dependabot major-update PRs #1/#2 remain open, not reviewed/merged.
 
 ## Known issues, debt and risks
 
@@ -24,7 +24,7 @@
 - Company-fit scoring and thresholds experimental; equivalent existing solutions/counterevidence exclude high-fit gap claims. Customer selection is not sale.
 - No company: seller/product/payout approval and Turkish tax/document obligations unresolved. Official iyzico docs distinguish individual payment links from company-required POS; do not promise subscription eligibility. GİB pages did not yield readable content, so no exemption conclusion was made.
 - UI tokens/navigation are specifications only, not tested screens. User expressly wants settings separate from core tasks and a non-generic professional layout.
-- All accepted ADRs are development decisions, not production/provider acceptance. Review debt D1–D8 and risk R1–R10 before live gates.
+- All accepted ADRs are development decisions, not production/provider acceptance. Review debt D1–D9 and risk R1–R10 before live gates.
 - No known runtime regression because no application exists. Source/tenant/SSRF/cost/deletion/retention remain major future implementation risks.
 
 ## Pending decisions
@@ -41,7 +41,7 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 
 ## Rollback
 
-Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; no Git commit baseline exists. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
+Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; the initial Git commit e7aab93 now provides the aligned foundation baseline. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
 
 ## Session log
 
@@ -185,3 +185,13 @@ Before changes, original files were backed up to `/tmp/prospect-before-alignment
 - Partial: commit/push, remote CI and branch protection availability must be verified next. No app tests/build/deploy possible. No new runtime debt; protection limitations, if any, must be recorded.
 - DoD pending remote sync/CI result. Source stays private; no public showcase, paid upgrade, customer collection or deployment authorized by this step.
 - Rollback: revert setup commits/configuration, retain private visibility and prior files; do not delete repo or expose source. Next: verify initial push and CI, record result, then return to M1 B1 on subsequent implementation work.
+
+### 2026-10-05 — GitHub verification and closeout
+
+- Initial `git add . && git diff --cached --check && git commit -m "chore: establish Prospect foundation and private GitHub workflow" && git push -u origin main`: exit 0, 99 files in e7aab93. `git rev-parse HEAD` and `git ls-remote origin refs/heads/main` both e7aab9356501a67a6023973a7546b2f7afa34bd8; clean worktree before closeout docs.
+- `node scripts/check-docs.mjs`: exit 0, 85 Markdown / 132 local links / 19 ADRs before closeout. `node --check scripts/check-docs.mjs` and staged whitespace check exit 0.
+- `gh run view 37328136364 --repo GalipEfeOncu/prospect-opportunity-intelligence --json name,event,conclusion,headSha,jobs,url`: exit 0, Repository checks / push / success, every check step passed on initial commit. Dependabot run 37328144135 also success; major-update proposals #1/#2 left open for review.
+- GitHub settings GET verified private/main, squash-only, delete merged branch, issues on, wiki/projects off; Actions enabled, default read and cannot approve PRs. `gh api repos/GalipEfeOncu/prospect-opportunity-intelligence/branches/main/protection`: exit 1 / HTTP 403, requires Pro or public. No upgrade or public switch; D9 recorded, not a failed app test.
+- Closeout files: MEMORY.md, docs/operations/github-workflow.md, docs/engineering/technical-debt.md, docs/learning/sessions/2026-10-05-github.md. These preserve exact outcomes and limitation. Subsequent evidence-only commit will be checked and pushed, with its final remote state reported in chat.
+- DoD: requested private repository, initial sync, verified document CI and web/SaaS explanation complete. Enforced main protection unavailable (documented limitation); M1 app not started, no application tests/build/deployment. No customer data, provider spending, live scraping or public showcase added. Unknown merchant/source/model gates remain.
+- Next exact work: M1 B1 on a codex/ branch when implementation resumes; before accepting major Dependabot updates inspect compatibility and CI. Protection revisited before external collaborator/M3. Rollback setup through Git revert and explicit setting edits; retain private visibility. No database or runtime state to restore.

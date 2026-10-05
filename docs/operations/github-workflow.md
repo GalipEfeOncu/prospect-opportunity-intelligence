@@ -18,4 +18,13 @@ Karar: [ADR0019](../architecture/adr/0019-github-private-source-ci.md). Hedef de
 
 ## Doğrulanan hesap durumu
 
-Kurulum devam ediyor; repo ayarları ve CI sonucu tamamlandığında aşağıya kaydedilecek. Plan yükseltme, ücretli güvenlik ürünü, public yayın veya canlı uygulama deploymentı bu kapsamda yok.
+2026-10-05 GitHub API ve uzak Git kontrolü:
+
+- Repo private, varsayılan dal main; origin SSH adresi ayarlı. İlk 99 dosya e7aab9356501a67a6023973a7546b2f7afa34bd8 commitinde aktarıldı; yerel HEAD ile uzak main eşitliği doğrulandı.
+- Issues açık; Wiki/Projects kapalı. Yalnız squash merge, birleşen dalı otomatik silme açık.
+- Actions açık; varsayılan token yetkisi read, workflowların PR onayı vermesi kapalı. Workflow içindeki actionlar tam SHA ile sabit; hesap genelinde SHA zorunluluğu iddia edilmiyor.
+- [İlk push için Repository checks](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/actions/runs/37328136364) success. Node kurulumu, JS sözdizimi ve Document checks adımları geçti. Bu uygulama testi değildir.
+- Branch protection GET isteği HTTP 403 döndürdü: bu private repo için GitHub Pro veya public görünürlük istiyor. Main koruması etkin değil; PR/CI akışı şimdilik ekip kuralı. Plan yükseltilmedi, görünürlük değiştirilmedi. Erteleme: D9.
+- Dependabot ilk çalışmasını başarıyla yaptı; checkout v7.0.1 ve setup-node v7.0.0 önerileri #2 ve #1 olarak açık. Major sürüm değerlendirmesi yapılmadan otomatik birleştirme yok; mevcut v6 pinli workflow çalıştı. Bu öneriler runtime uygulama bağımlılığı değildir.
+
+Ücretli güvenlik ürünü, public yayın, canlı uygulama deploymentı veya ücretli Actions bütçesi açılmadı. Sonraki commitlerin sonucu GitHub Actions ekranında kendi HEAD değeriyle kontrol edilir.

@@ -11,4 +11,6 @@ Henüz uygulama kodu borcu yok. Aşağıdaki kayıtlar görünür erteleme/eksik
 - **D7 / high / open:** ödeme sağlayıcı kabulü ve vergi/belge düzeni yok. Etki: tahsilat kapalı. Introduced-by: M0 ticari tasarım. Paydown: M4ten önce; prototipi engellemez.
 - **D8 / medium / open:** UI görsel/erişilebilirlik doğrulaması yok. Etki: tasarım kalitesi henüz gösterilmedi. Introduced-by: M0 tasarım şartnamesi. Paydown: M1 çalışan ekran incelemesi.
 
+- **D9 / medium / deferred:** private repoda main branch protection plan nedeniyle kullanılamıyor (API HTTP 403, 2026-10-05). Etki: PR/CI zorunluluğu teknik olarak dayatılamaz. Owner: proje yürütücüsü. Introduced-by: ADR0019 GitHub kurulumu. Paydown trigger: ilk dış katkıcı veya M3 öncesi plan/koruma kararı; o zamana kadar PR ve CI sonucu elle kontrol edilir.
+
 Yeni borç severity/impact/owner/status/introduced-by/paydown-trigger olmadan bırakılamaz. Araştırma bilinmeyenini “uygulama bugı” gibi raporlama.
