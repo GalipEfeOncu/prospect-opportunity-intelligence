@@ -18,6 +18,8 @@
 - **Fixture:** Deneyde kullanılan kontrollü örnek. Bizde gerçek müşteri yerine sentetik sayfalar.
 - **Precision@10:** İlk 10 adaydan kaçının insan değerlendirmesine göre uygun olduğu. Satış oranı değildir.
 - **Ablation:** Bir parçayı çıkarıp etkisini ölçmek; örneğin AI olmadan kalite ne oluyor?
+- **Baseline / temel karşılaştırma:** Önerilen yöntemin faydasını kıyasladığımız basit yöntem; bizde sektör/bölge eşlemesi. Karşılaştırmayı kolay kazanmak için yapay biçimde zayıflatılmaz.
+- **Araştırma boşluğu:** İlgili çalışmaların henüz yeterince cevaplamadığı belirli soru. Bir ürün özelliğinin piyasada farklı görünmesi tek başına bilimsel boşluk değildir.
 - **Webhook:** Ödeme gibi olayları sağlayıcının sunucumuza bildirmesi. İmzası doğrulanmadan güvenmeyiz.
 - **Entitlement:** Kullanıcının ürün içinde sahip olduğu kullanım hakkı; ödeme şirketinden bağımsız tutulur.
 - **Merchant of Record:** Müşteriye satışta sözleşmesel satıcı rolünü üstlenen ödeme modeli. Kendi ülkemizdeki gelir/vergi yükümlülüğümüzün otomatik bittiği anlamına gelmez.
@@ -26,3 +28,7 @@
 - **Branch / PR:** Branch ayrı çalışma dalı; PR değişikliği ana dala almadan inceleme talebi.
 - **CI:** Her değişiklikte otomatik kontrollerin çalışması. Bizde şimdilik belge denetimi; uygulama yayını değildir.
 - **SaaS:** Kullanıcının tarayıcıdan hizmet olarak kullandığı yazılım; kullanım hakkı plan/kotayla yönetilebilir.
+- **Adapter / port:** Port beklenen işin sözleşmesi, adapter onu yapan bağlantıdır. Aynı araştırma akışı demoda yerel veri, canlıda izinli arama sağlayıcısı kullanabilir.
+- **Çalışma profili:** Uygulamanın hangi bağlantılarla açıldığı; bizde yerel demo veya canlı ortam. Ürün kodunun ikinci kopyası değildir.
+- **Deterministik:** Aynı veri ve aynı kuralların aynı sonucu üretmesi; açıklanabilir puanlamanın temeli.
+- **Demo / MVP:** Demo akışı göstermek içindir; örnek verili olabilir. MVP gerçek kullanıcıya dar bir kapsamda değer sunup varsayımı sınayan ilk kullanılabilir üründür. Demo tek başına pazar doğrulaması değildir.

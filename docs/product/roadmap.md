@@ -10,7 +10,7 @@ Bitiş: belge bağlantıları ve tutarlılık kontrolü, açık kararların sahi
 ## M1 — Sentetik uçtan uca demo
 
 Teklif → simüle keşif → kanıt/puan → seçim → taslak → silme. Kilitli bağımlılıklar, yerel DB, sentetik fixture adaptörleri, profesyonel uygulama kabuğu. Gerçek ödeme/AI/tarama kapalı.
-Bitiş: MVP AC1, AC3–AC10 için ilgili demo kontrolleri; erişilebilir temel ekranlar, ilk test/build sonuçları, kullanıcının akışı anlatabileceği ders notu. Canlı kaynak doğrulaması burada aranmaz.
+Bitiş: kurulum sonrası internet kapalı yeniden başlatma ve ana akış, sıfır harici provider çağrısı; MVP AC1, AC3–AC10 için ilgili demo kontrolleri; erişilebilir temel ekranlar, ilk test/build sonuçları, kullanıcının akışı anlatabileceği ders notu. Canlı kaynak doğrulaması burada aranmaz.
 
 ## M2 — Sınırlı gerçek analiz ve teknik deney
 

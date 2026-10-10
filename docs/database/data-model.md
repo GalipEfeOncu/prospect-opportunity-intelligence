@@ -30,3 +30,7 @@ Silme tombstone ve generation invalidation önce, child data sonra; log/vendor/b
 ## Migration
 
 Expand → backfill → switch → contract. Tenant testleri ve disposable local DB replay zorunlu. Destructive production işlem için yedek + restore kanıtı + açık yetki. Başlangıç indexleri tenant/time, run/status ve unique kısıtları; fazlası query planıyla. Vector alan yok.
+
+## Demo/live veri kökeni — 2026-10-07 tasarım eki
+
+[ADR0021](../architecture/adr/0021-zero-provider-cost-demo.md) kapsamında run `execution_profile: demo|live`, `data_origin: synthetic|live` taşır; sunucu profil kaynağıdır, istemci değiştiremez. Taslak `generation_method: template|llm|fixture` ve yalnız gerçek model çağrısında model sürümü taşır. Get/list/export bu ayrımı kaybetmez. Demo için ayrı yerel DB, live için ayrı DB; sentetik kayıtlar ticari veri setine aktarılmaz. Bu alanlar henüz uygulanmadı/migrate edilmedi.

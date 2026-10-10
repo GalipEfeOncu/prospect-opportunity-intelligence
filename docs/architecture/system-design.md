@@ -39,9 +39,13 @@ flowchart LR
 
 ## Stack ve seçim sınırı
 
-Next.js/TypeScript; Tailwind + seçili shadcn/ui; Supabase PostgreSQL/Auth ve SQL migration; Trigger.dev Node görevleri; Crawlee/Cheerio HTTP; kontrollü Playwright fallback. Model başlangıç adayı GPT-6 Luna, karşılaştırma Gemini 3.5 Flash-Lite. Brave keşif adayı kaynak hakları nedeniyle henüz canlı onaylı değil. Checkout adayı Lemon Squeezy; önce ücretsiz entitlement.
+Next.js/TypeScript; Tailwind + seçili shadcn/ui; Supabase PostgreSQL/Auth ve SQL migration; Trigger.dev Node görevleri; Crawlee/Cheerio HTTP; kontrollü Playwright fallback. AI politikası [ADR0020](adr/0020-ai-policy-no-gemini.md): Gemini kapsam dışı; M1de şablon/fixture, canlı başlangıç adayı GPT-6 Luna; kurallar-only temel yönteme karşı değerlendirilir. Brave keşif adayı kaynak hakları nedeniyle henüz canlı onaylı değil. Checkout adayı Lemon Squeezy; önce ücretsiz entitlement.
 
 Sürümler runtime/package manager hariç bağımlılık eklenen M1de tam pinlenecek. ORM, Redis, vector DB, LangChain, mikroservis ve genel agent browser eklenmeyecek; ihtiyaç ölçülürse ADR gerekir. Bileşen/SDK tercihleri bağımlılık gerekçesine yazılır.
+
+## Çalışma profilleri
+
+[ADR0021](adr/0021-zero-provider-cost-demo.md) ve [demo/live sözleşmesi](execution-profiles.md): aynı domain/API/SQL; yerel ücretsiz demo adaptörleri veya ayrı ticari providerlar. M1 kurulum sonrası dış internet/API anahtarı olmadan çalışmalı; sunum gerçek puan/DB/UI davranışı, sentetik veri ve şablon taslak içerir. Profile geçişi provider doğrulamasının yerine geçmez.
 
 ## Öğrenme ve yayın
 

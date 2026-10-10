@@ -4,7 +4,7 @@ Durum: başlangıç geliştirme politikası; uygulama yok, harcama yetkisi deği
 
 ## Demo ve deneme
 
-- M1 demo: live provider flagleri kapalı; gerçek API harcaması 0.
+- M1 demo: live provider flagleri kapalı; gerçek API harcaması 0 hedefi. Yerel DB/Auth/görev/şablon ile ilk kurulum sonrası internet olmadan; dış hesap/kredi kartı/ücretsiz trial kotası gerekmemeli (ADR0021). Henüz uygulama testi yapılmadı.
 - M3 önerilen deneme: hesap başına toplam 10 tamamlanmış firma analizi, 3 başarılı taslak; deneme kendiliğinden yenilenmez. Ticari kullanıcı davranışıyla revize edilir.
 - Ücretli kota ve fiyat M4te maliyet/ödeme isteğine göre; sınırsız plan/overage/otomatik top-up yok.
 

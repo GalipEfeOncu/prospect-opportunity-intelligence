@@ -14,6 +14,10 @@ Tarayıcıda kullanılan, masaüstü ve mobil ekrana uyarlanan bir **web uygulam
 
 Kaynak deposu **private** tutulur; ürünün ileride herkese açık satılması buna engel değildir. Tarayıcıya gönderilen arayüz kodu kullanıcı tarafından incelenebilir; API anahtarları ve yetki/kota kontrolleri sunucuda kalır. CV için ayrıca seçilmiş çıktılar içeren public tanıtım deposu düşünülebilir; henüz oluşturulmadı. [GitHub çalışma düzeni](docs/operations/github-workflow.md) ve [karar kaydı](docs/architecture/adr/0019-github-private-source-ci.md).
 
+## Ücretsiz sunum ve ticari sürüm
+
+Aynı ürünün iki çalışma profili tasarlandı: bilgisayarda API/abonelik gerektirmeyen sentetik demo ve ileride gerçek sağlayıcılarla ticari kullanım. Demo ilk kurulumdan sonra internetsiz çalışmalı; puan/DB/UI gerçek, firma verileri örnek ve taslaklar şablondur. Gemini kullanılmayacak. [Profil tasarımı](docs/architecture/execution-profiles.md), [ders ve bitirme kapsamı](docs/academic/course-and-capstone.md). Bunlar henüz çalışan özellikler değil.
+
 ## Başlangıç
 
 1. [MEMORY](MEMORY.md): son durum ve sıradaki iş.

@@ -2,6 +2,13 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-10-07 — Ücretsiz demo ve AI politikası
+
+- Gemini entegrasyon/karşılaştırma/fallback kapsamından çıkarıldı; AI değerlendirmesi kurallar-only temel yöntemle karşılaştırılacak.
+- Yerel, kurulum sonrası internetsiz ve sağlayıcı kullanım ücreti gerektirmeyen demo kabulü tanımlandı; ticari sürümle domain/API/SQL ortak.
+- Eski AI/ortam kararları ADR0020/0021 ile supersede edildi; akademik mimari dersi ve bitirme teslim kapsamları ayrıldı.
+- Uygulama veya canlı sağlayıcı devreye alınmadı.
+
 ## 2026-10-05 — GitHub hazırlığı
 
 - Private kaynak deposu kararı, GitHub Actions belge kontrolü ve PR şablonu eklendi.

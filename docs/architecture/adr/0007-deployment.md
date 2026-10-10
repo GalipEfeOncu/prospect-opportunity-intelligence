@@ -1,6 +1,7 @@
 # ADR 0007: Yerel, demo ve ticari ortamlar
 
-- Status: accepted
+- Status: superseded
+- Superseded by: [0021](0021-zero-provider-cost-demo.md) — 2026-10-07; aşağıdaki karar tarihsel kayıttır, güncel uygulama talimatı değildir.
 - Date: 2026-10-05
 - Owner: proje yürütücüsü
 - Scope: geliştirme tasarımı; production/sağlayıcı hesabı onayı değildir.

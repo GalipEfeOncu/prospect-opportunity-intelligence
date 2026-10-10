@@ -10,10 +10,10 @@
 - **Accepted product direction:** offer → bounded company discovery → evidence → explainable fit score → selected-company personalized email drafts. Later: sampled market-to-service opportunity comparisons. Fit score is not purchase probability. No sending/contact enrichment.
 - **First family:** appointment-based businesses, online request intake / WhatsApp routing. Engineering starting choice, not validated demand. Internal reminder/CRM use, budgets and lost revenue cannot be inferred from sites.
 - **Critical gate change:** M1 synthetic learning/demo does not wait for concierge sales validation. M2 live sources/models, M3 real-user pilot and M4 payments/production each have separate evidence and authorization gates. Broad databases remain excluded.
-- **Last session:** private GitHub repo created and initial foundation pushed; document CI succeeded. ADR0019, PR/Actions configuration and short learning record added. Branch protection unavailable on current private-repo plan (HTTP 403); D9 records limitation. Prior product alignment remains unchanged.
+- **Last session:** 2026-10-07 user rejected Gemini and required a free presentation mode with a path to paid production. ADR0020/0021 supersede 0006/0007; current architecture/API/schema/evaluation/backlog updated. Academic course versus capstone scope documented; user studies Software Engineering at Fırat University and asks about project quality, not institutional reuse permission. No app implementation.
 - **DoD:** foundation reorganization complete; whole product, UI, source/model benchmark, legal/payment eligibility and customer validation incomplete. Never claim implementation from an accepted ADR.
 - **Code state:** application source, migrations, UI, app tests and deployment do not exist. GitHub document CI is configured and passed on initial push. Only documentation, workspace manifests and a dependency-free document-check script. Node 24.21.0 / pnpm 12.9.1 pinned, pnpm lock generated (includes package-manager metadata); app dependencies not installed.
-- **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. GPT-6 Luna initial model candidate, Gemini 3.5 Flash-Lite comparator; no benchmark winner. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
+- **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. Gemini excluded by explicit user instruction (ADR0020); GPT-6 Luna remains a live candidate against rules-only baseline, no benchmark winner. ADR0021 requires local provider-free demo after initial setup: same domain/API/SQL, local DB/Auth/jobs, synthetic HTML and template drafts; no cloud trial dependency. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
 - **Verification:** document checker and JS syntax passed; lock generation/frozen lock verification passed. No application tests/build or visual QA possible yet. Detailed evidence and exact file list: `docs/engineering/reviews/2026-10-05-foundation.md`.
 - **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence, origin/main tracks main. Initial commit e7aab9356501a67a6023973a7546b2f7afa34bd8 pushed and remote equality verified. Repository checks run 37328136364 succeeded. Completion evidence is being saved in a follow-up documentation commit; verify its own HEAD/run before final report. Dependabot major-update PRs #1/#2 remain open, not reviewed/merged.
 
@@ -23,18 +23,21 @@
 - Model/API account access, Turkish quality, end-to-end latency and total cost unknown. Vendor token prices are not total product economics. `store:false` is not zero provider retention.
 - Company-fit scoring and thresholds experimental; equivalent existing solutions/counterevidence exclude high-fit gap claims. Customer selection is not sale.
 - No company: seller/product/payout approval and Turkish tax/document obligations unresolved. Official iyzico docs distinguish individual payment links from company-required POS; do not promise subscription eligibility. GİB pages did not yield readable content, so no exemption conclusion was made.
+- Free local/offline mode is a requirement, not a verified runtime. Local resource needs and no-egress restart/E2E must be proven in M1 (D10). No local LLM selected; free draft path is a labeled evidence template.
 - UI tokens/navigation are specifications only, not tested screens. User expressly wants settings separate from core tasks and a non-generic professional layout.
-- All accepted ADRs are development decisions, not production/provider acceptance. Review debt D1–D9 and risk R1–R10 before live gates.
+- All accepted ADRs are development decisions, not production/provider acceptance. Review debt D1–D10 and risk R1–R10 before live gates.
 - No known runtime regression because no application exists. Source/tenant/SSRF/cost/deletion/retention remain major future implementation risks.
 
 ## Pending decisions
+
+- 2026-10-09: 2209-A için akademik değerlendirme hazırlandı: `docs/academic/2209-a-assessment-2026-10-09.md`. Tam SaaS yerine kanıtlı hizmet sıralaması araştırması önerildi, henüz benimsenmedi. 2026 resmî öğrenci/danışman kapanışı 11 Kasım 17.30; uygunluk kişisel düzeyde doğrulanmadı. Literatür, izinli veri/bağımsız etiketleyici ve danışman desteği başvuru fizibilitesinin açık parçaları. M1/ürün/ADR değişmedi.
 
 See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D-04 merchant approval, D-05 tax/bookkeeping, D-06 real-user processing/transfer, D-07 visual verification, D-08 institution/competition AI policy, D-09 price. None prevents synthetic M1 work.
 
 ## Next exact actions
 
 1. Read `docs/START-HERE.md`, `docs/product/implementation-backlog.md`, `agent-prompts/phase-5-bootstrap.md`, PRODUCT/DESIGN and relevant ADRs.
-2. B1: executable Next/TypeScript foundation with exact dependency pins, local DB instructions, actual lint/typecheck/build/CI scripts and fixture-only config; record licenses/advisories and checks.
+2. B1: executable Next/TypeScript foundation with exact dependency pins, local DB instructions, actual lint/typecheck/build/CI scripts and fixture-only config; satisfy ADR0020/0021 no-Gemini and free local profile. Check local container resources; record licenses/advisories and checks.
 3. B2–B6: domain fixtures, tenant/transaction boundaries, app shell/offer/research, synthetic results/evidence and draft/delete flow. Follow current UI and contract docs.
 4. After every meaningful task explain in simple Turkish: what changed, concept definition, how/where used, how checked, remaining limit; write a short learning session and factual AI contribution entry.
 5. Before live adapter/provider spend/customer data/production/payment follow relevant gate and explicit authorization. Do not recreate the original research phase or ask for already-granted routine decisions.
@@ -195,3 +198,81 @@ Before changes, original files were backed up to `/tmp/prospect-before-alignment
 - Closeout files: MEMORY.md, docs/operations/github-workflow.md, docs/engineering/technical-debt.md, docs/learning/sessions/2026-10-05-github.md. These preserve exact outcomes and limitation. Subsequent evidence-only commit will be checked and pushed, with its final remote state reported in chat.
 - DoD: requested private repository, initial sync, verified document CI and web/SaaS explanation complete. Enforced main protection unavailable (documented limitation); M1 app not started, no application tests/build/deployment. No customer data, provider spending, live scraping or public showcase added. Unknown merchant/source/model gates remain.
 - Next exact work: M1 B1 on a codex/ branch when implementation resumes; before accepting major Dependabot updates inspect compatibility and CI. Protection revisited before external collaborator/M3. Rollback setup through Git revert and explicit setting edits; retain private visibility. No database or runtime state to restore.
+
+### 2026-10-06 — Beginner project walkthrough
+
+- Scope: user requested a short plain-Turkish explanation of the project, chosen structure/tools and how to proceed. No implementation or vendor change requested.
+- Read current MEMORY, AGENTS, README, roadmap/backlog, START-HERE, architecture, relevant ADRs and quotas. Global memory search found older research-first notes; current repository gates take precedence (synthetic M1 does not wait for customer validation).
+- Verified `git status --short --branch` (exit 0): main tracking origin/main, clean before this note; `rg --files apps packages` (exit 0): only manifests/README boundaries, no application source. Remote settings/CI and current vendor availability were not rechecked in this explanatory session.
+- Completed: explanation prepared for product flow, evidence versus purchase probability, tool responsibilities, code/document boundaries and M1-first learning sequence. No claim user has learned the concepts. M0 remains document-complete; M1 unstarted. Closing M1 still needs runnable synthetic flow, scoped checks and narrow-screen evidence.
+- Exact files touched: MEMORY.md only, this session log. No product/architecture/security/cost changes, new debt or runtime regressions. Existing source/model/payment uncertainties remain; no data collected or paid services enabled.
+- Validation: `node scripts/check-docs.mjs` and `git diff --check` run after this note; results reported in chat. No app tests/build (no app). No commit/push/deployment in this session; note stays local.
+- Next: M1 B1 foundation and then B2–B7 in small checked steps. User first reads START-HERE, follows the demo and learns each changed part; commercial validation remains a separate later gate. Rollback: remove only this appended entry if needed; no runtime state affected.
+
+### 2026-10-06 — Discovery, Apify, model and skill discussion
+
+- User asked how company discovery can be fast/cheap, whether Apify fits, which model/API to use and whether area-specific skills make sense. Read current handoff/protocol/README/roadmap, discovery/source constraints and official vendor/skill sources. Applied openai-docs and find-skills for research; no installs or live provider calls.
+- Current milestone remains M1 next, not implemented. Explained bounded discovery versus all firms, source rights, HTTP-first filtering, deduplication, evidence-only AI and selected-only drafts. Existing Luna/Gemini candidates retained, no production quality/cost/availability claim. Apify investigated as an optional source/runtime, not approved Maps database.
+- Files touched: docs/learning/sessions/2026-10-06-discovery-ai-skills.md (new, dated sources and proposed routing); MEMORY.md (append only; earlier local walkthrough entry preserved). No accepted ADR/AGENTS/stack/retention change; skill routing remains a proposal.
+- Read commands and GitHub metadata checks exit 0; git status before edits showed only pre-existing local MEMORY.md change. Web: Apify single skill-directory page returned internal error twice; official raw SKILL.md and GitHub repo metadata succeeded, individual install count unknown. Registry search found current project summary, but checkout remains authoritative.
+- Completed: research/teaching response and durable learning note. Validation commands after write: node scripts/check-docs.mjs and git diff --check, results in chat. No app tests/build (no source), no commit/push/deploy, spend, secret entry, collection or skill installation.
+- Risks/debt unchanged: source storage/display/export rights, model Turkish quality/latency, payment eligibility still open. Popular skill counts are discovery signals, not security proof. Next: adopt reviewed per-area skill routing if requested, then M1 B1; live comparisons only within source/budget gates. Rollback: remove new note and this session entry only, preserving previous local work. DoD for discussion complete; product milestones unchanged.
+
+### 2026-10-07 — No-Gemini, provider-free demo and academic quality
+
+- User explicitly excludes Gemini, requests a free presentation path alongside paid commercial architecture, asks whether quality suits architecture course and capstone. Clarified Fırat University Software Engineering; reuse is not their concern. No university regulations were inferred or verified; quality assessment scoped accordingly.
+- Read MEMORY→AGENTS→README/current roadmap and relevant ADR/contracts/testing/academic docs. Official Supabase local development and Next self-hosting pages read 2026-10-07; local free/offline capability is vendor documentation, project runtime not verified.
+- Completed: ADR0020 supersedes 0006 (no Gemini integration/eval/fallback, rules-only vs live AI); ADR0021 supersedes 0007 (local no-provider-fee demo after initial downloads, shared domain/API/SQL, strict demo/live separation). Updated active references, API/schema provenance, quotas, backlog/offline acceptance, academic evaluation v2, course/capstone and learning notes. Historical references preserved with explicit supersession notices.
+- New debt D10: local hardware/startup/offline E2E not measured, due M1 B1/B7. M0 design remains complete, M1 not implemented. Draft template is not real AI; synthetic examples are not real market results. Production gates and paid model access/quality/source rights remain unresolved.
+- Pre-existing local MEMORY change and untracked 2026-10-06 learning note preserved; latter gained only a current-policy notice. No source/dependency/migration installed; no provider call/spend/collection/publish/commit/push. No known runtime regression; source still absent.
+- Verification: `node scripts/check-docs.mjs` exit 0 (91 Markdown files, 163 local links, 21 ADRs); `git diff --check` exit 0 before this closing entry, rerun afterwards. `rg` inspected Gemini references; active policy now excludes it, retained positive references are explicitly historical. No app tests/build/offline proof yet. DoD: requested design revision and quality advice complete; free-running product and academic experiments remain future work.
+- Next exact action: M1 B1 implement local foundation to execution-profiles acceptance, then B2–B7; architecture course can use current requirements/ADR rationale before product completion. Capstone adds implemented system and measured baseline comparison; multiple AI vendors/payments/customers are not prerequisites to the engineering evaluation.
+- Rollback: reverse this bounded document change if explicitly requested, preserving prior local notes and history; do not silently reinstate Gemini. No runtime/database state to undo.
+- Exact files touched this session (repository-relative):
+  - `CHANGELOG.md`
+  - `MEMORY.md`
+  - `README.md`
+  - `agent-prompts/phase-5-bootstrap.md`
+  - `docs/academic/README.md`
+  - `docs/academic/ai-contribution-log.md`
+  - `docs/academic/course-and-capstone.md`
+  - `docs/academic/evaluation-protocol.md`
+  - `docs/api/contract.md`
+  - `docs/architecture/adr/0006-llm-strategy.md`
+  - `docs/architecture/adr/0007-deployment.md`
+  - `docs/architecture/adr/0020-ai-policy-no-gemini.md`
+  - `docs/architecture/adr/0021-zero-provider-cost-demo.md`
+  - `docs/architecture/adr/README.md`
+  - `docs/architecture/execution-profiles.md`
+  - `docs/architecture/system-design.md`
+  - `docs/commercial/quotas.md`
+  - `docs/database/data-model.md`
+  - `docs/engineering/technical-debt.md`
+  - `docs/learning/glossary.md`
+  - `docs/learning/sessions/2026-10-06-discovery-ai-skills.md`
+  - `docs/learning/sessions/2026-10-07-free-demo-academic.md`
+  - `docs/operations/deployment-backups.md`
+  - `docs/product/decisions.md`
+  - `docs/product/implementation-backlog.md`
+  - `docs/product/mvp.md`
+  - `docs/product/roadmap.md`
+  - `docs/research/implementation-decisions-2026-10-05.md`
+  - `docs/testing/strategy.md`
+
+### 2026-10-07 — Bounded data reuse explanation
+
+- User asked whether company data is fetched repeatedly or stored, balancing request cost and unlimited accumulation. Read current handoff/protocol/README/roadmap, ADR0018, database, quotas and privacy. M1 remains next; closing evidence unchanged (working offline synthetic E2E and scoped checks).
+- Clarified accepted design: PostgreSQL, tenant-scoped research, minimal permitted facts/provenance, no default raw HTML, 90-day analysis/evidence/draft retention, 30-day evidence freshness and 14-day ops logs as engineering assumptions, subject to shorter source terms. Freshness is not retention and a read is not a new observation.
+- Proposed only: source-authorized per-workspace cache/reuse, exact relevant context/version keys, selective refresh and bounded storage admission. No global shared company database, new cache TTL, billing change or silent refresh authorized/adopted. New search-cache/storage-cap behavior needs a follow-up ADR and contract tests if implemented.
+- Exact files touched this session: docs/learning/sessions/2026-10-07-data-reuse.md (new); MEMORY.md (append only). All earlier local edits preserved. No dependency/code/migration/provider/real data/spend/commit/push/deploy.
+- Validation: required `node scripts/check-docs.mjs` and `git diff --check` run after note; results reported in chat. No app tests/build because app source absent. No runtime regression/new implementation debt; current data rights/cost/eval unknowns remain.
+- DoD: conceptual answer complete; cache behavior is not implemented or benchmarked. Next implementation remains M1 B1; if promoting reuse details to accepted architecture, specify query/fact/draft boundaries, quotas, deletion and tenant denial tests first. Rollback: remove this note and appended entry only.
+
+### 2026-10-09 — TÜBİTAK 2209-A suitability assessment
+
+- Milestone: M0 advisory assessment; M1 implementation still absent. User requested whole-project understanding, 2209-A suitability/risk and whether a new project is preferable. Read handoff/protocol/README, product/design/roadmap/scoring/workflows, architecture/profiles/relevant ADRs, API/schema, source/privacy/risk/debt/testing and academic/evaluation documents. Relevant global memory used only for continuity; current repo verified directly.
+- Official live sources read: 2026 program page, 2026 call PDF, application-content note and GenAI guide. Student/advisor deadline 2026-11-11 17:30; institutional e-signature 2026-11-16–23; 12 months and 12,000 TL maximum; scientific quality/method/management/impact weights 35/25/20/20. Earlier guessed 2025 PDF URL returned 404; corrected via official program's current 2026 links. No external-source collection, account access, outreach or provider spend.
+- Completed: evidence-bounded advisory report, narrower ranking research proposal, learning concepts/session and AI contribution entry. Not completed/not attempted: scientific literature review, advisor approval, eligibility verification, data permissions/labels, application submission, code or benchmark. Proposed scope did not change accepted product/protocol/ADR. No acceptance percentage or newness claim.
+- Exact files touched: `docs/academic/2209-a-assessment-2026-10-09.md` (new); `docs/academic/README.md`; `docs/academic/ai-contribution-log.md`; `docs/learning/glossary.md`; `docs/learning/sessions/2026-10-09-2209-a-assessment.md` (new); `MEMORY.md`. Prior unrelated edits preserved; no CHANGELOG change because no product/operational behavior changed.
+- Commands/results: project reads and `rg --files apps packages` exit 0 (README/manifests only); `node scripts/check-docs.mjs` exit 0, PASS 94 Markdown files/169 local links/21 ADRs/runtime pins; `git diff --check` exit 0. Initial combined patch rejected on unmatched glossary context before changes; corrected with separate verified-context patches. No app tests/build because application absent. No commit/push/deployment.
+- DoD: requested advisory assessment delivered; program fit conditional on narrower question and eligibility. Literature contribution, defensible independent labels, sufficient ranking tasks/sample and lawful data access are unresolved research risks, not new runtime debt. Next: advisor discussion plus short literature/data-labeling feasibility; M1 B1 remains implementation next step. Rollback only this session's report/learning files and bounded additions; preserve earlier logs/edits and all runtime/ADR state.

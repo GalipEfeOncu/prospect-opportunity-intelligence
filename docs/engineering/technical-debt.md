@@ -13,4 +13,6 @@ Henüz uygulama kodu borcu yok. Aşağıdaki kayıtlar görünür erteleme/eksik
 
 - **D9 / medium / deferred:** private repoda main branch protection plan nedeniyle kullanılamıyor (API HTTP 403, 2026-10-05). Etki: PR/CI zorunluluğu teknik olarak dayatılamaz. Owner: proje yürütücüsü. Introduced-by: ADR0019 GitHub kurulumu. Paydown trigger: ilk dış katkıcı veya M3 öncesi plan/koruma kararı; o zamana kadar PR ve CI sonucu elle kontrol edilir.
 
+- **D10 / medium / open:** sunum bilgisayarında yerel stack kaynak ihtiyacı ve internet kapalı tam akış ölçülmedi. Etki: ücretsiz/offline demo kabulü henüz kanıtlanamaz. Owner: proje yürütücüsü. Introduced-by: ADR0021. Paydown trigger: M1 B1 donanım/kurulum kontrolü ve B7 internetsiz prova; ücretli cloud zorunluluğuyla kapatılmaz.
+
 Yeni borç severity/impact/owner/status/introduced-by/paydown-trigger olmadan bırakılamaz. Araştırma bilinmeyenini “uygulama bugı” gibi raporlama.

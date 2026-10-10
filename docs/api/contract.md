@@ -24,3 +24,7 @@ Kanıt: `id,url,observed_at,source_kind,extraction_method,confidence_band,status
 ## M4 uzantısı
 
 Hosted checkout ve imzalı provider webhook endpointi billing ADRye göre eklenecek. Browser dönüşü ödeme kanıtı değildir. M5 market-report endpointi henüz yok; uygulanmayan contract varmış gibi sunma.
+
+## Demo/live veri kökeni — 2026-10-07 tasarım eki
+
+[ADR0021](../architecture/adr/0021-zero-provider-cost-demo.md) kapsamında run `execution_profile: demo|live`, `data_origin: synthetic|live` taşır; sunucu profil kaynağıdır, istemci değiştiremez. Taslak `generation_method: template|llm|fixture` ve yalnız gerçek model çağrısında model sürümü taşır. Get/list/export bu ayrımı kaybetmez. Demo için ayrı yerel DB, live için ayrı DB; sentetik kayıtlar ticari veri setine aktarılmaz. Bu alanlar henüz uygulanmadı/migrate edilmedi.
