@@ -2,6 +2,8 @@
 
 Hangi kullanıcı işi değişiyor? Önce / sonra; ilgili iş veya ADR.
 
+Tasarım etkileniyorsa ilgili gereksinim, kullanım senaryosu, UML görünümü ve doğrulama kaydına bağlantı ekle.
+
 ## Doğrulama
 
 Tam komut ve sonucu; çalıştırılmayan kontroller ve nedeni. UI değiştiyse dar ekran sonucu. CI geçti diye canlı sağlayıcı doğrulandı deme.

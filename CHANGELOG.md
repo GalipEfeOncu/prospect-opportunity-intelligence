@@ -2,6 +2,11 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-10 — Mimari tasarım belgeleri ve ADR denetimi
+
+- Firma araştırması için kullanım senaryosu, üç sürümlü UML görünümü ve gereksinimden teste izlenebilirlik dizini eklendi.
+- UML kaynak ve önizleme biçimi ADR 0022'de kaydedildi. ADR dosyası denetimi Windows yol ayırıcılarıyla çalışır.
+
 ## 2026-10-07 — Ücretsiz demo ve AI politikası
 
 - Gemini entegrasyon/karşılaştırma/fallback kapsamından çıkarıldı; AI değerlendirmesi kurallar-only temel yöntemle karşılaştırılacak.

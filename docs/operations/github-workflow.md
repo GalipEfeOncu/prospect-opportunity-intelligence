@@ -7,8 +7,8 @@ Karar: [ADR0019](../architecture/adr/0019-github-private-source-ci.md). Hedef de
 1. main güncelken codex/kisa-konu dalını aç; bir kullanıcı sonucunu çöz.
 2. İlgili belgeleri/ADR'yi güncelle, değişen kapsamın kontrollerini çalıştır.
 3. git diff ve staged dosyaları gözden geçir; secret, gerçek müşteri verisi ve yerel çıktı ekleme.
-4. Commit oluştur ve dalı push et. PR şablonuna sonuç, doğrulama ve sınırları yaz.
-5. CI sonucunu incele; tek geliştirici kendi incelemesini yapabilir, bağımsız insan incelemesi yapıldı denmez. Squash ile main'e birleştir.
+4. Doğrulanan işleri tek amaçlı küçük commit'ler halinde kaydet ve çalışma dalına gönder. İş birden fazla commit sürerse ilk doğrulanan parçayı aynı dala erken gönderebilirsin. Uzak dalın commit'ini kontrol et.
+5. Taslak PR'da sonucu, doğrulamayı ve sınırları yaz. Mimari veya davranış değişikliklerinde ilgili [tasarım ve test belgelerine](../design/README.md) bağlantı ver. CI sonucunu son commit üzerinde incele. İnceleme tamamlandığında PR mevcut squash düzeniyle main'e girer.
 
 İlk aktarım boş main üzerine başlangıç commitidir. GitHub'a push, web uygulamasını internette yayına almak değildir. Şu an deployment workflowu ve çalışan uygulama yok.
 

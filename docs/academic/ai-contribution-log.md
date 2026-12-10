@@ -1,5 +1,11 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-10 — UC-01 tasarım paketi
+
+- İnsan: dersle uyumlu dokümantasyon ve diyagramların hazırlanmasını, araçların araştırılmasını ve değişikliklerin düzenli Git commit'leriyle yayımlanmasını istedi.
+- Agent: kullanım senaryosu, üç UML kaynağı ve önizlemesi, iki tasarım alternatifi, gereksinim-test tablosu ve yerel çizim ADR'sini hazırladı. UML görsellerini sözleşmelerle karşılaştırdı, sözdizimi ve belge kontrolünü çalıştırdı. [Tasarım dizini](../design/README.md)
+- Dersin dönem teslim koşulları ve bağımsız insan incelemesi henüz doğrulanmadı. Uygulama testi veya canlı kaynak deneyi çalıştırılmadı.
+
 ## 2026-12-10 — Ders slaytları ve belge planı
 
 - İnsan: YMH 311 dersinin beş PDF dosyasını sağladı ve Prospect için ders temelli profesyonel yapı ile belge envanteri istedi.

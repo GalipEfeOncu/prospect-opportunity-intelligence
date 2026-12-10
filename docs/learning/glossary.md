@@ -45,3 +45,5 @@
 - **DRY / KISS / YAGNI:** Aynı iş kuralını tek yerde tut, ihtiyacı sade çözümlerle karşıla ve doğrulanmamış özellikleri ertele. Prospect'te puan kuralı çekirdekte tutulur ve ilk demo tek hizmet ailesine odaklanır.
 - **Facade:** Birden çok alt sistemin işini istemciye basit bir girişle sunan desen. Araştırma başlatma işleminin yetki, kota ve iş kaydını tek girişte koordine etmesi tasarım adayıdır.
 - **İzlenebilirlik:** Gereksinimin hangi tasarım kararıyla karşılanacağını ve hangi testle doğrulanacağını takip etme. Örneğin çevrimdışı demo koşulu ADR 0021 ve internet kapalı yeniden başlatma testiyle ilişkilendirilir.
+- **PlantUML ve SVG:** PlantUML metinle yazılan bir modeli diyagrama dönüştürür. SVG yakınlaştırıldığında okunabilirliğini koruyan vektör önizlemesidir. Depoda `.puml` kaynakları ve karşılık gelen `.svg` görselleri birlikte saklanır.
+- **Proje becerisi:** Belirli bir işi tekrar edilebilir biçimde yürütmek için kullanılan kısa yönerge. Prospect becerisi aynı değişikliğin senaryo, ADR, diyagram ve test planındaki karşılığını kontrol eder.

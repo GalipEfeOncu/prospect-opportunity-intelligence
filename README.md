@@ -40,3 +40,4 @@ Live collection, commercial validation, payment and public deployment each have 
 - [System design](./docs/architecture/system-design.md)
 - [Architecture decisions](./docs/architecture/adr/README.md)
 - [Evaluation protocol](./docs/academic/evaluation-protocol.md)
+- [Skills and engineering tools](./docs/engineering/skills-and-tools.md)
