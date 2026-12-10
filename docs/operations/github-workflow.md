@@ -15,7 +15,7 @@ Karar [ADR 0023'te](../architecture/adr/0023-solo-main-workflow.md) kayıtlıdı
 
 SSH bağlantısında GitHub'ın resmî Ed25519 sunucu parmak izi doğrulanır. Depoya özel anahtar kullanıldığında özel anahtar Windows kullanıcı profilinde, açık anahtar GitHub'da bu deponun Deploy Keys bölümünde durur. `main` push'u için anahtarın yazma izni gerekir. Özel anahtarı Git'e ekleme veya paylaşma. GitHub bu depoya SSH üzerinden erişebiliyorsa `origin` SSH adresine alınır. [GitHub parmak izleri](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) · [Depo anahtarları](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys)
 
-2026-12-11 Windows doğrulaması. `origin` artık `git@github.com:GalipEfeOncu/prospect-opportunity-intelligence.git` kullanıyor. Depo yerelindeki `core.sshCommand` Windows OpenSSH'yi ve yalnız bu depo için ayrılan kimliği seçer. `git ls-remote origin refs/heads/main` bağlantıyı ve depo erişimini doğrular. Özel anahtar bu Windows kullanıcısının erişim denetimli profilinde saklanır.
+2026-12-11 Windows doğrulaması. Port 22 ile ilk `main` push'u tamamlandı. Sonraki bağlantı zaman aşımına uğradığı için `origin`, `ssh://git@ssh.github.com:443/GalipEfeOncu/prospect-opportunity-intelligence.git` adresine alındı. Depo yerelindeki `core.sshCommand` Windows OpenSSH'yi ve yalnız bu depo için ayrılan kimliği seçer. `git ls-remote origin refs/heads/main` bağlantıyı ve depo erişimini doğrular. Özel anahtar, erişim izinleri sınırlandırılmış Windows kullanıcı profilinde parola olmadan saklanır. [GitHub 443 üzerinden SSH](https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port)
 
 ## Otomatik kontrol
 
