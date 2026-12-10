@@ -6,6 +6,8 @@ Amaç: sistem geliştirme projesini yöntem, deney ve sınırlılıklarıyla sav
 
 [Mimari dersi ve bitirme kapsamı](course-and-capstone.md): bu dönem karar/alternatif/diyagram savunusu; bitirmede çalışan sistem ve karşılaştırmalı değerlendirme. Kullanıcının sorusu kaliteye yöneliktir; kurum uygunluğu varsayımıyla yeni engel oluşturulmaz.
 
+Ders sunumu için [UC-01 belge ve UML dizini](../design/README.md) ile [gereksinim ve doğrulama tablosu](../testing/research-traceability.md) birlikte okunur.
+
 ## Dosyalar
 
 - [2209-A değerlendirmesi](2209-a-assessment-2026-10-09.md): 2026 koşulları, açık riskler ve önerilen araştırma çekirdeği; kabul veya benimsenmiş kapsam değildir.

@@ -1,6 +1,6 @@
 # Sistem tasarımı
 
-Durum: M0 geliştirme tasarımı; uygulanmadı. [ADR dizini](adr/README.md) kararların gerekçesidir. Tek modüler monolit; uzun görevler ayrı runtime kullanır.
+Durum: M0 geliştirme tasarımı. [ADR dizini](adr/README.md) kararların gerekçesidir. Ürün modüler monolit olarak tasarlandı. Uzun görevler ayrı çalışma ortamı kullanabilir. Araştırmanın [Use Case, Class ve Sequence görünümleri](../design/README.md) bu genel akışı ayrıntılandırır.
 
 ```mermaid
 flowchart LR

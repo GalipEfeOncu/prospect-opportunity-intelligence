@@ -4,7 +4,7 @@
 
 ## Yazılım tasarımı ve mimarisi dersi
 
-2026-12-10 ders incelemesi. Prospect için önerilen çalışma, ajansın **firma araştırması başlatması** etrafında kurulur. Aynı senaryonun kullanıcı hedefi, tasarım modeli, mimari kararı ve doğrulama planı birbirini desteklemeli. Sonuçtaki kanıtı inceleme ve seçilen firmaya taslak hazırlama, sistem sınırını ve kullanıcı değerini gösterecek kadar modellenir. Çalışan uygulama ve dönem sonu teslim rubriği bu incelemede doğrulanmadı.
+2026-12-10 ders incelemesi. Prospect için ders çalışması, ajansın **firma araştırması başlatması** etrafında kurulur. [UC-01 tasarım paketi](../design/README.md) kullanıcı hedefini, tasarım modelini ve mimari kararları doğrulama planıyla birlikte gösterir. Sonuç inceleme ve seçilen firmaya taslak hazırlama, sistem sınırında ayrı kullanıcı hedefleri olarak görünür. Çalışan uygulama ve dönem sonu teslim rubriği henüz doğrulanmadı.
 
 ### Slaytlarla eşleştirme
 
@@ -33,12 +33,12 @@ Mevcut modüler monolit kararı, tek ürün içinde sorumlulukları ayırır. `a
 | Öncelik | Belge | Depodaki durum ve iş |
 | --- | --- | --- |
 | 1 | Problem, kapsam, gereksinimler ve kabul koşulları | [MVP kapsamını](../product/mvp.md) ve [akışları](../product/workflows.md) kaynak al. Ders rehberinde tek araştırma için kullanıcı hedefini, kapsamı ve ilgili kabul koşullarını işaretle. |
-| 2 | Use Case diyagramı ve `UC-01` senaryo metni | [Mevcut akışı](../product/workflows.md) kullan. Önerilen dosya `docs/design/use-cases.md`. Ana aktör ajans kullanıcısıdır. Diyagramda hedef, aktör ve sistem sınırı görünür. Metinde amaç, ön koşullar, tetikleyici, temel ve alternatif akışlar, son koşullar ve kabul bağlantıları bulunur. |
-| 3 | UML Class ve Sequence diyagramları | Önerilen dosyalar `docs/design/class-diagram.md` ve `docs/design/research-sequence.md`. [Veri modeli](../database/data-model.md) ve [API sözleşmesi](../api/contract.md) ortak isimleri ve kuralları besler. Sınıf diyagramı türleri ve sorumlulukları, sıra diyagramı aynı senaryonun çağrı ve yanıt sırasını gösterir. |
+| 2 | Use Case diyagramı ve `UC-01` senaryo metni | [Kullanım senaryosu](../design/use-cases.md) hazır. Diyagram hedefi, aktörü ve sistem sınırını gösterir. Metin temel ve alternatif akışları açıklar. |
+| 3 | UML Class ve Sequence diyagramları | [Class](../design/class-diagram.md) ve [Sequence](../design/research-sequence.md) çizimleri hazır. [Veri modeli](../database/data-model.md) ve [API sözleşmesi](../api/contract.md) ortak isimleri ve kuralları besler. |
 | 4 | Mimari görünüm ve kararlar | [Mimari özeti](../architecture/system-design.md) ve [ADR dizinini](../architecture/adr/README.md) koru. Ders için öncelikli savunu `0002` modüler monolit, `0004` arka plan işi, `0013` kural tabanlı kanıt/puan. `0021` yerel demo tasarımını ve karar değişiminin tarihçesini gösterir. C4 veya ek ER diyagramı ihtiyaç halinde destekleyici görünüm olabilir. |
-| 5 | Tasarım ilkeleri ve desen gerekçesi | Önce/sonra örneklerini sınıf diyagramı belgesinde sakla. Örnekler doğrudan sağlayıcıya bağlı araştırma servisi ve çeşitli katmanlara dağılmış puan kuralı olabilir. Bunlar tasarım alternatifleridir. Ders için örnek verirken gerçek kod geçmişi gibi sunma. |
+| 5 | Tasarım ilkeleri ve desen gerekçesi | İki tasarım alternatifi [sınıf görünümünde](../design/class-diagram.md) yer alır. Örnekler sağlayıcıya doğrudan bağımlılık ve farklı katmanlara dağılmış puan kuralı üzerinedir. |
 | 6 | API, veri, ekran, güvenlik ve borç | [API sözleşmesi](../api/contract.md), [veri modeli](../database/data-model.md), [ekran şartnamesi](../design/experience-spec.md), [tehdit modeli](../security/threat-model.md), [risk kaydı](../engineering/risk-register.md) ve [teknik borç](../engineering/technical-debt.md) kendi konularının kaynağı olarak durur. Ders özetinden ilgili bölümlere bağlantı verilir. |
-| 7 | İzlenebilirlik, doğrulama ve sunum | Gereksinimden tasarım kararına ve teste giden bağlantıları küçük bir tabloda tut. [Test stratejisini](../testing/strategy.md), [rapor iskeletini](report-outline.md) ve [AI katkı kaydını](ai-contribution-log.md) kullan. Kurulum, ekran ve test kanıtı uygulama ortaya çıktığında eklenir. |
+| 7 | İzlenebilirlik, doğrulama ve sunum | [İzlenebilirlik tablosu](../testing/research-traceability.md) gereksinimleri tasarım kararı ve beklenen testle ilişkilendirir. Kurulum, ekran ve test kanıtı uygulama ortaya çıktığında [test stratejisine](../testing/strategy.md) göre kaydedilir. [Rapor iskeleti](report-outline.md) ve [AI katkı kaydı](ai-contribution-log.md) ders çıktısını tamamlar. |
 
 `UC-01` için ilk taslakta kullanıcı teklifi ve hedefi seçer, araştırmayı başlatır ve iş kimliğini alır. Kota doluysa istek reddedilir. Aynı istek anahtarı ve aynı içerik yinelenirse var olan iş döner. Sıra diyagramı, senkron kabul yanıtından sonra yürütülen asenkron keşif ve puanlamayı ayırır. `[kota yeterli]` gibi bir koşul ve `202 + run_id` gibi bir yanıt diyagramda gösterilebilir. Sınıf modelinde `OfferVersion`, `AnalysisRun`, `DiscoveryCandidate`, `Observation`, `OpportunityScore` ve `Draft` ana adaylardır. Bir araştırma tam olarak bir teklif sürümüne bağlanır. Bir araştırmanın aday sayısı sıfır veya daha çok olabilir. Nihai sınıf ve işlem adları tasarım ve uygulamayla birlikte doğrulanır. [API sözleşmesi](../api/contract.md), [veri modeli](../database/data-model.md)
 
@@ -46,15 +46,7 @@ Mevcut modüler monolit kararı, tek ürün içinde sorumlulukları ayırır. `a
 
 ADR kısa ve tek karar odaklı kalmalı. Başlık, tarih, durum ve sahip bilgisine bağlam, kalite gereksinimi, makul seçenekler, seçim gerekçesi ve olumlu/olumsuz sonuçlar eklenir. Depodaki mevcut şablon geri dönüşü ve kararın ne zaman yeniden açılacağını da ister. İlgili gereksinim, diyagram ve varsa doğrulama sonucu bağlantıyla gösterilir. Kabul edilmiş bir karar değiştiğinde yeni numara açılır ve iki kayıt birbirine bağlanır. [ADR şablonu](../architecture/adr/000-template.md), [ADR 0021'in geçmişi](../architecture/adr/0021-zero-provider-cost-demo.md)
 
-İzlenebilirlik, bir gereksinimin tasarımda nerede karşılandığını ve hangi kontrolle doğrulanacağını takip edebilmektir. Aşağıdaki satırlar plan örneğidir. Üçü de uygulama ve test kanıtı bekliyor.
-
-| Kalite hedefi | Bağlı karar | Beklenen doğrulama |
-| --- | --- | --- |
-| Tekrarlanan istekte tek iş ve tek kota rezervasyonu (AC7) | [ADR 0004](../architecture/adr/0004-background-jobs.md) | Aynı anahtar ve içerikle peş peşe veya eşzamanlı iki istek. Tek iş kimliği ve tek rezervasyon kontrol edilir. |
-| İki çalışma alanının verileri birbirine kapalı (AC8) | [ADR 0009](../architecture/adr/0009-multi-tenancy.md) | B çalışma alanı, A'nın araştırma kimliğiyle sonuç ister. API, veri tabanı ve ilgili görev yollarında erişim reddedilir. |
-| İlk kurulumdan sonra internetsiz sunum (AC10) | [ADR 0021](../architecture/adr/0021-zero-provider-cost-demo.md) | Dış internet kapalıyken yeniden başlat ve örnek verili teklif, araştırma, kanıt, taslak ve silme akışını tamamla. Harici çağrı kontrolünü kaydet. |
-
-İlk iş `UC-01` metnini ve ona bağlı üç UML görünümünü taslak olarak hazırlamak, sonra aynı senaryodaki adları ve kuralları ADR/API/veri belgeleriyle doğrulamak. Uygulama başladıktan sonra değişen davranışla birlikte ilgili belge ve test güncellenir. Sunumda her çıktı için tasarlandı, uygulandı veya doğrulandı durumu belirtilir. Laboratuvar örnekleri bu dosyanın planına yön verir. [M0 ve M1 kapanış koşulları](../product/roadmap.md)
+İzlenebilirlik, bir gereksinimin tasarımda nerede karşılandığını ve hangi kontrolle doğrulanacağını takip edebilmektir. Tek kota rezervasyonu, çalışma alanları arasında erişim reddi ve internetsiz sunum için [beklenen kontroller](../testing/research-traceability.md) kaydedildi. Sonraki iş M1 B1 yerel uygulama temelidir. Uygulama ilerledikçe ilgili belge ve doğrulama sonucu güncellenir. [M0 ve M1 kapanış koşulları](../product/roadmap.md)
 
 ## Dördüncü sınıf bitirme projesi
 

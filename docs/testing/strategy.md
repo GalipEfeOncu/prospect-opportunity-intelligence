@@ -6,6 +6,8 @@
 
 Vitest: saf rubric/normalization/schema ve sentetik HTML fixture. PostgreSQL/Supabase disposable integration: RLS, composite FK, idempotency, atomik quota/outbox. Playwright: ana UI yolu ve erişilebilir etkileşim; aynı araç ileride browser fallback için kullanılsa da test/üretim yetkileri ayrıdır. Bağımlılıklar M1de tam pinlenecek, henüz kurulu değil.
 
+[UC-01 izlenebilirlik tablosu](research-traceability.md), ilgili kabul koşullarını tasarıma ve beklenen kontrollere bağlar.
+
 ## Risk temelli zorunlu vakalar
 
 - Aynı normalized input + rubric → aynı skor; eksik/çelişkili/stale kanıt → puan artmaz; duplicate signal sayılmaz; farklı hizmet puanı karşılaştırılmaz.

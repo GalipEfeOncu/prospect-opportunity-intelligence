@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontColor #17212B
+skinparam classBackgroundColor #F5F6F7
+skinparam classBorderColor #526171
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #526171
+skinparam shadowing false
+hide circle
+hide empty methods
+
+class ResearchService <<application>> {
+  + start(input, key): ResearchResponse
+}
+class ResearchWorker <<application>> {
+  + execute(runId): void
+}
+interface SearchProvider {
+  + discover(criteria): CandidateInput[]
+}
+class OfferVersion <<domain>> {
+  - id: OfferVersionId
+  - serviceFamily: string
+}
+class AnalysisRun <<domain>> {
+  - id: RunId
+  - state: RunState
+  - rubricVersion: string
+}
+class DiscoveryCandidate <<domain>> {
+  - id: CandidateId
+  - domain: string
+  - entityMatch: MatchStatus
+}
+class Observation <<domain>> {
+  - id: ObservationId
+  - url: URL
+  - observedAt: Instant
+  - status: ObservationStatus
+}
+class OpportunityScore <<domain>> {
+  - fitScore: number
+  - coverage: number
+}
+class ScoreComponent <<domain>> {
+  - signal: string
+  - points: number
+}
+
+ResearchService ..> AnalysisRun : başlatır
+ResearchWorker ..> AnalysisRun : işler
+ResearchWorker ..> SearchProvider : keşif için kullanır
+AnalysisRun "0..*" --> "1" OfferVersion : sabit sürüme bağlı
+AnalysisRun "1" *-- "0..*" DiscoveryCandidate : adaylar
+DiscoveryCandidate "1" *-- "0..*" Observation : gözlemler
+DiscoveryCandidate "1" *-- "0..1" OpportunityScore : sonuç
+OpportunityScore "1" *-- "0..*" ScoreComponent : katkılar
+ScoreComponent "0..*" --> "1..*" Observation : destekleyen kanıt
+@enduml

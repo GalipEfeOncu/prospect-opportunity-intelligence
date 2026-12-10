@@ -22,6 +22,7 @@ node scripts/check-docs.mjs
 
 - [`docs/product/`](./docs/product/) defines the supported workflow, score and acceptance criteria.
 - [`docs/architecture/`](./docs/architecture/) records the architecture and decisions.
+- [Design index](./docs/design/README.md) contains the research use case, UML views and their links to planned checks.
 - [`docs/academic/`](./docs/academic/) contains evaluation and coursework material.
 
 ## Validation

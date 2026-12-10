@@ -25,5 +25,6 @@ ADR, “ne seçtik, neden, bedeli ne, ne zaman değiştireceğiz?” kaydıdır.
 
 - [0020 — AI sağlayıcı sınırı (0006 yerine)](0020-ai-policy-no-gemini.md)
 - [0021 — Ücretsiz yerel demo ve ticari profil (0007 yerine)](0021-zero-provider-cost-demo.md)
+- [0022 — UML kaynaklarını depoda sürümle](0022-versioned-uml.md)
 
 Şablon: [000-template](000-template.md). Her karar ilgili product/API/schema/güvenlik belgelerine yansır. Araştırma ile çalışma sonucu ayrı kayıt edilir.
