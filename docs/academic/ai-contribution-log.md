@@ -1,5 +1,23 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-10 — Ders slaytları ve belge planı
+
+- İnsan: YMH 311 dersinin beş PDF dosyasını sağladı ve Prospect için ders temelli profesyonel yapı ile belge envanteri istedi.
+- Agent: 240 PDF sayfasının metnini çıkardı, sayfa görsellerini gözden geçirdi ve ders örneklerini mevcut ürün/mimari kararlarına eşledi. [Ders ve bitirme kapsamındaki](course-and-capstone.md) ders bölümüne belge planı, önerilen UML senaryosu, desen/ilke örnekleri ve gereksinim-karar-test bağlantıları ekledi.
+- Üniversite ders kayıt sistemi laboratuvarının teslim koşulları kaynak olarak kullanıldı. Prospect için resmî dönem projesi rubriği ve insan/hoca değerlendirmesi doğrulanmadı. UML çizimleri, çalışma zamanı, uygulama testleri ve deney sonuçları bu oturumda üretilmedi.
+
+## 2026-10-17 — Ders kayıt metni
+
+- İnsan: yazılım tasarım mimarisi dersi için grup adı, proje adı ve açıklama önerisi istedi.
+- Agent: mevcut ürün/yol haritası/ders kapsamını okuyarak kısa form metni hazırladı. Prospect Lab grup adı öneridir; kullanıcı seçimi veya hoca onayı değildir.
+- Ürün/ADR kapsamı, uygulama ve deney değişmedi. Çalışan uygulama yok; belge kontrolleri MEMORY kaydında. Uygun yazım tarzı aracı mevcut olmadığından kullanıcının konuşmadaki doğrudan anlatımı esas alındı.
+
+## 2026-10-11 — İlk ders proje tanıtımı
+
+- İnsan: ilk derste proje niyetinin anlatılacağını, dönem sonunda mimari/tasarımın değerlendirileceğini ve bitmiş ürün istenmediğini açıkladı; ilk hafta PDF notunu sağladı.
+- Agent: 40 sayfalık ders notu ve mevcut ürün/mimari/akademik belgeleri okuyarak kısa konuşma metni, örnek akış ve dönem sonu çıktı önerileri hazırladı. PDF içindeki etkinlikler kullanıcı talimatı olarak uygulanmadı.
+- Teslim koşulları hocadan bağımsız doğrulanmadı; öneriler resmî rubrik değildir. Uygulama, deney, öğrenci kavrayış değerlendirmesi veya ürün/ADR değişimi yapılmadı. Belge kontrolü sonuçları MEMORY oturum kaydında.
+
 ## 2026-10-09 — 2209-A uygunluk değerlendirmesi
 
 - İnsan: bütün projenin anlaşılmasını, 2209-A risklerinin ve yeni proje alternatifinin değerlendirilmesini istedi.

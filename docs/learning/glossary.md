@@ -1,5 +1,8 @@
 # Kısa teknik sözlük
 
+- **Yazılım mimarisi:** Sistemin ana parçaları, ilişkileri ve önemli kararlarının gerekçesi. Bizde arayüz, araştırma işleri, veri tabanı ve dış sağlayıcı sınırları.
+- **Yazılım tasarımı:** Bileşenlerin iç sorumluluklarını ve birlikte çalışma biçimini belirlemek. Bizde kanıt doğrulama, puan hesaplama ve sağlayıcı arayüzlerinin ayrıntıları; mimariyle sınırı kesin değildir.
+
 - **ADR:** Teknik kararın gerekçesi. “Neden PostgreSQL?” sorusunun kayıtlı cevabı.
 - **Modüler monolit:** Tek ürün/kod tabanı içinde sorumlulukları ayrılmış parçalar. Mikroservis yönetmeden düzen sağlar.
 - **API:** Ekranın sunucudan bir iş/veri istemesi için tanımlı kapı. Örneğin araştırma başlatmak.
@@ -32,3 +35,13 @@
 - **Çalışma profili:** Uygulamanın hangi bağlantılarla açıldığı; bizde yerel demo veya canlı ortam. Ürün kodunun ikinci kopyası değildir.
 - **Deterministik:** Aynı veri ve aynı kuralların aynı sonucu üretmesi; açıklanabilir puanlamanın temeli.
 - **Demo / MVP:** Demo akışı göstermek içindir; örnek verili olabilir. MVP gerçek kullanıcıya dar bir kapsamda değer sunup varsayımı sınayan ilk kullanılabilir üründür. Demo tek başına pazar doğrulaması değildir.
+
+- **UML:** Bir sistemin yapı ve davranışını ortak sembollerle anlatan modelleme dili. Ders planımızda Class, Use Case ve Sequence görünümleri var.
+- **Use Case / kullanım senaryosu:** Bir aktörün sistemle gerçekleştirdiği hedef ve bu hedefe ulaşma akışı. Bizde ajans kullanıcısının firma araştırması başlatması.
+- **Class Diagram / sınıf diyagramı:** Sınıfları, arayüzleri, alanları, işlemleri ve ilişkileri gösterir. Çokluk, bir ilişki ucunda kaç nesne bulunabileceğini belirtir. Örneğin bir araştırmanın sıfır veya daha çok adayı olabilir.
+- **Sequence Diagram / sıra diyagramı:** Katılımcıların mesaj ve yanıtlarını zaman sırasıyla gösterir. Bizde araştırma API'sinin kabul yanıtı ve daha sonra çalışan analiz görevi görünür.
+- **Uyum ve bağımlılık (cohesion/coupling):** Uyum bir modülün görevlerinin birbiriyle yakınlığını, bağımlılık modülün başka parçaların ayrıntılarına ne ölçüde bağlı olduğunu anlatır. Puanlama yalnız kendi kurallarına odaklanır ve keşif sağlayıcısını bilmez.
+- **SOLID:** Sorumlulukları, genişletmeyi, sözleşmeye uyumu, arayüzlerin kapsamını ve bağımlılık yönünü ele alan beş tasarım ilkesi. Bağımlılığı tersine çevirme ilkesiyle araştırma akışı sağlayıcı SDK'sı yerine bir arayüz kullanır.
+- **DRY / KISS / YAGNI:** Aynı iş kuralını tek yerde tut, ihtiyacı sade çözümlerle karşıla ve doğrulanmamış özellikleri ertele. Prospect'te puan kuralı çekirdekte tutulur ve ilk demo tek hizmet ailesine odaklanır.
+- **Facade:** Birden çok alt sistemin işini istemciye basit bir girişle sunan desen. Araştırma başlatma işleminin yetki, kota ve iş kaydını tek girişte koordine etmesi tasarım adayıdır.
+- **İzlenebilirlik:** Gereksinimin hangi tasarım kararıyla karşılanacağını ve hangi testle doğrulanacağını takip etme. Örneğin çevrimdışı demo koşulu ADR 0021 ve internet kapalı yeniden başlatma testiyle ilişkilendirilir.

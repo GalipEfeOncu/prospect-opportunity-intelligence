@@ -6,6 +6,8 @@
 
 - **Project:** `/home/knover/Documents/GitHub/prospect-opportunity-intelligence`; working name not trademark/domain-cleared.
 - **Milestone:** M0 foundation complete at document level; M1 synthetic end-to-end demo is next. No app implementation or commercial validation yet.
+- **Latest checkout review (2026-12-10):** `apps/` and `packages/` still contain only README and package manifests. M1 B1 remains next. The Windows document check skips numbered ADRs because it matches Unix path separators. A separate check verified the structure and index entries of all 21 numbered ADRs. See `docs/learning/sessions/2026-12-10-project-walkthrough.md`.
+- **Architecture course (2026-12-10):** Five attached course PDFs map to a proposed `UC-01` research-start scenario, Use Case diagram/text, Class and Sequence diagrams, existing ADRs and planned verification. See `docs/academic/course-and-capstone.md`. Lab submission details are source evidence for the lab only. The Prospect final rubric remains open.
 - **User goals:** learning/understanding agent work, CV, school/competition presentation, and a sellable product. 10–20 paying customers is a goal, not a forecast.
 - **Accepted product direction:** offer → bounded company discovery → evidence → explainable fit score → selected-company personalized email drafts. Later: sampled market-to-service opportunity comparisons. Fit score is not purchase probability. No sending/contact enrichment.
 - **First family:** appointment-based businesses, online request intake / WhatsApp routing. Engineering starting choice, not validated demand. Internal reminder/CRM use, budgets and lost revenue cannot be inferred from sites.
@@ -30,6 +32,8 @@
 
 ## Pending decisions
 
+- 2026-10-11: kullanıcı mimari dersinde ilk sunumun yalnız proje niyeti olduğunu, dönem sonunda mimari/tasarım değerlendirileceğini ve bitmiş ürün gerekmediğini belirtti. İlk hafta PDFsi 40 sayfa okundu; kısa tanıtım ve teslim önerileri hazırlandı. Bu kullanıcı beyanı ve danışmanlık çıktısıdır; resmî teslim rubriği doğrulanmadı. M0/M1 ve kabul edilmiş ürün/ADR kapsamı değişmedi.
+
 - 2026-10-09: 2209-A için akademik değerlendirme hazırlandı: `docs/academic/2209-a-assessment-2026-10-09.md`. Tam SaaS yerine kanıtlı hizmet sıralaması araştırması önerildi, henüz benimsenmedi. 2026 resmî öğrenci/danışman kapanışı 11 Kasım 17.30; uygunluk kişisel düzeyde doğrulanmadı. Literatür, izinli veri/bağımsız etiketleyici ve danışman desteği başvuru fizibilitesinin açık parçaları. M1/ürün/ADR değişmedi.
 
 See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D-04 merchant approval, D-05 tax/bookkeeping, D-06 real-user processing/transfer, D-07 visual verification, D-08 institution/competition AI policy, D-09 price. None prevents synthetic M1 work.
@@ -47,6 +51,25 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; the initial Git commit e7aab93 now provides the aligned foundation baseline. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
 
 ## Session log
+
+### 2026-10-17 — Architecture course registration wording
+
+- Milestone: M0 academic wording; M1 remains unimplemented. Closing evidence: three proposed registration fields grounded in current product/course scope, not teacher acceptance.
+- Read MEMORY, AGENTS, README, roadmap, PRODUCT, course-and-capstone, learning template and academic contribution log. Writing-style skill read; no search/retrieve tools available, so used direct conversational context without claiming retrieved style matching.
+- Completed: proposed group name Prospect Lab and project title Prospect — Kanıta Dayalı Müşteri Adayı Analiz Sistemi, with a planned-system description. User adoption pending; no product/ADR/runtime change, collection, spend, commit, push or deployment.
+- Exact files: MEMORY.md; docs/academic/ai-contribution-log.md; docs/learning/sessions/2026-10-17-course-registration.md (new). All pre-existing local changes preserved. No new technical concept or notable product/operational change; no glossary/CHANGELOG addition needed.
+- Validation: `node scripts/check-docs.mjs` exit 0 (96 Markdown files, 172 local path links, runtime pins); `git diff --check` exit 0. Checker reports 0 ADRs in this Windows checkout, not ADR completeness evidence. No application tests/build because application source absent.
+- DoD: proposed text prepared; official rubric and teacher acceptance unverified. Existing source/model/security/debt risks unchanged. Next: user selects registration text; implementation roadmap remains M1 B1. Rollback: remove only this entry, dated contribution entry and new session note.
+
+### 2026-10-11 — Architecture course first introduction
+
+- Milestone: M0 academic advisory work; M1 still unimplemented. Closing evidence for this task: source-grounded first-class speech and proposed design deliverables. User says finished product is not required; no official grading rubric inferred.
+- Read MEMORY, AGENTS, README, current roadmap, PRODUCT, system-design, course-and-capstone, learning template/glossary and academic contribution history; local first-week PDF extracted in full (40 pages). Applied PDF and writing-style skills; no writing-style connector exposed, so followed user's direct conversational tone without claiming retrieved style matching.
+- Completed: problem/user/flow introduction, architecture versus design explanation, bounded end-term preparation advice. No application, prototype, diagrams, experiments or validated learning produced. No external sources/accounts/providers/data collection/spend/commit/push/deployment.
+- Exact files: MEMORY.md; docs/learning/glossary.md; docs/learning/sessions/2026-10-11-course-introduction.md (new); docs/academic/ai-contribution-log.md. All pre-existing local edits preserved; no product/ADR/operational change and no CHANGELOG entry needed.
+- Commands/results: repo reads exit 0 except missing guessed sessions/TEMPLATE.md (actual docs/learning/session-template.md then read, exit 0); initial pypdf extraction exit 1 due Windows output encoding, UTF-8 retry exit 0. node scripts/check-docs.mjs exit 0: PASS 95 Markdown files / 170 local path links / 0 ADRs / runtime pins. Checker reports 0 ADRs in this Windows checkout; this is not ADR completeness evidence. git diff --check exit 0; rerun after closeout. No app tests/build because application source absent.
+- DoD: advisory answer prepared; course rubric/teacher acceptance, implemented architecture and M1 offline proof remain unverified. No new implementation debt; existing data/source/model/security uncertainties unchanged. Next course work: specify one use case and quality scenarios, then diagram components/data/sequence and defend a few existing decisions; application roadmap remains M1 B1.
+- Rollback: remove this session's learning note and bounded glossary/contribution/MEMORY additions only, preserving older logs and unrelated edits. No runtime/database state affected.
 
 ### 2026-10-05 — Research and starter package
 
@@ -276,3 +299,19 @@ Before changes, original files were backed up to `/tmp/prospect-before-alignment
 - Exact files touched: `docs/academic/2209-a-assessment-2026-10-09.md` (new); `docs/academic/README.md`; `docs/academic/ai-contribution-log.md`; `docs/learning/glossary.md`; `docs/learning/sessions/2026-10-09-2209-a-assessment.md` (new); `MEMORY.md`. Prior unrelated edits preserved; no CHANGELOG change because no product/operational behavior changed.
 - Commands/results: project reads and `rg --files apps packages` exit 0 (README/manifests only); `node scripts/check-docs.mjs` exit 0, PASS 94 Markdown files/169 local links/21 ADRs/runtime pins; `git diff --check` exit 0. Initial combined patch rejected on unmatched glossary context before changes; corrected with separate verified-context patches. No app tests/build because application absent. No commit/push/deployment.
 - DoD: requested advisory assessment delivered; program fit conditional on narrower question and eligibility. Literature contribution, defensible independent labels, sufficient ranking tasks/sample and lawful data access are unresolved research risks, not new runtime debt. Next: advisor discussion plus short literature/data-labeling feasibility; M1 B1 remains implementation next step. Rollback only this session's report/learning files and bounded additions; preserve earlier logs/edits and all runtime/ADR state.
+
+### 2026-12-10 — Local project walkthrough
+
+- Milestone: M0 document-level review. Closing evidence: current file inventory, roadmap and document checks. M1 remains unstarted. Its finish requires the local synthetic flow from offer to deletion after an offline restart, plus the scoped application and interface checks.
+- Read the handoff, protocol and README, then reviewed roadmap/backlog, product, UI, scoring, architecture/ADRs, demo profile, API/data contracts, source register and academic evaluation plan. Prepared a plain-Turkish walkthrough with an illustrative appointment-intake example.
+- Exact files: `MEMORY.md` and `docs/learning/sessions/2026-12-10-project-walkthrough.md` (new). Existing local changes preserved. No changes to the product, application, decisions, academic deliverables or changelog.
+- Checks: `git status --short --branch`, scoped file inventory, `node scripts/check-docs.mjs`, independent PowerShell ADR structure/index check, and `git diff --check` exited 0. The standard checker skips ADRs on Windows because it expects slash-separated paths. The independent check covered 21 numbered decisions. No app tests, build or UI review were possible. Host Node reported v24.20.0 while the project pin is v24.21.0.
+- DoD: walkthrough grounded in the checkout. Real source rights, measured model quality, repeat customer use and payment remain open. No new runtime debt or data collection. Next: M1 B1, create the runnable local web foundation with dependency pins, checks and fixture-only configuration. Rollback: remove this entry, the current-state review bullet and the new learning note.
+
+### 2026-12-10 — Course slide review and documentation plan
+
+- Milestone: M0 academic documentation. Closing evidence: page-level mappings from the five supplied lecture PDFs to a proposed Prospect documentation plan and the existing repository decisions. M1 remains unstarted.
+- Completed: extracted text from all 240 PDF pages using temporary PyMuPDF and visually reviewed page sheets, including image-only slides. Read product, design, architecture/ADRs, API/data and academic/test documents. Documented the lab-specific submission instructions and proposed the corresponding Use Case text/diagram, Class and Sequence diagrams for `UC-01`. Listed the existing documentation to retain, ADR lifecycle, pattern use and three planned quality checks. No change to accepted architecture, code, roadmap or commercial scope.
+- Exact files: `docs/academic/course-and-capstone.md`, `docs/academic/ai-contribution-log.md`, `docs/learning/glossary.md`, `docs/learning/sessions/2026-12-10-course-documentation.md` (new), `MEMORY.md`. Existing edits preserved.
+- Checks: `pdftotext` was unavailable. `uv pip install --target <temp> pymupdf pillow` and the Python PDF extraction/render exited 0. `node scripts/check-docs.mjs`, the independent numbered ADR check and `git diff --check` exited 0. No application, test or build to verify. The Windows ADR counting limitation is unchanged.
+- DoD: the requested plan and repository document inventory are recorded. Formal final-project rubric, actual diagrams, runnable demo and verified test evidence remain open. No new runtime debt or data collection. Next course artifact: write `UC-01`, then draw and cross-check its three UML views. M1 engineering next step remains B1. Rollback: revert only the new guide section changes, glossary and contribution additions, this log/current-state bullet, and new learning note.
