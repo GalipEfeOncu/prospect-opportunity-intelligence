@@ -11,7 +11,7 @@ Henüz uygulama kodu borcu yok. Aşağıdaki kayıtlar görünür erteleme/eksik
 - **D7 / high / open:** ödeme sağlayıcı kabulü ve vergi/belge düzeni yok. Etki: tahsilat kapalı. Introduced-by: M0 ticari tasarım. Paydown: M4ten önce; prototipi engellemez.
 - **D8 / medium / open:** UI görsel/erişilebilirlik doğrulaması yok. Etki: tasarım kalitesi henüz gösterilmedi. Introduced-by: M0 tasarım şartnamesi. Paydown: M1 çalışan ekran incelemesi.
 
-- **D9 / medium / deferred:** private repoda main branch protection plan nedeniyle kullanılamıyor (API HTTP 403, 2026-10-05). Etki: PR/CI zorunluluğu teknik olarak dayatılamaz. Owner: proje yürütücüsü. Introduced-by: ADR0019 GitHub kurulumu. Paydown trigger: ilk dış katkıcı veya M3 öncesi plan/koruma kararı; o zamana kadar PR ve CI sonucu elle kontrol edilir.
+- **D9 / medium / deferred:** 2026-10-05 kontrolünde private depoda main branch protection API'si HTTP 403 döndürdü. Etki: `main`e push öncesi inceleme ve CI koşulu sunucu tarafından zorunlu tutulmuyor. Owner: proje yürütücüsü. Introduced-by: ADR0019 GitHub kurulumu. Paydown trigger: ilk dış katkıcı veya M3 öncesi plan/koruma kararı. Geçerli akışta push öncesi yerel fark ve test, push sonrası Actions sonucu elle kontrol edilir. [ADR 0023](../architecture/adr/0023-solo-main-workflow.md)
 
 - **D10 / medium / open:** sunum bilgisayarında yerel stack kaynak ihtiyacı ve internet kapalı tam akış ölçülmedi. Etki: ücretsiz/offline demo kabulü henüz kanıtlanamaz. Owner: proje yürütücüsü. Introduced-by: ADR0021. Paydown trigger: M1 B1 donanım/kurulum kontrolü ve B7 internetsiz prova; ücretli cloud zorunluluğuyla kapatılmaz.
 

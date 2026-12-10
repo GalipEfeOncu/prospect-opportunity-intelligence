@@ -2,6 +2,10 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-11 — Tek geliştiricili GitHub akışı
+
+- Doğrulanan rutin değişiklikler küçük commit'lerle doğrudan `main`e gönderilir. İnceleme gerektiğinde çalışma dalı ve PR kullanılabilir. Belge kontrolleri `main` push'unda çalışır. Karar ADR 0023'te kayıtlıdır.
+
 ## 2026-12-10 — Mimari tasarım belgeleri ve ADR denetimi
 
 - Firma araştırması için kullanım senaryosu, üç sürümlü UML görünümü ve gereksinimden teste izlenebilirlik dizini eklendi.

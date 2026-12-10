@@ -29,6 +29,8 @@
 - **Repo:** Dosyaların ve değişiklik geçmişinin tutulduğu proje deposu.
 - **Commit / push:** Commit yerelde kayıtlı değişiklik paketi; push bu kayıtları GitHub'a aktarır.
 - **Branch / PR:** Branch ayrı çalışma dalı; PR değişikliği ana dala almadan inceleme talebi.
+- **SSH / depo anahtarı:** SSH, Git'in uzak depoya şifreli bağlantı kurması için kullanılan protokoldür. Depo anahtarı yalnız bağlı olduğu GitHub deposuna erişim verir. Açık anahtar GitHub'a kaydedilir, özel anahtar bilgisayarda kalır.
+- **Fast-forward:** Dalın geçmişini yeniden yazmadan ilerideki commit'e taşınması. Yerel `main`, ders commit'lerini mevcut geçmişini koruyarak alabilir.
 - **CI:** Her değişiklikte otomatik kontrollerin çalışması. Bizde şimdilik belge denetimi; uygulama yayını değildir.
 - **SaaS:** Kullanıcının tarayıcıdan hizmet olarak kullandığı yazılım; kullanım hakkı plan/kotayla yönetilebilir.
 - **Adapter / port:** Port beklenen işin sözleşmesi, adapter onu yapan bağlantıdır. Aynı araştırma akışı demoda yerel veri, canlıda izinli arama sağlayıcısı kullanabilir.

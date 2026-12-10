@@ -1,8 +1,9 @@
 # ADR 0019: Özel kaynak deposu ve GitHub kontrolleri
 
-- Status: accepted
+- Status: superseded
 - Date: 2026-10-05
 - Owner: proje yürütücüsü
+- Superseded by: [ADR 0023](0023-solo-main-workflow.md)
 - Scope: GitHub kaynak yönetimi; production yayını değildir. ADR0012'yi tamamlar.
 
 ## Context

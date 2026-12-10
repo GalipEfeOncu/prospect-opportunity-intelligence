@@ -1,16 +1,21 @@
 # GitHub çalışma düzeni
 
-Karar: [ADR0019](../architecture/adr/0019-github-private-source-ci.md). Hedef depo: [GalipEfeOncu/prospect-opportunity-intelligence](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence), private.
+Karar [ADR 0023'te](../architecture/adr/0023-solo-main-workflow.md) kayıtlıdır. Hedef [özel Prospect deposudur](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence).
 
 ## Günlük akış
 
-1. main güncelken codex/kisa-konu dalını aç; bir kullanıcı sonucunu çöz.
-2. İlgili belgeleri/ADR'yi güncelle, değişen kapsamın kontrollerini çalıştır.
-3. git diff ve staged dosyaları gözden geçir; secret, gerçek müşteri verisi ve yerel çıktı ekleme.
-4. Doğrulanan işleri tek amaçlı küçük commit'ler halinde kaydet ve çalışma dalına gönder. İş birden fazla commit sürerse ilk doğrulanan parçayı aynı dala erken gönderebilirsin. Uzak dalın commit'ini kontrol et.
-5. Taslak PR'da sonucu, doğrulamayı ve sınırları yaz. Mimari veya davranış değişikliklerinde ilgili [tasarım ve test belgelerine](../design/README.md) bağlantı ver. CI sonucunu son commit üzerinde incele. İnceleme tamamlandığında PR mevcut squash düzeniyle main'e girer.
+1. Rutin işe güncel `main` üzerinde başla. Temiz çalışma ağacında `git pull --ff-only` kullan. Ayrı inceleme gereken veya bağımsız ilerleyen iş için `codex/kisa-konu` dalı ve gerektiğinde PR kullan.
+2. İlgili belge ve ADR'leri güncelle. Değişen kapsamın kontrollerini çalıştır ve staged farkı incele.
+3. Doğrulanmış tek amaçlı değişikliği commit et. Normal `git push origin main` ile gönder. Uzak dal ilerlediyse değişiklikleri inceleyip geçmişi koruyarak uzlaştır.
+4. GitHub'daki commit kimliğinin yerel `HEAD` ile aynı olduğunu ve Actions sonucunu doğrula. Geri alma gerektiğinde yeni bir düzeltme veya `git revert` commit'i kullan.
 
 İlk aktarım boş main üzerine başlangıç commitidir. GitHub'a push, web uygulamasını internette yayına almak değildir. Şu an deployment workflowu ve çalışan uygulama yok.
+
+## SSH erişimi
+
+SSH bağlantısında GitHub'ın resmî Ed25519 sunucu parmak izi doğrulanır. Depoya özel anahtar kullanıldığında özel anahtar Windows kullanıcı profilinde, açık anahtar GitHub'da bu deponun Deploy Keys bölümünde durur. `main` push'u için anahtarın yazma izni gerekir. Özel anahtarı Git'e ekleme veya paylaşma. GitHub bu depoya SSH üzerinden erişebiliyorsa `origin` SSH adresine alınır. [GitHub parmak izleri](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) · [Depo anahtarları](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys)
+
+2026-12-11 Windows doğrulaması. `origin` artık `git@github.com:GalipEfeOncu/prospect-opportunity-intelligence.git` kullanıyor. Depo yerelindeki `core.sshCommand` Windows OpenSSH'yi ve yalnız bu depo için ayrılan kimliği seçer. `git ls-remote origin refs/heads/main` bağlantıyı ve depo erişimini doğrular. Özel anahtar bu Windows kullanıcısının erişim denetimli profilinde saklanır.
 
 ## Otomatik kontrol
 
@@ -24,7 +29,7 @@ Karar: [ADR0019](../architecture/adr/0019-github-private-source-ci.md). Hedef de
 - Issues açık; Wiki/Projects kapalı. Yalnız squash merge, birleşen dalı otomatik silme açık.
 - Actions açık; varsayılan token yetkisi read, workflowların PR onayı vermesi kapalı. Workflow içindeki actionlar tam SHA ile sabit; hesap genelinde SHA zorunluluğu iddia edilmiyor.
 - [İlk push için Repository checks](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/actions/runs/37328136364) success. Node kurulumu, JS sözdizimi ve Document checks adımları geçti. Bu uygulama testi değildir.
-- Branch protection GET isteği HTTP 403 döndürdü: bu private repo için GitHub Pro veya public görünürlük istiyor. Main koruması etkin değil; PR/CI akışı şimdilik ekip kuralı. Plan yükseltilmedi, görünürlük değiştirilmedi. Erteleme: D9.
+- Branch protection GET isteği HTTP 403 döndürdü. Bu tarihte private depo için main koruması etkin değildi. Plan yükseltilmedi, görünürlük değiştirilmedi. Erteleme D9'da kayıtlıdır.
 - Dependabot ilk çalışmasını başarıyla yaptı; checkout v7.0.1 ve setup-node v7.0.0 önerileri #2 ve #1 olarak açık. Major sürüm değerlendirmesi yapılmadan otomatik birleştirme yok; mevcut v6 pinli workflow çalıştı. Bu öneriler runtime uygulama bağımlılığı değildir.
 
 Ücretli güvenlik ürünü, public yayın, canlı uygulama deploymentı veya ücretli Actions bütçesi açılmadı. Sonraki commitlerin sonucu GitHub Actions ekranında kendi HEAD değeriyle kontrol edilir.

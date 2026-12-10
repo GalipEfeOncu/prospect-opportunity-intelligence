@@ -16,6 +16,8 @@ Kullanıcı hedefleri birlikte korunur: öğrenme, CV, okul/yarışma, satılabi
 
 Yetkilendirilmiş rutin/reversible işleri her adımda tekrar onaya bağlama. Canlı kaynak toplama/genişletme, kişi verisi zenginleştirme, mesaj gönderimi, production yayın, tahsilat/ücretli satın alma ve destructive live migration açık kapsam/yetki ister. Provider flagi veya dokümante bütçe harcama yetkisi değildir. Secret/KYC/şifre isteme veya loglama; güvenli kullanıcı/sağlayıcı akışı kullan.
 
+Tek geliştiricili rutin işleri yerel kontrolden sonra küçük commit'lerle doğrudan `main`e gönder. İnceleme gereken işler için dal ve isteğe bağlı PR kullan. Push sonrası uzak commit ile CI sonucunu doğrula. [GitHub çalışma düzeni](docs/operations/github-workflow.md)
+
 ## Anlatarak geliştirme — zorunlu
 
 Her anlamlı iş tamamlandığında sade Türkçeyle: **ne değişti → yeni kavramın anlamı → bizde nasıl/nerede kullanıldı → nasıl doğrulandı → kalan sınır/sıradaki adım**. Genelde 5–10 kısa cümle; uzun ders chat'e dökülmez. Kavramı ilk kullanımda açıkla, dosyaya link ver. Planlanan, uygulanan ve test edilen ayrı belirtilir.

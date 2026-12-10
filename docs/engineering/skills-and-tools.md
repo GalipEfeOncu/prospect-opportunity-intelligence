@@ -9,7 +9,7 @@ Kaynaklar 2026-12-10'da kontrol edildi. Beceri, sık tekrarlanan işi nasıl yü
 | [Prospect tasarım belgelerini eşleştirme](../../.agents/skills/prospect-design-sync/SKILL.md) | UML, ADR ve gereksinim-test tablosu değiştiğinde ilgili kaynakları bulur. Depoyla birlikte sürümlenir. Standart `SKILL.md` biçimi kullanır. |
 | PDF ve OpenAI Docs becerileri | PDF becerisi ders notlarındaki şekil ve sayfa referanslarının incelenmesinde, OpenAI Docs becerisi Codex özelleştirme kaynaklarının kontrolünde kullanıldı. |
 | PlantUML ve mevcut Mermaid | Use Case, Class ve Sequence için depoda sürümlü PlantUML. Mimari genel görünüm mevcut Mermaid akışında kalır. [ADR 0022](../architecture/adr/0022-versioned-uml.md) · [GitHub çizim desteği](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) |
-| Git ve GitHub Actions | Küçük commit, çalışma dalına gönderim ve PR üzerinde belge kontrolü. Belgelerin yolu, ADR bölümleri ve runtime pinleri mevcut Node aracıyla kontrol edilir. [GitHub çalışma düzeni](../operations/github-workflow.md) |
+| Git ve GitHub Actions | Küçük commit, rutin işte doğrudan `main` push'u ve Actions belge kontrolü. İnceleme gerektiğinde PR kullanılabilir. Belgelerin yolu, ADR bölümleri ve runtime pinleri mevcut Node aracıyla kontrol edilir. [GitHub çalışma düzeni](../operations/github-workflow.md) |
 
 ## Uygulama işine bağlı seçenekler
 
