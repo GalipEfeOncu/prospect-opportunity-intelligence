@@ -1,6 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { isUuid } from "../server/form-api";
+import { requireDemoWorkspace } from "../server/workspace-data";
 import { cookies } from "next/headers";
 import { endDemoSession, startDemoSession } from "../server/demo-session";
 
@@ -25,4 +28,18 @@ export async function saveTheme(form: FormData) {
     });
   }
   redirect("/settings");
+}
+
+export async function cancelResearch(form: FormData) {
+  const id = form.get("runId");
+  if (!isUuid(id)) return;
+  const { client, tenantId } = await requireDemoWorkspace();
+  const { error } = await client.rpc("cancel_fixture_run", {
+    p_tenant_id: tenantId,
+    p_run_id: id,
+  });
+  if (error?.code === "PT404") redirect("/research");
+  if (error) throw new Error("Research cancellation unavailable");
+  revalidatePath("/research");
+  revalidatePath(`/research/${id}`);
 }

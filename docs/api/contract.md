@@ -8,7 +8,7 @@ B4, yerel demo için `POST /api/v1/offers`, `PATCH /api/v1/offers/{id}` ve `POST
 - `POST /api/v1/analysis-runs`: B4 `offer_version_id`, `mode: discovery`, `sector`, `region`, `target_count` (1–20), `min_fit` (0–100) ve `max_analyses` (en az hedef, en çok 20) kabul eder. `Idempotency-Key` zorunlu. 202 ve `run_id`, `state`, `reserved_units` döner. Yerel keşif için seçili teklif sürümünün bölgesi kullanılır. Domain listesi sonraki aşamadır.
 - `GET /api/v1/analysis-runs/{id}`: state, counts (aday/analiz/uygun/bilinmeyen), stop_reason, kısmi sonuç, pagination. Limit en çok 50; cursor tenant/run scoped.
 - `GET /api/v1/analysis-runs/{id}/candidates/{candidateId}`: score_components, coverage, freshness, evidence ve limitations.
-- `POST /api/v1/analysis-runs/{id}/cancel`: tekrar güvenli iptal; uçuşta çağrı olabileceği belirtilir.
+- `POST /api/v1/analysis-runs/{id}/cancel`: planlanan genel rota. B5 yerel ekranda aynı işi oturum doğrulamalı sunucu eylemiyle yapar. İptal tekrar edilebilir ve geç kalan yayını engeller.
 - `POST /api/v1/feedback`: candidate/run, seç/ele/belki/yetersiz, sınırlı reason enum ve kısa opsiyonel not.
 - `POST /api/v1/draft-jobs`: aynı runa ait seçili candidate IDleri (1–20), offer version, dil/ton/CTA; ayrı kota + idempotency; 202. Alıcı adresi alanı yok. Gönderilen offer version runın sürümüyle aynı olmalı; farklıysa 409 ve yeniden araştırma gerekir. İstenen taslak sayısı kalan hakkı aşarsa kullanıcı seçimi daraltmadan işe başlanmaz.
 - `GET /api/v1/draft-jobs/{id}`; `PATCH /api/v1/drafts/{id}`: version/If-Match ile düzenleme; eski kanıt uyarısı.
@@ -17,6 +17,8 @@ B4, yerel demo için `POST /api/v1/offers`, `PATCH /api/v1/offers/{id}` ve `POST
 - `DELETE /api/v1/analysis-runs/{id}`: 202 deletion job; tombstone. `POST /api/v1/account-deletion`: yeniden doğrulama ve iş durumu.
 
 ## Yanıt kuralları
+
+B5 sonuç ekranı, çalışma alanına özel aday ve gözlem tablolarını sunucudan okur. Saklanan puan dökümü her kuralın katkısını ve gözlem kimliğini taşır. Zaman, kaynak URL'si, alıntı ve kapsam gözlemle birlikte sunulur. Dış istemci sonuç yazamaz. [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
 
 M1 B3'ün iç Supabase çağrısı `start_analysis_run`, yerel keşif için teklif sürümü, çalışma alanı, istek anahtarı, normalleştirilmiş sektör/bölge, hedef sayı, tamsayı eşik ve analiz tavanını alır. Üyeliği oturum kimliğiyle kontrol eder. Aynı çalışma alanında aynı anahtar ve aynı içerik mevcut `run_id` ve durumu döndürür. İçerik değişirse 409, hak yetersizse 429, çalışma alanı veya teklif erişilemiyorsa 404 döner. Ayrı bir aktif iş varken yeni istek 409 alır. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md)
 

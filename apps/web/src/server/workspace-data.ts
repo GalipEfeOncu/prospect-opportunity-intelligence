@@ -1,5 +1,10 @@
 import "server-only";
-import { createOfferVersion, type OfferVersion } from "@prospect/domain";
+import {
+  createOfferVersion,
+  type FitResult,
+  type Observation,
+  type OfferVersion,
+} from "@prospect/domain";
 import { redirect } from "next/navigation";
 import { getDemoWorkspace, type DemoWorkspace } from "./demo-session";
 
@@ -24,11 +29,64 @@ export type ResearchRun = {
   min_fit: number;
   max_analyses: number;
   created_at: string;
+  discovered_count: number;
+  stop_reason: string | null;
   offer: { name: string; version: number } | null;
 };
 
 const runColumns =
-  "id,state,sector,region,target_count,min_fit,max_analyses,created_at,offer:offer_version(name,version)";
+  "id,state,sector,region,target_count,min_fit,max_analyses,created_at,discovered_count,stop_reason,offer:offer_version(name,version)";
+
+export type ResearchCandidate = {
+  id: string;
+  name: string;
+  domain: string;
+  assessment: Exclude<FitResult, { status: "unsupported" }> | null;
+};
+
+export type ResearchObservation = {
+  id: string;
+  excerpt: string;
+  observation: Observation;
+};
+
+export async function getCandidates(
+  { client, tenantId }: DemoWorkspace,
+  runId: string,
+) {
+  const { data, error } = await client
+    .from("research_candidate")
+    .select("id,name,domain,assessment")
+    .eq("tenant_id", tenantId)
+    .eq("run_id", runId)
+    .returns<ResearchCandidate[]>();
+  if (error) throw new Error("Candidates unavailable");
+  return data.sort(
+    (a, b) =>
+      Number(!!b.assessment?.eligibleForHighFit) -
+        Number(!!a.assessment?.eligibleForHighFit) ||
+      (b.assessment?.fitScore ?? -1) - (a.assessment?.fitScore ?? -1) ||
+      (b.assessment?.coverage ?? 0) - (a.assessment?.coverage ?? 0) ||
+      a.domain.localeCompare(b.domain),
+  );
+}
+
+export async function getObservations(
+  { client, tenantId }: DemoWorkspace,
+  runId: string,
+  candidateId: string,
+) {
+  const { data, error } = await client
+    .from("research_observation")
+    .select("id,excerpt,observation")
+    .eq("tenant_id", tenantId)
+    .eq("run_id", runId)
+    .eq("candidate_id", candidateId)
+    .order("id")
+    .returns<ResearchObservation[]>();
+  if (error) throw new Error("Observations unavailable");
+  return data;
+}
 
 export async function requireDemoWorkspace() {
   const workspace = await getDemoWorkspace();
@@ -103,13 +161,23 @@ export async function getAnalysisQuota({ client, tenantId }: DemoWorkspace) {
       .maybeSingle<{ analysis_limit: number }>(),
     client
       .from("usage_reservation")
-      .select("units")
+      .select("units,settled_at")
       .eq("tenant_id", tenantId)
-      .returns<{ units: number }[]>(),
+      .returns<{ units: number; settled_at: string | null }[]>(),
   ]);
   if (entitlement.error || reservations.error)
     throw new Error("Quota unavailable");
   const limit = entitlement.data?.analysis_limit ?? 0;
-  const reserved = reservations.data.reduce((sum, row) => sum + row.units, 0);
-  return { limit, reserved, remaining: Math.max(0, limit - reserved) };
+  let reserved = 0;
+  let used = 0;
+  for (const row of reservations.data) {
+    if (row.settled_at) used += row.units;
+    else reserved += row.units;
+  }
+  return {
+    limit,
+    reserved,
+    used,
+    remaining: Math.max(0, limit - reserved - used),
+  };
 }

@@ -68,7 +68,7 @@ export default async function Research() {
                       <time className="research-date" dateTime={run.created_at}>
                         {researchDate.format(new Date(run.created_at))}
                       </time>
-                      <span className="run-status">
+                      <span className="run-status" data-state={run.state}>
                         {runLabels[run.state] ?? run.state}
                       </span>
                     </Link>
@@ -91,6 +91,10 @@ export default async function Research() {
             <div>
               <dt>Ayrılan</dt>
               <dd>{quota.reserved}</dd>
+            </div>
+            <div>
+              <dt>Kullanılan</dt>
+              <dd>{quota.used}</dd>
             </div>
           </dl>
         </aside>

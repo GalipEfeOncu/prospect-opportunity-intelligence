@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next dev --hostname 127.0.0.1",
+    "dev": "node ./scripts/demo-web.mjs dev",
     "build": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next build",
-    "start": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next start --hostname 127.0.0.1",
-    "format:check": "prettier --check src scripts tests package.json tsconfig.json *.config.* ../../scripts/demo-stack.mjs ../../scripts/test-database.mjs",
+    "start": "node ./scripts/demo-web.mjs start",
+    "format:check": "prettier --check src scripts tests package.json tsconfig.json *.config.* ../../scripts/demo-stack.mjs ../../scripts/test-database.mjs ../../scripts/local-token.mjs",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next typegen && tsc --noEmit",
     "test": "node --test tests/demo-config.test.ts",

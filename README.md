@@ -2,7 +2,7 @@
 
 A private product design for helping small agencies and independent B2B providers in Türkiye find prospects, review the evidence for a fit and draft an outreach message.
 
-**Status:** M1 B4 · offer versions and research forms · **Stack:** Next.js · TypeScript · Supabase
+**Status:** M1 B5 · local research results and evidence · **Stack:** Next.js · TypeScript · Supabase
 
 ## What it does
 
@@ -20,7 +20,7 @@ pnpm demo:setup
 pnpm dev
 ```
 
-Open <http://127.0.0.1:3000> and choose **Demoya gir**. In **Örnek Ajans**, choose **Yeni araştırma** to use the sample offer or open **Teklifler** to create your own synthetic offer. See [the web setup and test guide](./apps/web/README.md) for timing, requirements and shutdown.
+Open <http://127.0.0.1:3000> and choose **Demoya gir**. In **Örnek Ajans**, choose **Yeni araştırma** and the sample Elazığ offer. The local worker runs from the same terminal and publishes synthetic candidates. Open a candidate and select **Kanıtı göster** to inspect the observation behind a score contribution. See [the web setup and test guide](./apps/web/README.md).
 
 ## Project structure
 
@@ -36,7 +36,7 @@ The repository checks cover Markdown references, formatting, lint, TypeScript, u
 
 ## Scope and limitations
 
-The local web flow covers sign-in, offer versions, research submission and a saved research summary. Offer modeling and scoring run in the domain package. The worker, results display and drafting are later M1 items. Live collection, commercial validation, payment and public deployment each have separate milestones.
+The local web flow covers sign-in, offer versions, research submission, fixture-backed scoring and the evidence panel. Drafting, exports and deletion are later M1 items. Live collection, commercial validation, payment and public deployment each have separate milestones.
 
 ## Documentation
 

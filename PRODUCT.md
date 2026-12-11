@@ -28,7 +28,7 @@ Araştırma ve karşılaştırma masaüstünde; sonuç inceleme/düzenleme dar e
 
 ## Capabilities and Constraints
 
-İlk aile randevu talebi toplama ve WhatsApp yönlendirmedir. B4 yerel teklif kaydını, araştırma kabulünü ve ayrı Ayarlar ekranını sağlar. Araştırma sonuçları ve taslaklar [sonraki M1 adımlarında](docs/product/implementation-backlog.md) yer alır.
+İlk aile randevu talebi toplama ve WhatsApp yönlendirmedir. B5'e kadar yerel teklif, araştırma, sentetik sonuç ve kanıt paneli çalışır. Taslak ve dışa aktarma [sonraki M1 adımlarında](docs/product/implementation-backlog.md) yer alır.
 
 ## Brand Commitments
 

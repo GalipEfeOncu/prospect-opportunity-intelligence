@@ -136,7 +136,9 @@ test("creates and versions an offer, retries one research request, and keeps set
   );
   await page.getByRole("button", { name: "Araştırmayı başlat" }).click();
   await expect(page.getByRole("heading", { name })).toBeVisible();
-  await expect(page.getByText("Sırada", { exact: true })).toBeVisible();
+  await expect(page.getByText("Tamamlandı", { exact: true })).toBeVisible({
+    timeout: 12000,
+  });
   expect(firstAcceptedId).not.toBe("");
   expect(page.url()).toContain(firstAcceptedId);
   expect(submittedKeys).toEqual([submittedKeys[0], submittedKeys[0]]);
@@ -146,7 +148,39 @@ test("creates and versions an offer, retries one research request, and keeps set
     `${config.origin}/rest/v1/usage_reservation?select=run_id,units`,
     { headers: token },
   );
-  expect(await usage.json()).toEqual([{ run_id: firstAcceptedId, units: 2 }]);
+  expect(await usage.json()).toEqual([{ run_id: firstAcceptedId, units: 1 }]);
+  const firstCandidate = page.getByRole("link", {
+    name: /Örnek Ritim Hareket Atölyesi/,
+  });
+  await firstCandidate.focus();
+  await page.keyboard.press("Enter");
+  const evidence = page.getByRole("region", {
+    name: "Örnek Ritim Hareket Atölyesi",
+  });
+  await expect(
+    evidence.getByText("85", { exact: false }).first(),
+  ).toBeVisible();
+  await expect(evidence.getByText("%100")).toBeVisible();
+  const contribution = evidence.getByRole("link", {
+    name: "Rezervasyon bağlantısında sorun kanıtı",
+  });
+  const anchor = (await contribution.getAttribute("href"))!;
+  await contribution.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`${anchor}$`));
+  await expect(evidence.locator(anchor)).toContainText(
+    "İki örnek kontrolde rezervasyon bağlantısı 404 yanıtı verdi.",
+  );
+  await expect(evidence.locator(anchor)).toContainText(
+    "https://ritim-hareket.example/rezervasyon",
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.screenshot({
+    path: info.outputPath("result-evidence.png"),
+    fullPage: true,
+  });
 
   await menu.getByRole("link", { name: "Teklifler" }).click();
   await page.getByRole("link", { name: `${name} teklifini düzenle` }).click();
@@ -157,8 +191,64 @@ test("creates and versions an offer, retries one research request, and keeps set
   await expect(page.getByLabel("Teklif").locator("option:checked")).toHaveText(
     /güncel kapsam · Sürüm 2/,
   );
+  const version = await page.getByLabel("Teklif").inputValue();
+  const newRun = (
+    region: string,
+    offerVersion: string,
+    max: number,
+    target = 1,
+  ) =>
+    page.request.post(`${baseURL}/api/v1/analysis-runs`, {
+      headers: { "Idempotency-Key": crypto.randomUUID() },
+      data: {
+        offer_version_id: offerVersion,
+        mode: "discovery",
+        sector: "appointments",
+        region,
+        target_count: target,
+        max_analyses: max,
+        min_fit: 70,
+      },
+    });
+  const partial = await newRun("tr-23", version, 3, 2);
+  expect(partial.status()).toBe(202);
+  const partialId = (await partial.json()).run_id;
+  await page.goto(`/research/${partialId}`);
+  await expect(page.getByText("Kısmi sonuç", { exact: true })).toBeVisible({
+    timeout: 12000,
+  });
+  await expect(
+    page.getByText("Bilgi yetersiz", { exact: true }).last(),
+  ).toBeVisible();
+  await page.getByRole("link", { name: /Örnek Çınar Seans Merkezi/ }).click();
+  await expect(
+    page.getByText("Örnek kaynak erişilemediği için bu adaya puan verilmedi."),
+  ).toBeVisible();
+  const blocked = await newRun("tr-23", version, 3);
+  expect(blocked.status()).toBe(429);
+
+  const malatyaOffer = await page.request.post(`${baseURL}/api/v1/offers`, {
+    data: {
+      name: "Malatya örnek teklifi",
+      problem: "Örnek randevu akışını düzenler.",
+      regions: ["tr-44"],
+    },
+  });
+  expect(malatyaOffer.status()).toBe(201);
+  const empty = await newRun(
+    "tr-44",
+    (await malatyaOffer.json()).version_id,
+    1,
+  );
+  expect(empty.status()).toBe(202);
+  await page.goto(`/research/${(await empty.json()).run_id}`);
+  await expect(
+    page.getByText("Seçilen bölge için örnek aday bulunamadı."),
+  ).toBeVisible({ timeout: 12000 });
+
   await page.goto(researchUrl);
   await expect(page.getByRole("heading", { name })).toBeVisible();
+  await page.getByText("Araştırma koşulları", { exact: true }).click();
   await expect(page.getByText("Teklif sürümü").locator("..")).toContainText(
     "1",
   );

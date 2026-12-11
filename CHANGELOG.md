@@ -2,6 +2,11 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-11 — M1 B5 örnek araştırma, puan ve kanıt
+
+- Yerel işleyici sıradaki sentetik araştırmayı tamamlar, değerlendirme ve kaynak gözlemlerini saklar ve kullanılan analiz hakkını kesinleştirir.
+- Sonuç ekranında uygunluk, ayrı kanıt kapsamı ve belirli gözleme giden puan katkıları bulunur. Kısmi, boş, erişilemeyen ve iptal edilen durumlar görünür.
+
 ## 2026-12-11 — M1 B4 teklif ve araştırma ekranları
 
 - Türkçe çalışma alanında teklif oluşturma ve sürümleme, üç adımlı araştırma formu ve ayrı Ayarlar ekranı açıldı. Tema seçimi saklanır.

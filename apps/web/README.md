@@ -16,6 +16,8 @@ Terminalde Ctrl+C web sunucusunu kapatır. `pnpm demo:stop` yerel Docker servisl
 
 ## Kontroller
 
+Normal `pnpm dev` veya `pnpm start` web sunucusuyla beraber sentetik araştırma işleyicisini başlatır. Elazığ örnekleri tamamlanan, kısmi ve ulaşılamayan kayıtları gösterir. Malatya örnek keşfi boş sonuç üretir. Kaynak gözlemlerinin URL'leri sentetik adreslerdir.
+
 ```sh
 pnpm check:docs
 pnpm check:web

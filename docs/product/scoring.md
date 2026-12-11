@@ -26,6 +26,8 @@ B2, https veya http kaynağındaki tekrarlanan 404/410 ile doğrulanmış açık
 
 ## Kapsam ve sıralama
 
+B5 yerel işleyicisi örnek gözlemleri B2 puanlayıcısına geçirir ve sonucu kullanılan teklif sürümüyle saklar. Sonuç panelinde puan katkısı aynı adayın belirli gözlemine gider. Bölge için hiç aday yoksa veya örnek kaynağa erişilemezse ekran durumu açıkça gösterir. [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
+
 `coverage = değerlendirilebilir ağırlık / 100` ayrı gösterilir; güven yüzdesi olarak adlandırılmaz. Çıkarma güveni categorical high/medium/low + yöntemin gerekçesidir; modelin kendi beyanı ölçülmüş olasılık değildir.
 
 Kapsama güncel destek veya açık karşı gözlem girer. Diğer durumlar sıfır kapsam katkısı verir. 30 gün dolduğunda veya kaynak süresi daha önce bittiğinde kanıt eski sayılır. Eşik sıfır olsa bile liste için en az bir pozitif katkı gerekir.

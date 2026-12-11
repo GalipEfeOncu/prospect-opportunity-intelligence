@@ -14,7 +14,7 @@ Tek Next.js/TypeScript ürün, aynı domain puanlama/kanıt kuralları, API kayn
 - Sayfa: .example URL kimliği taşıyan sentetik HTML yerel adaptörden; internet isteği yapılmaz. Gerçek parser ve kanıt doğrulama çalışır. Deney manifesti fixture zamanı/sürümünü taşır; tazelik senaryosu tekrar üretilebilir, live saate demo müdahalesi yapılmaz.
 - Puan: aynı gerçek saf hesaplama; önceden yazılmış rastgele puanlar yok.
 - Taslak: onaylı gözlem/teklif alanlarını kullanan şablon, düzenleme/kopyalama/export gerçek. AI/model performansı diye sunulmaz.
-- Uzun işler: yerel JobScheduler/outbox yürütücüsü; hata/iptal/yeniden başlama davranışları senaryolarla gösterilir.
+- Uzun işler: B5'te yerel Node işleyicisi PostgreSQL outbox'ından işi alır ve kayıtlı örnek gözlemlerden sonuç üretir. Kaynak adresleri inceleme amacıyla gösterilir. İptal, eski sahiplik ve kota uzlaştırması geçici veri tabanında sınanır. [ADR 0028](adr/0028-local-fixture-research-worker.md)
 - Ödeme: yok; yerel demo hakkı/kota var. Tüketim sayacı sağlayıcıya gerçek ücret ödendi demek değildir.
 
 Ücretsiz, mevcut bilgisayarda sağlayıcı faturası/aboneliği gerektirmeyen demodur. İlk bağımlılık/container indirmeleri online olabilir; internet kapalı sunum daha sonra doğrulanır. Herkese açık ücretsiz hosting veya ücretsiz sınırsız canlı veri/AI sözü değildir.

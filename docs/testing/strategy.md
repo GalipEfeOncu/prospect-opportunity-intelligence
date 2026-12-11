@@ -8,7 +8,8 @@
 - B1 ve B4: `pnpm test:browser` masaüstü ve 390 piksel için ayrı geçici Supabase projesi açar. Gerçek yerel oturum, yetkili okuma, klavye ve odak, ayarların saklanması, teklif sürümü, teklif/araştırma hataları ve bağlantı kaybından sonra aynı isteğin tekrar gönderilmesi sınanır. Kullanılan demo verileri korunur. [Tarayıcı testi](../../apps/web/tests/demo.spec.ts)
 - B2: `pnpm check:domain` biçim, lint, tip, sentetik puanlama testleri ve derlemeyi çalıştırır. [Domain testleri](../../packages/domain/tests/scoring.test.ts) teklif sürümünü, kaynak izini, kapsamı, tazeliği, eşdeğer çözümü ve eleme koşullarını güvenceye alır.
 - B3: `pnpm test:db` geçici Supabase projesinde sıfırdan migration uygular ve ikinci uygulamada veriyi koruduğunu doğrular. [DB testi](../../scripts/test-database.mjs) kullanıcılara gerçek yerel Auth oturumu açar. Çapraz okuma ve yazma, eşzamanlı tekrar, farklı içerik, kota yarışı ve işlem geri alma denetlenir. Test projesi ve hacmi bitişte kaldırılır.
-- B5–B7: sentetik HTML çıkarımı, iş yürütme, tüketim uzlaştırma, iptal/silme ve ürünün kalan Playwright akışı kendi kabul koşullarıyla eklenir.
+- B5: geçici veri tabanında çalışma alanı ayrımı, iş sahipliği yenileme, eski veya iptal edilmiş sahiplikten yayın, boş sonuç ve kota serbest bırakma sınanır. Tarayıcı testinde gerçek yerel işleyici beklenir. Puan katkısına klavyeyle gidilir, kaynak gözlemi açılır ve kısmi, boş, ulaşılamayan kaynak ve kota durumları doğrulanır.
+- B6–B7: taslak, dışa aktarma, silme ve çevrimdışı kabul kendi koşullarıyla sınanır.
 
 [UC-01 izlenebilirlik tablosu](research-traceability.md), ilgili kabul koşullarını tasarıma ve beklenen kontrollere bağlar.
 
