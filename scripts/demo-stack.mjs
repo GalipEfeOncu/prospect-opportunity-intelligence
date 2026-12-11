@@ -27,17 +27,22 @@ const composeArgs = [
   "supabase/compose.yml",
 ];
 
-function docker(args, input) {
+function docker(args, input, operation = args[0]) {
   const result = spawnSync("docker", args, {
     cwd: root,
     env: dockerEnv,
     input,
     encoding: "utf8",
   });
-  if (result.status !== 0)
+  if (result.status !== 0) {
+    const status = result.stderr?.match(
+      /(?:status code|response status|unexpected status)[^\r\n]{0,90}\b([45]\d{2})\b/i,
+    )?.[1];
+    const detail = status ? `, registry HTTP ${status}` : "";
     throw new Error(
-      `Docker ${args[0]} failed (${result.status ?? "process error"}). Check Docker and Prospect's local services.`,
+      `Docker ${operation} failed (${result.status ?? "process error"}${detail}). Check Docker and Prospect's local services.`,
     );
+  }
   return result.stdout.trim();
 }
 
@@ -116,7 +121,25 @@ async function migrate() {
       'PGPASSWORD="$POSTGRES_PASSWORD" exec psql -h 127.0.0.1 -U postgres -d postgres -1 -v ON_ERROR_STOP=1 -f -',
     ],
     statements.join("\n"),
+    "apply migrations",
   );
+}
+
+async function ensureImages() {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      docker(
+        [...composeArgs, "pull", "--policy", "missing", "--quiet"],
+        undefined,
+        "pull pinned demo images",
+      );
+      return;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      console.warn(`${error.message} Retrying the image pull.`);
+      await setTimeout(attempt * 2000);
+    }
+  }
 }
 
 async function setup() {
@@ -125,9 +148,18 @@ async function setup() {
   console.log(
     "Yerel Supabase başlatılıyor. İlk çalıştırmada imajlar indirilebilir.",
   );
-  docker([...composeArgs, "up", "-d", "--wait", "db"]);
+  await ensureImages();
+  docker(
+    [...composeArgs, "up", "-d", "--pull", "never", "--wait", "db"],
+    undefined,
+    "start PostgreSQL",
+  );
   await migrate();
-  docker([...composeArgs, "up", "-d", "--wait"]);
+  docker(
+    [...composeArgs, "up", "-d", "--pull", "never", "--wait"],
+    undefined,
+    "start Auth, REST and gateway",
+  );
 
   const request = createDemoFetch(demoOrigin);
   const anonKey = localKey("anon", secret, 365 * 86400);
@@ -222,7 +254,7 @@ try {
   localDockerOnly();
   if (process.argv[2] === "setup") await setup();
   else if (process.argv[2] === "stop") {
-    docker([...composeArgs, "stop"]);
+    docker([...composeArgs, "stop"], undefined, "stop the demo");
     console.log("Yerel demo servisleri durduruldu. Veriler korundu.");
   } else throw new Error("Use pnpm demo:setup or pnpm demo:stop.");
 } catch (error) {
