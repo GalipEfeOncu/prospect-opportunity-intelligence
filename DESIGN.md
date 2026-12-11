@@ -6,6 +6,8 @@ B4'te çalışma alanı, teklif ve araştırma formları ile ayrı Ayarlar bu to
 
 Sakin araştırma masası: firma listesi ve izlenebilir kanıt merkezde. Ayırt edici etkileşim, bir puan gerekçesine tıklayınca yan panelde tam ilgili kanıtın açılması. Kullanıcı “bu sayı nereden geldi?” sorusuna sayfadan ayrılmadan cevap alır.
 
+Araştırma geçmişi satırlıdır. Teklif adı ve kullanılan sürüm aynı hücrede görünür. Bölge, tarih ve durum masaüstünde hizalı sütunlarda, dar ekranda aynı kaydın alt satırında okunur. Aksan rengi birincil eylem, seçim ve odak için kullanılır. [Prospect UI becerisi](.agents/skills/prospect-ui/SKILL.md)
+
 ## Başlangıç tokenları
 
 Bunlar uygulamada kontrast/okunabilirlik kontrolüyle doğrulanacak tasarım kararlarıdır.

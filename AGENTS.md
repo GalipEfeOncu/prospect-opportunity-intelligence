@@ -35,6 +35,8 @@ Kaynak hakları/robots/rate limit, SSRF, provider token/byte/time/global budget 
 
 ## UI/UX
 
+Prospect ekranı tasarlarken, iyileştirirken veya görsel inceleme yaparken [prospect-ui](.agents/skills/prospect-ui/SKILL.md) becerisini kullan.
+
 `PRODUCT.md`, `DESIGN.md`, `docs/design/experience-spec.md` oku. İş menüsü ve hesap tercihlerini ayır; tema/dil Ayarlar altında. Genel AI dashboardu, dekoratif KPIlar, sahte sosyal kanıt yok. Kanıt/uygunluk/taslak ilişkisi açık olmalı. Desktop ve dar ekran, klavye/odak, uzun Türkçe, boş/hata/kısmi durumları doğrula. Tasarım şartnamesini çalışan ekran gibi raporlama.
 
 ## Doğrulama

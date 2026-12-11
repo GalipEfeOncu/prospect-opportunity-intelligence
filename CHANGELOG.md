@@ -6,6 +6,7 @@ Notable repository and product changes, newest first. Keep entries factual and u
 
 - Türkçe çalışma alanında teklif oluşturma ve sürümleme, üç adımlı araştırma formu ve ayrı Ayarlar ekranı açıldı. Tema seçimi saklanır.
 - Araştırma formu gerçek yerel iş ve kota kaydı oluşturur. Tarayıcı kontrolleri ayrı geçici veri tabanlarında çalışır.
+- Prospect UI becerisi depoya eklendi. Araştırma geçmişi kullanılan teklif sürümünü, pazarı, kayıt tarihini ve durumu taranabilir satırlarda gösterir.
 
 ## 2026-12-11 — M1 B3 araştırma kabulü ve çalışma alanı ayrımı
 

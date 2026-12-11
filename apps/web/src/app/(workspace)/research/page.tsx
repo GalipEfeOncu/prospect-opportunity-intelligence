@@ -8,6 +8,13 @@ import { regionName, runLabels } from "../../../workspace/fields";
 
 export const metadata = { title: "Araştırmalar" };
 
+const researchDate = new Intl.DateTimeFormat("tr-TR", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Europe/Istanbul",
+});
+
 export default async function Research() {
   const workspace = await requireDemoWorkspace();
   const [runs, quota] = await Promise.all([
@@ -17,10 +24,7 @@ export default async function Research() {
   return (
     <>
       <div className="page-title">
-        <div>
-          <h1>Araştırmalar</h1>
-          <p>Teklifine uygun firmalar için araştırma oluştur.</p>
-        </div>
+        <h1>Araştırmalar</h1>
         <Link className="button" href="/research/new">
           Yeni araştırma
         </Link>
@@ -39,23 +43,39 @@ export default async function Research() {
               </p>
             </div>
           ) : (
-            <ul className="entry-list">
-              {runs.map((run) => (
-                <li key={run.id}>
-                  <Link className="entry-row" href={`/research/${run.id}`}>
-                    <span>
-                      <strong>{run.offer?.name ?? "Araştırma"}</strong>
-                      <small>
-                        {regionName(run.region)} · {run.target_count} hedef
-                      </small>
-                    </span>
-                    <span className="run-status">
-                      {runLabels[run.state] ?? run.state}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <>
+              <div className="research-row research-columns" aria-hidden="true">
+                <span>Teklif</span>
+                <span>Bölge ve hedef</span>
+                <span>Oluşturuldu</span>
+                <span>Durum</span>
+              </div>
+              <ul className="entry-list">
+                {runs.map((run) => (
+                  <li key={run.id}>
+                    <Link
+                      className="entry-row research-row"
+                      href={`/research/${run.id}`}
+                    >
+                      <span className="research-offer">
+                        <strong>{run.offer?.name ?? "Araştırma"}</strong>
+                        {run.offer && <small>Sürüm {run.offer.version}</small>}
+                      </span>
+                      <span className="research-region">
+                        {regionName(run.region)}
+                        <small>{run.target_count} hedef sonuç</small>
+                      </span>
+                      <time className="research-date" dateTime={run.created_at}>
+                        {researchDate.format(new Date(run.created_at))}
+                      </time>
+                      <span className="run-status">
+                        {runLabels[run.state] ?? run.state}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </section>
         <aside className="panel quota-panel">

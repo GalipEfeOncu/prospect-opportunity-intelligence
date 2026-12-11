@@ -310,6 +310,38 @@ a {
   display: block;
   margin-top: 0.1rem;
 }
+.research-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(6rem, 0.47fr) minmax(6rem, 0.4fr)
+    4.25rem;
+  grid-template-areas: "offer region date status";
+  column-gap: 0.75rem;
+}
+.research-columns {
+  padding: 0.55rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.research-offer {
+  grid-area: offer;
+}
+.research-region {
+  grid-area: region;
+  font-size: 0.875rem;
+}
+.research-date {
+  grid-area: date;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.research-row .run-status {
+  grid-area: status;
+  white-space: normal;
+}
 .entry-actions {
   display: flex;
   flex-wrap: wrap;
@@ -585,6 +617,18 @@ button:disabled {
   .offer-row {
     align-items: flex-start;
     flex-direction: column;
+  }
+  .research-columns {
+    display: none;
+  }
+  .research-row:not(.research-columns) {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: "offer status" "region date";
+    align-items: start;
+    row-gap: 0.55rem;
+  }
+  .research-date {
+    text-align: end;
   }
 }
 

@@ -29,3 +29,7 @@ Teklif güncellendiğinde eski araştırmalar kendi sürümünde kalır. Araşt�
 ## Sunumda anlatabilirsin
 
 “Bir teklif kaydediyorum. Araştırma başlatınca uygulama o teklifin sürümünü ve ayırdığım analiz hakkını saklıyor. Bağlantı kopup tekrar denersem aynı araştırmayı geri alıyorum.”
+
+## UI becerisi ve ilk uygulaması
+
+Impeccable ve Anthropic frontend-design incelendi. Prospect'in ekran kararları için [depoya özel prospect-ui](../../../.agents/skills/prospect-ui/SKILL.md) seçildi. İlk uygulamada araştırma geçmişinin satırları gerçek teklif sürümü, bölge, hedef, oluşturulma tarihi ve durumla düzenlendi. Dar ekranda başlık ve durum önde kalır.

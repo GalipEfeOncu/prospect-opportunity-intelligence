@@ -163,8 +163,13 @@ test("creates and versions an offer, retries one research request, and keeps set
     "1",
   );
   await menu.getByRole("link", { name: "Araştırmalar" }).click();
-  await expect(page.getByRole("link", { name: new RegExp(name) })).toHaveCount(
-    1,
+  const savedResearch = page.getByRole("link", { name: new RegExp(name) });
+  await expect(savedResearch).toHaveCount(1);
+  await expect(savedResearch).toContainText("Sürüm 1");
+  await expect(savedResearch).toContainText("Elazığ");
+  await expect(savedResearch.locator("time")).toHaveAttribute(
+    "datetime",
+    /^\d{4}-\d{2}-\d{2}/,
   );
   await page.screenshot({
     path: info.outputPath("research-list.png"),

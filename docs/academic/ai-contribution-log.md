@@ -4,6 +4,7 @@
 
 - İnsan: B3 sonrası aynı uygulama, kontrol ve küçük `main` commit'leri düzeniyle devam edilmesini istedi.
 - Agent: Türkçe çalışma alanını, teklif sürümleme fonksiyonunu, teklif ve araştırma rotalarını, form akışını ve ayrı Ayarlar ekranını hazırladı. Masaüstü ve 390 pikselde tarayıcı testlerini, veri tabanı kontrollerini ve tasarım izlenebilirliğini tamamladı. [Oturum ve kanıt](../learning/sessions/2026-12-11-m1-b4-workspace-forms.md)
+- İnsan, görsel dilin genel AI arayüz şablonlarından ayrılmasını istedi ve beceri seçimini agent'a bıraktı. Agent mevcut seçenekleri inceleyip [Prospect UI becerisini](../../.agents/skills/prospect-ui/SKILL.md) oluşturdu ve araştırma geçmişine uyguladı.
 - Araştırma sonucu, bağımsız kullanılabilirlik çalışması ve canlı veri deneyi bu oturumun dışındadır.
 
 ## 2026-12-11 — M1 B3 çalışma alanı ve araştırma kabulü
