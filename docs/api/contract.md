@@ -1,11 +1,11 @@
 # İç API sözleşmesi v1 — tasarım
 
-Henüz ürün endpointleri uygulanmadı. Authenticated tenant sunucuda sessiondan çözülür; gövdedeki tenant_id yetki kaynağı değildir. Teklif sürümü, gözlem ve puan dökümünün ilk iç tipleri [domain paketinde](../../packages/domain/README.md) yer alır. HTTP gövdesi doğrulaması ve JSON alanlarına eşleme endpoint işiyle yapılacak.
+B4, yerel demo için `POST /api/v1/offers`, `PATCH /api/v1/offers/{id}` ve `POST /api/v1/analysis-runs` rotalarını uygular. Çalışma alanı oturumdan çözülür. Formlarda istemci çalışma alanı kimliği gönderemez. Teklif sürümü, gözlem ve puan tipleri [domain paketinde](../../packages/domain/README.md). Diğer yollar tasarım kapsamındadır.
 
 ## Kaynaklar
 
-- `POST /api/v1/offers`: onaylı hizmet/koşullar; immutable version üretir. `PATCH /offers/{id}` yeni version ekler, eski runı değiştirmez.
-- `POST /api/v1/analysis-runs`: `offer_version_id`, `mode: discovery|domains`, sektör/bölge veya domain listesi, `target_count` (1–20), `min_fit` (0–100); Idempotency-Key zorunlu. 202 + run_id, state, quota reservation, sınırlar. Aday tarama bütçesi sonuç sayısından ayrıdır.
+- `POST /api/v1/offers`: `name`, `problem`, `regions`, isteğe bağlı `exclusion` ve tam TL cinsinden `price_min`/`price_max` kabul eder. 201 ve `offer_id`, `version_id`, `version` döndürür. `PATCH /api/v1/offers/{id}` ayrıca `expected_version` ister, yeni sürüm ekler ve 200 döndürür. Başka bir düzenleme varsa 409 verir.
+- `POST /api/v1/analysis-runs`: B4 `offer_version_id`, `mode: discovery`, `sector`, `region`, `target_count` (1–20), `min_fit` (0–100) ve `max_analyses` (en az hedef, en çok 20) kabul eder. `Idempotency-Key` zorunlu. 202 ve `run_id`, `state`, `reserved_units` döner. Yerel keşif için seçili teklif sürümünün bölgesi kullanılır. Domain listesi sonraki aşamadır.
 - `GET /api/v1/analysis-runs/{id}`: state, counts (aday/analiz/uygun/bilinmeyen), stop_reason, kısmi sonuç, pagination. Limit en çok 50; cursor tenant/run scoped.
 - `GET /api/v1/analysis-runs/{id}/candidates/{candidateId}`: score_components, coverage, freshness, evidence ve limitations.
 - `POST /api/v1/analysis-runs/{id}/cancel`: tekrar güvenli iptal; uçuşta çağrı olabileceği belirtilir.

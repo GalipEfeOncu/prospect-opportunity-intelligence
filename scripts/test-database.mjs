@@ -151,6 +151,37 @@ export async function runDatabaseChecks(
     [a, b],
     [b, a],
   ]) {
+    const offerUpdate = {
+      p_tenant_id: own.tenantId,
+      p_offer_id: null,
+      p_expected_version: null,
+      p_name: "Örnek teklif",
+      p_problem: "Örnek randevu yolunu düzenler.",
+      p_regions: ["tr-23"],
+      p_exclusion: null,
+      p_price_min: null,
+      p_price_max: null,
+    };
+    const saveOffer = (body) =>
+      own.db("rpc/save_appointment_offer", {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+    rejected(
+      await saveOffer({ ...offerUpdate, p_tenant_id: other.tenantId }),
+      404,
+      "workspace_not_found",
+    );
+    const [otherOffer] = (await other.db("offer?select=id")).body;
+    rejected(
+      await saveOffer({
+        ...offerUpdate,
+        p_offer_id: otherOffer.id,
+        p_expected_version: 1,
+      }),
+      404,
+      "offer_not_found",
+    );
     assert.deepEqual(await own.db("tenant?select=id"), {
       status: 200,
       body: [{ id: own.tenantId }],
@@ -343,7 +374,7 @@ export async function runDatabaseChecks(
     stack.sql(
       "select version from supabase_migrations.schema_migrations order by version;",
     ),
-    "20261211000000\n20261211000100",
+    "20261211000000\n20261211000100\n20261211000200",
   );
   assert.equal(counts(stack, a.tenantId), "1|1|1|4");
   assert.equal(counts(stack, b.tenantId), "2|2|2|5");

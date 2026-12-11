@@ -30,5 +30,6 @@ ADR, “ne seçtik, neden, bedeli ne, ne zaman değiştireceğiz?” kaydıdır.
 - [0024 — M1 B1 yerel web temeli ve araç zinciri (0012 yerine)](0024-local-web-foundation.md)
 - [0025 — Teklif sürümü ve puanlama girdileri](0025-domain-scoring-inputs.md)
 - [0026 — Araştırma kaydı ve kota rezervasyonunu birlikte oluştur](0026-atomic-research-admission.md)
+- [0027 — Teklif ve araştırma formlarının sunucu sınırı](0027-workspace-forms-boundary.md)
 
 Şablon: [000-template](000-template.md). Her karar ilgili product/API/schema/güvenlik belgelerine yansır. Araştırma ile çalışma sonucu ayrı kayıt edilir.

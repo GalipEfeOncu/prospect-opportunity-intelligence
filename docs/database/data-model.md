@@ -10,6 +10,8 @@ B2 [domain sözleşmesi](../../packages/domain/README.md), teklif sürümü, kan
 
 RLS, oturumun üyeliğine göre çalışma alanı, teklif, araştırma ve kullanım hakkı okumalarını ayırır. Üye doğrudan tabloya yazamaz. `start_analysis_run`, Auth kimliğini denetler ve çalışma alanı satırını kilitler. İstek anahtarı çalışma alanına özeldir. Aynı anahtar ve içerikte önceki kayıt döner. Yeni istekte kota, analiz tavanı ve aktif iş koşulu hesaplanır. Araştırma, iş ve rezervasyon tek işlemde birlikte yazılır. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md)
 
+B4'te [teklif sürümü migration'ı](../../supabase/migrations/20261211000200_offer_versions.sql) `save_appointment_offer` fonksiyonunu ekler. İlk teklif ve ilk sürüm bir işlemde oluşturulur. Düzenleme, mevcut sürüm numarası beklenenle uyuşuyorsa yeni satır ekler. Araştırma yabancı anahtarı seçilen eski sürümü okumaya devam eder. [ADR 0027](../architecture/adr/0027-workspace-forms-boundary.md)
+
 İşin alınması, sonucun yazılması ve harcanmayan hakkın geri bırakılması sonraki aşamadadır. Aşağıdaki diğer kayıtlar ürün tasarımındaki hedefi gösterir.
 
 ## Kayıtlar

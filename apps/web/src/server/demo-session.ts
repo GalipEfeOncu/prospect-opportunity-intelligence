@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import {
@@ -46,7 +47,7 @@ export async function endDemoSession() {
   (await cookies()).delete(cookieName);
 }
 
-export async function getDemoWorkspace() {
+export const getDemoWorkspace = cache(async function () {
   const config = readDemoConfig(process.env);
   if (!config) return { state: "setup" } as const;
 
@@ -70,5 +71,18 @@ export async function getDemoWorkspace() {
 
   return error || !data
     ? ({ state: "unavailable" } as const)
-    : ({ state: "ready", name: data.name } as const);
-}
+    : ({
+        state: "ready",
+        name: data.name,
+        tenantId: demoTenantId,
+        client: createClient(config.origin, config.anonKey, {
+          accessToken: async () => token,
+          global: { fetch: createDemoFetch(config.origin) },
+        }),
+      } as const);
+});
+
+export type DemoWorkspace = Extract<
+  Awaited<ReturnType<typeof getDemoWorkspace>>,
+  { state: "ready" }
+>;
