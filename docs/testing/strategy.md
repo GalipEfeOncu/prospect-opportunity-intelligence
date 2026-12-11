@@ -1,10 +1,12 @@
 # Doğrulama stratejisi
 
-Şu an uygulama yok. `node scripts/check-docs.mjs` yalnız doküman yolu/ADR/runtime/tutarlılık denetimidir. Test/benchmark sonucu yerine geçmez.
+`node scripts/check-docs.mjs` doküman yolu, ADR ve sürüm tutarlılığını denetler. Çalışan akışın kontrolleri aşağıdadır.
 
 ## M1 test yapısı
 
-Vitest: saf rubric/normalization/schema ve sentetik HTML fixture. PostgreSQL/Supabase disposable integration: RLS, composite FK, idempotency, atomik quota/outbox. Playwright: ana UI yolu ve erişilebilir etkileşim; aynı araç ileride browser fallback için kullanılsa da test/üretim yetkileri ayrıdır. Bağımlılıklar M1de tam pinlenecek, henüz kurulu değil.
+- B1: `pnpm check:web` sırayla biçim, lint, TypeScript, Node birim testleri ve derlemeyi çalıştırır. [Birim testi](../../apps/web/tests/demo-config.test.ts) yalnız demo profilinin ve yerel veri bağlantısının çalışmasına izin veren ayarları denetler.
+- B1: `pnpm test:browser` gerçek yerel Auth ve PostgREST üzerinde giriş, yetkili okuma ve çıkışı masaüstü ve 390 pikselde çalıştırır. Anonim erişim reddedilir, tek sentetik kullanıcı üyesi olmadığı çalışma alanını göremez ve tarayıcı dış istek başlatmaz. [Tarayıcı testi](../../apps/web/tests/demo.spec.ts)
+- B2–B7: saf puan kuralları, sentetik HTML, iki kimlikle çapraz tenant erişimi, bileşik veri tabanı kısıtları, idempotency, kota/outbox ve ürünün tam Playwright akışı kendi kabul koşullarıyla eklenir.
 
 [UC-01 izlenebilirlik tablosu](research-traceability.md), ilgili kabul koşullarını tasarıma ve beklenen kontrollere bağlar.
 
@@ -21,7 +23,7 @@ Vitest: saf rubric/normalization/schema ve sentetik HTML fixture. PostgreSQL/Sup
 
 ## Ücretsiz demo kabulü
 
-[Çalışma profilleri](../architecture/execution-profiles.md) test kapsamına dahildir: ilk indirmelerden sonra dış internet yokken yeniden başlatma ve E2E, dış çağrı yokluğu, demo/live config ayrımı, generation_method/provenance, güvenli yerel reset. Demo profili gerçek API anahtarı yanlışlıkla bulunsa bile kullanmaz; live profil eksik yapılandırmada fixture cevabı vermez. Bunlar henüz yazılmamış kabul testleridir.
+[Çalışma profilleri](../architecture/execution-profiles.md) M1 kapanış kapsamını tanımlar. B1 yerel giriş ve yalnız demo yapılandırmasını sınar. B7'de internet kapalı yeniden başlatma ve tam akış, tüm dış bağlantıların gözlemi, taslak/veri kökeni ve güvenli reset kanıtı gerekir.
 
 ## AI eval
 

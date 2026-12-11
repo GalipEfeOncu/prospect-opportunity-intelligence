@@ -17,10 +17,10 @@ Teklif: “Randevu taleplerini çevrim içi toplayıp WhatsApp'a yönlendiriyoru
 
 ## İlk teknoloji kararları
 
-Next.js + TypeScript kullanıcı ekranını ve API'yi; PostgreSQL/Supabase kalıcı kayıt ve kimliği; Trigger.dev uzun analiz işlerini üstlenecek. Crawlee/Cheerio web sayfasından olgu çıkaracak. AI yalnızca gerektiğinde metni yapılandıracak ve kanıta bağlı taslak yazacak. Puanı sürümlenmiş kurallar hesaplayacak. Bunlar uygulama kararlarıdır; kurulu veya canlı oldukları anlamına gelmez.
+Next.js ve TypeScript, ilk yerel ekranı çalıştırır. Supabase Auth ve PostgreSQL örnek hesabı ve çalışma alanını sağlar. Tasarımda Trigger.dev uzun analiz işlerini, Crawlee/Cheerio sayfa incelemesini üstlenecek. Puanı sürümlenmiş kurallar hesaplayacak. AI yalnızca gerektiğinde metni yapılandıracak ve kanıta bağlı taslak yazacak.
 
 ## Şimdi ne yapılabilir?
 
-M1: sentetik firmalarla uçtan uca demo. M2: izinli/sınırlı kaynaklarda tarama ve AI değerlendirmesi. M3: küçük gerçek kullanıcı denemesi. M4: ödeme ve ticari yayın. [Yol haritası](product/roadmap.md) her aşamanın bitiş kanıtını verir.
+B1'de yerel örnek çalışma alanı açılabilir. [Yerel kurulum rehberi](../apps/web/README.md) · [B2 ve sonraki işler](product/implementation-backlog.md) · [Yol haritası](product/roadmap.md)
 
 Her iş bittiğinde agent şunu anlatır: **Ne yaptım? Bu kavram ne? Bizde nerede kullanıldı? Nasıl kontrol ettim? Neyi henüz bilmiyoruz?** Ayrıntılar [öğrenme dosyasında](learning/README.md), karar nedenleri ADR'dedir.

@@ -2,7 +2,7 @@
 
 A private product design for helping small agencies and independent B2B providers in Türkiye find prospects, review the evidence for a fit and draft an outreach message.
 
-**Status:** M0 · product and engineering design · **Stack:** Node.js · pnpm documentation workspace
+**Status:** M1 B1 · local synthetic workspace · **Stack:** Next.js · TypeScript · Supabase
 
 ## What it does
 
@@ -12,11 +12,15 @@ A private product design for helping small agencies and independent B2B provider
 
 ## Getting started
 
-Read [Start Here](./docs/START-HERE.md) and the [current handoff](./MEMORY.md). Use the Node.js version pinned in [`package.json`](./package.json) to run the documentation check:
+Install Node.js 24.24.0, pnpm 12.9.1 and Docker with Compose v2. Start Docker and run these commands from the repository root.
 
 ```sh
-node scripts/check-docs.mjs
+pnpm install --frozen-lockfile
+pnpm demo:setup
+pnpm dev
 ```
+
+Open <http://127.0.0.1:3000> and choose **Demoya gir**. This signs in to a synthetic account and shows its **Örnek Ajans** workspace from the local database. See [the web setup and test guide](./apps/web/README.md) for timing, requirements and shutdown.
 
 ## Project structure
 
@@ -27,11 +31,11 @@ node scripts/check-docs.mjs
 
 ## Validation
 
-The repository check covers document structure and references. The synthetic end-to-end demo is the next implementation milestone.
+The repository checks cover Markdown references, formatting, lint, TypeScript, unit tests and the optimized build. Playwright covers the synthetic workspace flow at desktop and 390px. See [the test strategy](./docs/testing/strategy.md) for commands and scope.
 
 ## Scope and limitations
 
-Live collection, commercial validation, payment and public deployment each have separate milestones. This repository currently contains planning artifacts and a workspace scaffold.
+The local foundation covers signing in, reading an authorized sample workspace and signing out. Offer modeling, research, scoring and drafting are later M1 items. Live collection, commercial validation, payment and public deployment each have separate milestones.
 
 ## Documentation
 

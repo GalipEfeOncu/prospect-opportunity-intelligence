@@ -1,6 +1,6 @@
-# Veri modeli — uygulanmamış sözleşme
+# Veri modeli
 
-PostgreSQL; versioned SQL migrations. Fiziksel migration M1de eklenecek.
+M1 B1, PostgreSQL'de `tenant` ve `membership` tablolarını [ilk SQL migration](../../supabase/migrations/20261211000000_workspace_access.sql) ile kurar. Örnek çalışma alanları [seed dosyasından](../../supabase/seed.sql) gelir. Üyelik Auth kimliğine bağlıdır. B1'deki RLS, kullanıcının yalnız kendi üyeliğini ve bağlı çalışma alanını okumasını sağlar. Aşağıdaki diğer kayıtlar ürün tasarımıdır.
 
 ## Kayıtlar
 

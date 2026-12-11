@@ -32,3 +32,30 @@ jobs:
         run: node --check scripts/check-docs.mjs
       - name: Check documentation and runtime pins
         run: node scripts/check-docs.mjs
+
+  web:
+    name: Web checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install pinned pnpm
+        run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check format, lint, types, tests and build
+        run: pnpm check:web
+      - name: Start local Supabase and seed demo
+        run: pnpm demo:setup
+      - name: Install Chromium
+        run: pnpm --filter @prospect/web exec playwright install --with-deps chromium
+      - name: Verify local demo in the browser
+        run: pnpm test:browser

@@ -9,7 +9,7 @@ Karar [ADR 0023'te](../architecture/adr/0023-solo-main-workflow.md) kayıtlıdı
 3. Doğrulanmış tek amaçlı değişikliği commit et. Normal `git push origin main` ile gönder. Uzak dal ilerlediyse değişiklikleri inceleyip geçmişi koruyarak uzlaştır.
 4. GitHub'daki commit kimliğinin yerel `HEAD` ile aynı olduğunu ve Actions sonucunu doğrula. Geri alma gerektiğinde yeni bir düzeltme veya `git revert` commit'i kullan.
 
-İlk aktarım boş main üzerine başlangıç commitidir. GitHub'a push, web uygulamasını internette yayına almak değildir. Şu an deployment workflowu ve çalışan uygulama yok.
+GitHub kaynak kodunu ve doğrulama sonuçlarını saklar. M1 B1 web uygulaması [yerel kurulumla](../../apps/web/README.md) çalışır.
 
 ## SSH erişimi
 
@@ -19,7 +19,7 @@ SSH bağlantısında GitHub'ın resmî Ed25519 sunucu parmak izi doğrulanır. D
 
 ## Otomatik kontrol
 
-[Workflow](../../.github/workflows/docs.yml): push/main, pull request ve elle çalıştırma. Document checks işi Node sözdizimi ve belge bağlantısı/ADR/pin denetimini yapar. Secret kullanmaz, salt okunur tokenla çalışır. App test/build, harici URL kontrolü veya güvenlik sertifikasyonu değildir. Çalışma başına 5 dakika sınırı, aynı ref için concurrency iptali; plan kotası biterse ücretli kullanım açmak yerine değerlendir.
+[Workflow](../../.github/workflows/docs.yml) `main` push'unda, PR'da ve elle çalışır. **Document checks** (5 dakika) Node sözdizimi, bağlantılar, ADR ve sürüm pinlerini doğrular. **Web checks** (12 dakika) sabit sürümlerle temiz kurulum, biçim, lint, tip, birim testleri, derleme ve aynı runner'da geçici yerel Supabase ile Chromium testlerini çalıştırır. Token salt okunurdur ve yerel demo ayarları her çalışmada üretilir. Aynı ref için eski çalışma iptal edilir.
 
 ## Doğrulanan hesap durumu
 

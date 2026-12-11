@@ -2,6 +2,11 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-11 — M1 B1 yerel web temeli
+
+- Next.js ekranı yerel Supabase ile sentetik çalışma alanına giriş, yetkili okuma ve çıkış sağlar.
+- Sabit sürümlü kurulum, SQL migration ve masaüstü ile 390 piksel giriş testleri eklendi. GitHub Actions belge ve web kontrollerini çalıştırır.
+
 ## 2026-12-11 — Tek geliştiricili GitHub akışı
 
 - Doğrulanan rutin değişiklikler küçük commit'lerle doğrudan `main`e gönderilir. İnceleme gerektiğinde çalışma dalı ve PR kullanılabilir. Belge kontrolleri `main` push'unda çalışır. Karar ADR 0023'te kayıtlıdır.

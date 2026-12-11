@@ -1,6 +1,6 @@
 # Demo ve ticari çalışma profilleri
 
-Durum: 2026-10-07 kabul edilmiş tasarım; uygulama yok. [ADR0021](adr/0021-zero-provider-cost-demo.md) ve [AI politikası](adr/0020-ai-policy-no-gemini.md) geçerli.
+M1 B1'de yerel Next.js ekranı, Supabase Auth, tarihli SQL ve sentetik çalışma alanı okuması uygulanmıştır. Demo açma ve durdurma komutları [kurulum rehberinde](../../apps/web/README.md), yerel sınır [ADR 0024'te](adr/0024-local-web-foundation.md) yer alır. Aşağıdaki tam demo ve ticari profil [ADR 0021](adr/0021-zero-provider-cost-demo.md) ile [AI politikasına](adr/0020-ai-policy-no-gemini.md) dayanır.
 
 ## Ortak kalanlar
 
@@ -34,4 +34,4 @@ Sunucu konfigürasyonu `execution_profile=demo|live`; istemcinin gönderdiği pr
 3. Harici bağlantı gözlemi: localhost/container içi dışında deneme akışında dış çağrı yok; gerçek provider anahtarlarının olmaması akışı bozmaz.
 4. Bilerek demo ortamına provider config konduğunda dış çağrı yapılamadığını doğrula; live profil eksik config ile demo sonucu üretememeli.
 5. Aynı HTML/kurallar aynı puanı verir; farklı puanı etkileyen gözlem gerçekten sonucu değiştirir. İki tenant negatif testi, kota/iptal/silme ve 390px/klavye kontrolleri geçer.
-6. Güvenli demo reset sonrası aynı sunum tekrarlanır; reset production adresinde çalışmayı reddeder. Script adları M1de gerçekten uygulanınca belgelenir; şu an çalışır komut yok.
+6. Güvenli demo reset sonrası aynı sunum tekrarlanır. Reset production adresinde çalışmayı reddeder. B1'deki `pnpm demo:stop` veriyi korur. Reset komutu B7 kabulüne dahildir.
