@@ -1,5 +1,11 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-11 — M1 B5 yerel örnek araştırma
+
+- İnsan: örnek araştırmayı çalıştırma, puan ve kanıt ilişkisini `prospect-ui` ile gösterme, test etme ve küçük commit'lerle `main`e gönderme isteğini verdi.
+- Agent: yerel işleyiciyi, iş sahipliği ve kota uzlaştırmasını, puanla ilişkili gözlem panelini ve ilgili testleri uyguladı. [Oturum ve kanıt](../learning/sessions/2026-12-11-m1-b5-fixture-research.md)
+- Örnekler sentetiktir. Bağımsız pazar, kullanıcı veya model değerlendirmesi yapılmadı.
+
 ## 2026-12-11 — M1 B4 çalışma alanı ve formlar
 
 - İnsan: B3 sonrası aynı uygulama, kontrol ve küçük `main` commit'leri düzeniyle devam edilmesini istedi.

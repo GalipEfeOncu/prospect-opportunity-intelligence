@@ -5,18 +5,18 @@
 ## Current state
 
 - **Project:** `prospect-opportunity-intelligence`; current Windows checkout under `Documents/GitHub`. Working name not trademark/domain-cleared.
-- **Milestone:** M1 B1–B4 implemented and verified. B5 synthetic dispatch, research results and evidence panel are next. Drafts and M1 B7 offline acceptance remain pending.
+- **Milestone:** M1 B1–B5 implemented and verified. B6 evidence-grounded fixture drafts, copy/export and safe deletion are next. M1 B7 offline acceptance remains pending.
 - **Architecture course (2026-12-10):** `UC-01` scenario text, three UML sources and rendered previews, design examples and the acceptance-to-test table are available in `docs/design/README.md`. Tool decisions are in ADR 0022. The five course PDFs are referenced by page in `docs/academic/course-and-capstone.md`. The Prospect final rubric and application test results remain open.
 - **User goals:** learning/understanding agent work, CV, school/competition presentation, and a sellable product. 10–20 paying customers is a goal, not a forecast.
 - **Accepted product direction:** offer → bounded company discovery → evidence → explainable fit score → selected-company personalized email drafts. Later: sampled market-to-service opportunity comparisons. Fit score is not purchase probability. No sending/contact enrichment.
 - **First family:** appointment-based businesses, online request intake / WhatsApp routing. Engineering starting choice, not validated demand. Internal reminder/CRM use, budgets and lost revenue cannot be inferred from sites.
 - **Critical gate change:** M1 synthetic learning/demo does not wait for concierge sales validation. M2 live sources/models, M3 real-user pilot and M4 payments/production each have separate evidence and authorization gates. Broad databases remain excluded.
-- **Latest session:** 2026-12-11 M1 B4 added Turkish workspace navigation, offer creation/editing, three-step research with a real accepted record, and separate Settings with persistent theme. See `docs/learning/sessions/2026-12-11-m1-b4-workspace-forms.md`.
-- **UI skill:** `.agents/skills/prospect-ui/SKILL.md` is the project-local design and review skill. The user wants a distinctive, work-focused visual language. Use the current research history row and the documented evidence relationship when developing B5.
-- **DoD:** B4 verified keyboard and validation, desktop and 390px browsers, offer revision history and research request replay following a lost response. B5–B7 and commercial/live gates remain open.
-- **Code state:** Next.js in `apps/web`; local startup in `scripts/demo-stack.mjs` and `supabase/compose.yml`; three SQL migrations and synthetic seed. ADR 0027 records form boundaries. Node 24.24.0 and pnpm 12.9.1 pinned. The standing demo serves `http://127.0.0.1:3000`.
+- **Latest session:** 2026-12-11 M1 B5 added fixture-only research dispatch, settlement, and a result/evidence panel. See `docs/learning/sessions/2026-12-11-m1-b5-fixture-research.md`.
+- **UI skill:** `.agents/skills/prospect-ui/SKILL.md` is the project-local design and review skill. B5 uses it for the candidate list, contribution links, and separate mobile evidence view.
+- **DoD:** B5 verified result/evidence and keyboard navigation, desktop and 390px Chromium, partial/empty/quota, cancellation and stale lease fencing. B6–B7 and commercial/live gates remain open.
+- **Code state:** Next.js in `apps/web`; four SQL migrations and synthetic seed. `apps/web/scripts/demo-web.mjs` starts Next and the local worker together. ADR 0028 records fixture/evidence boundaries. Node 24.24.0 and pnpm 12.9.1 pinned. The standing demo serves `http://127.0.0.1:3000`.
 - **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. Gemini excluded by explicit user instruction (ADR0020); GPT-6 Luna remains a live candidate against rules-only baseline, no benchmark winner. ADR0021 requires local provider-free demo after initial setup: same domain/API/SQL, local DB/Auth/jobs, synthetic HTML and template drafts; no cloud trial dependency. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
-- **Verification:** B4 frozen install, four web unit tests, lint/types/build, disposable DB and two isolated browser flows passed. Inspected desktop and mobile screenshots and verified standing demo login and the new research form after migration. Document checker covers 27 ADRs.
+- **Verification:** B5 frozen install, 12 domain and four web unit tests, lint/types/build, disposable DB and desktop/390px Chromium passed. Inspected desktop/mobile light and mobile dark evidence. Document checker covers 28 ADRs.
 - **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence. The Windows checkout uses a repository-scoped SSH key and `ssh.github.com:443`. Course changes reached `main` unchanged by fast-forward at `d08106b`. GitHub marked draft PR #3 merged. The user wants routine scoped commits pushed directly to `main` with local checks before and Actions verification after. See ADR 0023 and `docs/operations/github-workflow.md`.
 
 ## Known issues, debt and risks
@@ -26,9 +26,9 @@
 - Company-fit rubric and thresholds remain experimental. B2 enforces explicit counterevidence and equivalent-solution exclusions. Real observations, provider/source authorization and held-out labels remain open.
 - No company: seller/product/payout approval and Turkish tax/document obligations unresolved. Official iyzico docs distinguish individual payment links from company-required POS; do not promise subscription eligibility. GİB pages did not yield readable content, so no exemption conclusion was made.
 - B1 local start and login verified; Internet-disconnected full workflow and presentation hardware remain D10/B7. No local LLM selected. The demo draft path remains a planned evidence template.
-- B4 forms and Settings were inspected at desktop and 390px. B5 result/evidence and B6 draft flow still need their own checks.
+- B4 forms and B5 results/evidence were inspected at desktop and 390px. B6 drafts, copy/export and deletion still need their own checks.
 - D11 tracks the ESLint 9 lint-tool upgrade. Next's pinned React, accessibility and import lint plugins presently declare peer support through ESLint 9.
-- Review debt D1–D11 and risks R1–R10 before live gates. B3 covers tenant isolation for offers, run admission and reservations. Future worker/draft/export access, source/fetch limits, reservation settlement, cancellation, deletion and retention require their own tests.
+- Review debt D1–D11 and risks R1–R10 before live gates. B5 covers synthetic result isolation, worker ownership, reservation settlement and cancellation before publication. Live source/fetch limits, draft/export access, deletion and retention remain open.
 
 ## Pending decisions
 
@@ -41,8 +41,8 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 ## Next exact actions
 
 1. Read `docs/START-HERE.md`, `docs/product/implementation-backlog.md`, `agent-prompts/phase-5-bootstrap.md`, PRODUCT/DESIGN and relevant ADRs.
-2. B5: connect the outbox to a local fixture-only worker, persist candidate/evidence and score each candidate with the B2 rubric. Surface real job states and evidence on desktop and at 390px. Verify partial/empty/cancel/quota and reservation settlement.
-3. B6–B7: draft/delete flow and fully offline proof. Follow current UI and contract docs.
+2. B6: select candidates, generate fixture drafts from linked evidence, then edit/copy/export and delete. Verify claim references, CSV safety, tenant boundary and late worker fencing during deletion.
+3. B7: complete offline acceptance and capture reproducible demo evidence.
 4. After every meaningful task explain in simple Turkish: what changed, concept definition, how/where used, how checked, remaining limit; write a short learning session and factual AI contribution entry.
 5. Before live adapter/provider spend/customer data/production/payment follow relevant gate and explicit authorization. Do not recreate the original research phase or ask for already-granted routine decisions.
 
@@ -51,6 +51,15 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; the initial Git commit e7aab93 now provides the aligned foundation baseline. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
 
 ## Session log
+
+### 2026-12-11 — M1 B5 fixture research and linked evidence
+
+- Milestone and DoD: B5 starts a local Node worker with the demo, claims jobs from the PostgreSQL outbox using an expiring lease, scores fixed synthetic observations with B2, and publishes candidates, observation rows and settlement together. UI separates the score and evidence coverage, supports keyboard-linked source observations and a narrow evidence pane. No changes to external providers or B6 capabilities.
+- Exact implementation and design files: `git show --name-only --format= f9eaaf7` (worker, fixtures, database, DB integration, ADR and quotas) and `git show --name-only --format= 842c74e` (app launcher, UI, browser integration, documentation). Closeout files: `MEMORY.md`, `docs/academic/ai-contribution-log.md`, `docs/learning/glossary.md` and `docs/learning/sessions/2026-12-11-m1-b5-fixture-research.md`.
+- Decisions: local batch publication, retained lease checks, and released quota after cancellation or unavailable sources. Elazığ has four demo fixtures; Malatya is the empty case. The worker fetches only the selected loopback database origin. Evidence URLs identify synthetic records and are displayed as text. No dependency added.
+- Verification: `pnpm install --frozen-lockfile`, `pnpm check:domain` (12 unit), `pnpm check:web` (four unit, lint/type/build), `pnpm test:db`, `pnpm test:browser` (desktop and 390px), `node scripts/check-docs.mjs`, `node --check` on launcher scripts and `git diff --check` exited 0. The DB suite verified late publication after cancel, expired lease, duplicate completion and result/evidence isolation. Browser verified score and coverage, keyboard source links, partial, unavailable, quota rejection and empty. Inspected light desktop/mobile and dark mobile evidence.
+- Standing demo: `pnpm demo:setup` applied the fourth migration, then restarted the owned web process. Submitted one synthetic Elazığ run with a target of two and a cap of three. It published three candidates, ten observations, one eligible candidate and a partial status. Two synthetic analysis units were consumed, and the first candidate showed 85/100 with 100% evidence coverage.
+- Next: B6 evidence-linked drafts and safe deletion. Rollback: stop the local worker and preserve published results. Use a forward migration where persisted results already exist.
 
 ### 2026-12-11 — M1 B4 workspace, offer and research forms
 
