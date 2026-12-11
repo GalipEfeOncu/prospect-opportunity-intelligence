@@ -3,8 +3,8 @@
 Her iş AGENTS kapanışı ve kısa ders içerir; sıradaki milestone otomatik geçilmiş sayılmaz.
 
 1. **B1 / doğrulandı:** Sabit sürümlerle Next.js ve TypeScript temeli, yerel Supabase kurulumu ve sentetik çalışma alanı. Temiz kurulum, format/lint/typecheck/build, demo yapılandırması ve yerel giriş/okuma/çıkış doğrulandı. [Kurulum ve kontroller](../../apps/web/README.md) · [ADR 0024](../architecture/adr/0024-local-web-foundation.md)
-2. **B2 / sıradaki:** Domain offer/evidence/rubric sözleşmesi ve sentetik vakalar. Kabul: pozitif/unknown/çelişki/eski/eşdeğer çözüm puan testleri. Ders: schema ve deterministik kural.
-3. **B3:** SQL migration, sentetik iki tenant, auth sınırı, outbox/usage reservation. Kabul: disposable DB replay, negatif yetki ve double-submit/race. Ders: SQL, RLS, transaction/idempotency.
+2. **B2 / doğrulandı:** Teklif sürümü, gözlem ve puan dökümü [domain paketinde](../../packages/domain/README.md). Pozitif, bilinmeyen, çelişkili, eski ve eşdeğer çözüm vakaları sentetik testlerde doğrulandı. [ADR 0025](../architecture/adr/0025-domain-scoring-inputs.md)
+3. **B3 / sıradaki:** SQL migration, sentetik iki tenant, auth sınırı, outbox/usage reservation. Kabul: disposable DB replay, negatif yetki ve double-submit/race. Ders: SQL, RLS, transaction/idempotency.
 4. **B4:** Uygulama kabuğu ve teklif/araştırma formu; ayrı Ayarlar. Kabul: Türkçe, klavye, 390px; sentetik etiket. Ders: component, state, erişilebilirlik.
 5. **B5:** Simüle keşif ve job durumları → sonuç/kanıt paneli. Kabul: partial/empty/cancel/quota; kaynak/puan ilişkisi. Ders: queue, provenance.
 6. **B6:** Seçim → fixture taslak → düzenle/kopyala/export → silme. Kabul: claim referansları, CSV güvenliği, delete/late worker; uçtan uca kontrol. Ders: grounding ve veri yaşam döngüsü.

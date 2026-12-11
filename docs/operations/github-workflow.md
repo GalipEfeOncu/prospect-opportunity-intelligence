@@ -19,7 +19,7 @@ SSH bağlantısında GitHub'ın resmî Ed25519 sunucu parmak izi doğrulanır. D
 
 ## Otomatik kontrol
 
-[Workflow](../../.github/workflows/docs.yml) `main` push'unda, PR'da ve elle çalışır. **Document checks** (5 dakika) Node sözdizimi, bağlantılar, ADR ve sürüm pinlerini doğrular. **Web checks** (12 dakika) sabit sürümlerle temiz kurulum, biçim, lint, tip, birim testleri, derleme ve aynı runner'da geçici yerel Supabase ile Chromium testlerini çalıştırır. Token salt okunurdur ve yerel demo ayarları her çalışmada üretilir. Aynı ref için eski çalışma iptal edilir.
+[Workflow](../../.github/workflows/docs.yml) `main` push'unda, PR'da ve elle çalışır. **Document checks** (5 dakika) Node sözdizimi, bağlantılar, ADR ve sürüm pinlerini doğrular. **Application checks** (12 dakika) sabit sürümlerle temiz kurulum, domain ve web kontrolleri ile geçici yerel Supabase üzerinde Chromium testlerini çalıştırır. Token salt okunurdur ve yerel demo ayarları her çalışmada üretilir. Aynı ref için eski çalışma iptal edilir.
 
 ## Doğrulanan hesap durumu
 

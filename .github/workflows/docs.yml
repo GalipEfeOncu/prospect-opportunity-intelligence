@@ -34,7 +34,7 @@ jobs:
         run: node scripts/check-docs.mjs
 
   web:
-    name: Web checks
+    name: Application checks
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -51,6 +51,8 @@ jobs:
         run: npm install --global "$(node -p 'require("./package.json").packageManager')"
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
+      - name: Check domain format, lint, types, scoring tests and build
+        run: pnpm check:domain
       - name: Check format, lint, types, tests and build
         run: pnpm check:web
       - name: Start local Supabase and seed demo

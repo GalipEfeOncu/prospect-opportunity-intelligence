@@ -2,6 +2,11 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-11 — M1 B2 uygunluk kuralları
+
+- Domain paketi sürümlü teklif, kaynak izli gözlem, ayrı kanıt kapsamı ve beş kurallı ilk uygunluk puanını hesaplar.
+- Sentetik testler eski, çelişkili ve yetersiz kanıtı, yinelenen sinyalleri ve eşdeğer çözüm nedeniyle elemeyi kapsar. Kontroller GitHub Actions'a eklendi.
+
 ## 2026-12-11 — M1 B1 yerel web temeli
 
 - Next.js ekranı yerel Supabase ile sentetik çalışma alanına giriş, yetkili okuma ve çıkış sağlar.

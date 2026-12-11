@@ -28,5 +28,6 @@ ADR, “ne seçtik, neden, bedeli ne, ne zaman değiştireceğiz?” kaydıdır.
 - [0022 — UML kaynaklarını depoda sürümle](0022-versioned-uml.md)
 - [0023 — Tek geliştiriciyle doğrulanan commit'leri main'e gönder (0019 yerine)](0023-solo-main-workflow.md)
 - [0024 — M1 B1 yerel web temeli ve araç zinciri (0012 yerine)](0024-local-web-foundation.md)
+- [0025 — Teklif sürümü ve puanlama girdileri](0025-domain-scoring-inputs.md)
 
 Şablon: [000-template](000-template.md). Her karar ilgili product/API/schema/güvenlik belgelerine yansır. Araştırma ile çalışma sonucu ayrı kayıt edilir.

@@ -11,6 +11,7 @@ Durum: M1 için mantıksal UML görünümü. Sınıf ve işlem adları tasarım 
 - `ResearchService` araştırma başlatma işini koordine eder. `ResearchWorker` kabul edilmiş işi yürütür ve keşif için `SearchProvider` arayüzüne bağımlıdır.
 - Bir `AnalysisRun` tam olarak bir `OfferVersion` kullanır. Aynı teklif sürümü birden fazla araştırmaya bağlanabilir. Sürüm araştırma başladıktan sonra sabit kalır.
 - Araştırma sıfır veya daha çok aday içerir. Adayın gözlemleri bu araştırmaya aittir. Aday puanlama tamamlanana kadar puan kaydı bulunmayabilir. Bu görünüm pozitif puan katkılarını ve onları destekleyen bir veya daha fazla gözlemi gösterir.
+- B2'de `OfferVersion`, `Observation` ve `evaluateFit` saf [domain paketinde](../../packages/domain/README.md) yer alır. İşçi ve ekranın puanlamaya bağlanması sonraki aşamaların parçasıdır.
 - Dolu elmas, bu kullanım diliminde üst kayda bağlı yaşam döngüsünü gösterir. Sayfa çekimi, iş denemesi ve yetki kayıtları ayrı veri modeli ayrıntılarıdır. Kesikli ok bir bileşenin çağrı bağımlılığını gösterir.
 
 ## İki tasarım alternatifi

@@ -6,7 +6,8 @@
 
 - B1: `pnpm check:web` sırayla biçim, lint, TypeScript, Node birim testleri ve derlemeyi çalıştırır. [Birim testi](../../apps/web/tests/demo-config.test.ts) yalnız demo profilinin ve yerel veri bağlantısının çalışmasına izin veren ayarları denetler.
 - B1: `pnpm test:browser` gerçek yerel Auth ve PostgREST üzerinde giriş, yetkili okuma ve çıkışı masaüstü ve 390 pikselde çalıştırır. Anonim erişim reddedilir, tek sentetik kullanıcı üyesi olmadığı çalışma alanını göremez ve tarayıcı dış istek başlatmaz. [Tarayıcı testi](../../apps/web/tests/demo.spec.ts)
-- B2–B7: saf puan kuralları, sentetik HTML, iki kimlikle çapraz tenant erişimi, bileşik veri tabanı kısıtları, idempotency, kota/outbox ve ürünün tam Playwright akışı kendi kabul koşullarıyla eklenir.
+- B2: `pnpm check:domain` biçim, lint, tip, sentetik puanlama testleri ve derlemeyi çalıştırır. [Domain testleri](../../packages/domain/tests/scoring.test.ts) teklif sürümünü, kaynak izini, kapsamı, tazeliği, eşdeğer çözümü ve eleme koşullarını güvenceye alır.
+- B3–B7: sentetik HTML çıkarımı, iki kimlikle çapraz tenant erişimi, bileşik veri tabanı kısıtları, idempotency, kota/outbox ve ürünün tam Playwright akışı kendi kabul koşullarıyla eklenir.
 
 [UC-01 izlenebilirlik tablosu](research-traceability.md), ilgili kabul koşullarını tasarıma ve beklenen kontrollere bağlar.
 

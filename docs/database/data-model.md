@@ -2,6 +2,8 @@
 
 M1 B1, PostgreSQL'de `tenant` ve `membership` tablolarını [ilk SQL migration](../../supabase/migrations/20261211000000_workspace_access.sql) ile kurar. Örnek çalışma alanları [seed dosyasından](../../supabase/seed.sql) gelir. Üyelik Auth kimliğine bağlıdır. B1'deki RLS, kullanıcının yalnız kendi üyeliğini ve bağlı çalışma alanını okumasını sağlar. Aşağıdaki diğer kayıtlar ürün tasarımıdır.
 
+B2 [domain sözleşmesi](../../packages/domain/README.md), teklif sürümü, kanıt ve puan bileşeninin uygulama içi biçimini tanımlar. SQL'de teklif ve kanıt tabloları ile kaynak ve yetki eşlemesi henüz kurulmadı. Domain zaman girdileri epoch milisaniyesidir. PostgreSQL zaman damgalarına ve API yanıtlarına eşleme kalıcı kayıt ve endpoint kapsamına girer.
+
 ## Kayıtlar
 
 - `tenant`, `membership`: çalışma alanı ve kimlik yetkisi.

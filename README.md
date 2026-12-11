@@ -2,7 +2,7 @@
 
 A private product design for helping small agencies and independent B2B providers in Türkiye find prospects, review the evidence for a fit and draft an outreach message.
 
-**Status:** M1 B1 · local synthetic workspace · **Stack:** Next.js · TypeScript · Supabase
+**Status:** M1 B2 · local synthetic workspace and scoring rules · **Stack:** Next.js · TypeScript · Supabase
 
 ## What it does
 
@@ -25,17 +25,18 @@ Open <http://127.0.0.1:3000> and choose **Demoya gir**. This signs in to a synth
 ## Project structure
 
 - [`docs/product/`](./docs/product/) defines the supported workflow, score and acceptance criteria.
+- [`packages/domain/`](./packages/domain/README.md) contains the offer, evidence and scoring rules.
 - [`docs/architecture/`](./docs/architecture/) records the architecture and decisions.
 - [Design index](./docs/design/README.md) contains the research use case, UML views and their links to planned checks.
 - [`docs/academic/`](./docs/academic/) contains evaluation and coursework material.
 
 ## Validation
 
-The repository checks cover Markdown references, formatting, lint, TypeScript, unit tests and the optimized build. Playwright covers the synthetic workspace flow at desktop and 390px. See [the test strategy](./docs/testing/strategy.md) for commands and scope.
+The repository checks cover Markdown references, formatting, lint, TypeScript, unit tests and builds. `pnpm check:domain` covers the scoring rules with synthetic evidence. Playwright covers the workspace flow at desktop and 390px. See [the test strategy](./docs/testing/strategy.md) for commands and scope.
 
 ## Scope and limitations
 
-The local foundation covers signing in, reading an authorized sample workspace and signing out. Offer modeling, research, scoring and drafting are later M1 items. Live collection, commercial validation, payment and public deployment each have separate milestones.
+The local web flow covers signing in, reading an authorized sample workspace and signing out. Offer modeling and scoring can be run through the domain tests. The offer form, research flow, results display and drafting are later M1 items. Live collection, commercial validation, payment and public deployment each have separate milestones.
 
 ## Documentation
 

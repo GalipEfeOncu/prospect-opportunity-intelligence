@@ -1,6 +1,6 @@
 # İç API sözleşmesi v1 — tasarım
 
-Henüz endpoint uygulanmadı. Authenticated tenant sunucuda sessiondan çözülür; gövdedeki tenant_id yetki kaynağı değildir. JSON şemaları M1 domain paketinde tek kaynağa taşınacak.
+Henüz ürün endpointleri uygulanmadı. Authenticated tenant sunucuda sessiondan çözülür; gövdedeki tenant_id yetki kaynağı değildir. Teklif sürümü, gözlem ve puan dökümünün ilk iç tipleri [domain paketinde](../../packages/domain/README.md) yer alır. HTTP gövdesi doğrulaması ve JSON alanlarına eşleme endpoint işiyle yapılacak.
 
 ## Kaynaklar
 
@@ -19,6 +19,8 @@ Henüz endpoint uygulanmadı. Authenticated tenant sunucuda sessiondan çözül�
 ## Yanıt kuralları
 
 Kanıt: `id,url,observed_at,source_kind,extraction_method,confidence_band,status,excerpt?,limitations,freshness`. Excerpt yalnız izinliyse. Score `fit_score` ve `rubric_version`; `purchase_probability` yok.
+
+Puanlamaya giren kaynak izni, eşleşme ve gözlem durumu sunucudaki doğrulama adımından gelir. API istemcisi bu alanları göndererek puan katkısı oluşturamaz.
 401 giriş yok; 404 bulunamadı/başka tenant kaydı; 409 idempotency veya version çakışması; 422 desteklenmeyen teklif/geçersiz girdi; 429 kota (reset_at); 503 provider kapalı. Hata: `code,message,request_id,retryable`; stack/prompt/raw HTML yok.
 
 ## M4 uzantısı
