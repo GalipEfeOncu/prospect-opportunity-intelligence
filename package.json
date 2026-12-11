@@ -16,6 +16,7 @@
     "start": "pnpm --filter @prospect/web start",
     "demo:setup": "node scripts/demo-stack.mjs setup",
     "demo:stop": "node scripts/demo-stack.mjs stop",
+    "test:db": "node scripts/demo-stack.mjs test",
     "test:browser": "pnpm --filter @prospect/web test:browser"
   }
 }

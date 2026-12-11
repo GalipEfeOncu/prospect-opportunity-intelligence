@@ -1,8 +1,16 @@
 # Veri modeli
 
-M1 B1, PostgreSQL'de `tenant` ve `membership` tablolarını [ilk SQL migration](../../supabase/migrations/20261211000000_workspace_access.sql) ile kurar. Örnek çalışma alanları [seed dosyasından](../../supabase/seed.sql) gelir. Üyelik Auth kimliğine bağlıdır. B1'deki RLS, kullanıcının yalnız kendi üyeliğini ve bağlı çalışma alanını okumasını sağlar. Aşağıdaki diğer kayıtlar ürün tasarımıdır.
+M1 B1, PostgreSQL'de `tenant` ve `membership` tablolarını [ilk SQL migration](../../supabase/migrations/20261211000000_workspace_access.sql) ile kurar. Üyelik Auth kimliğine bağlıdır. B3'te iki örnek hesap ayrı çalışma alanlarına kaydedilir. [Seed dosyası](../../supabase/seed.sql) her alana bir teklif sürümü ve beş analiz hakkı ekler.
 
-B2 [domain sözleşmesi](../../packages/domain/README.md), teklif sürümü, kanıt ve puan bileşeninin uygulama içi biçimini tanımlar. SQL'de teklif ve kanıt tabloları ile kaynak ve yetki eşlemesi henüz kurulmadı. Domain zaman girdileri epoch milisaniyesidir. PostgreSQL zaman damgalarına ve API yanıtlarına eşleme kalıcı kayıt ve endpoint kapsamına girer.
+B2 [domain sözleşmesi](../../packages/domain/README.md), teklif sürümü, kanıt ve puan bileşeninin uygulama içi biçimini tanımlar. B3 teklif sürümünü kalıcılaştırır. Kanıt ve puan kayıtları, zaman eşlemeleri ve ürün endpointleri sonraki işlerdedir.
+
+## B3 araştırma kabulü
+
+[SQL migration](../../supabase/migrations/20261211000100_research_admission.sql) `offer`, `offer_version`, `rubric_version`, `analysis_run`, `entitlement`, `usage_reservation` ve `job_outbox` tablolarını ekler. Bir araştırma kendi alanındaki teklif sürümüne bağlıdır. Araştırmanın iş ve rezervasyon kaydı da aynı çalışma alanı ve araştırma anahtarını taşır. `job_outbox`, sıraya alınacak araştırmanın iç sistem kaydıdır.
+
+RLS, oturumun üyeliğine göre çalışma alanı, teklif, araştırma ve kullanım hakkı okumalarını ayırır. Üye doğrudan tabloya yazamaz. `start_analysis_run`, Auth kimliğini denetler ve çalışma alanı satırını kilitler. İstek anahtarı çalışma alanına özeldir. Aynı anahtar ve içerikte önceki kayıt döner. Yeni istekte kota, analiz tavanı ve aktif iş koşulu hesaplanır. Araştırma, iş ve rezervasyon tek işlemde birlikte yazılır. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md)
+
+İşin alınması, sonucun yazılması ve harcanmayan hakkın geri bırakılması sonraki aşamadadır. Aşağıdaki diğer kayıtlar ürün tasarımındaki hedefi gösterir.
 
 ## Kayıtlar
 

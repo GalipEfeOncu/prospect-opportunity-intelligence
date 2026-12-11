@@ -18,6 +18,8 @@ Henüz ürün endpointleri uygulanmadı. Authenticated tenant sunucuda sessionda
 
 ## Yanıt kuralları
 
+M1 B3'ün iç Supabase çağrısı `start_analysis_run`, yerel keşif için teklif sürümü, çalışma alanı, istek anahtarı, normalleştirilmiş sektör/bölge, hedef sayı, tamsayı eşik ve analiz tavanını alır. Üyeliği oturum kimliğiyle kontrol eder. Aynı çalışma alanında aynı anahtar ve aynı içerik mevcut `run_id` ve durumu döndürür. İçerik değişirse 409, hak yetersizse 429, çalışma alanı veya teklif erişilemiyorsa 404 döner. Ayrı bir aktif iş varken yeni istek 409 alır. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md)
+
 Kanıt: `id,url,observed_at,source_kind,extraction_method,confidence_band,status,excerpt?,limitations,freshness`. Excerpt yalnız izinliyse. Score `fit_score` ve `rubric_version`; `purchase_probability` yok.
 
 Puanlamaya giren kaynak izni, eşleşme ve gözlem durumu sunucudaki doğrulama adımından gelir. API istemcisi bu alanları göndererek puan katkısı oluşturamaz.

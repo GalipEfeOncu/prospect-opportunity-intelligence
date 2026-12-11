@@ -7,7 +7,7 @@
     "dev": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next dev --hostname 127.0.0.1",
     "build": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next build",
     "start": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next start --hostname 127.0.0.1",
-    "format:check": "prettier --check src scripts tests package.json tsconfig.json *.config.* ../../scripts/demo-stack.mjs",
+    "format:check": "prettier --check src scripts tests package.json tsconfig.json *.config.* ../../scripts/demo-stack.mjs ../../scripts/test-database.mjs",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next typegen && tsc --noEmit",
     "test": "node --test tests/demo-config.test.ts",

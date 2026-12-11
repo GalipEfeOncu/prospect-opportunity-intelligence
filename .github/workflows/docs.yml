@@ -55,6 +55,8 @@ jobs:
         run: pnpm check:domain
       - name: Check format, lint, types, tests and build
         run: pnpm check:web
+      - name: Check disposable database, account isolation and repeated research requests
+        run: pnpm test:db
       - name: Start local Supabase and seed demo
         run: pnpm demo:setup
       - name: Install Chromium
