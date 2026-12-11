@@ -1,5 +1,11 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-11 — M1 B2 teklif ve puanlama
+
+- İnsan: M1 B1 sonrası aynı küçük commit, kontrol ve sade anlatım düzeniyle ilerlenmesini istedi.
+- Agent: teklif sürümünü, kaynak izli gözlemi ve deterministik puanlamayı uyguladı. ADR 0025, ders tasarımı ve kabul testleri arasındaki bağlantıları güncelledi. Yerelde 12 sentetik test geçti. [Oturum ve kanıt](../learning/sessions/2026-12-11-m1-b2-domain-scoring.md)
+- Piyasa verisiyle ölçüm, bağımsız insan etiketi ve araştırma sonuç ekranı bu oturumun dışında kaldı.
+
 ## 2026-12-11 — M1 B1 yerel uygulama
 
 - İnsan: B1 için yerelde çalışan uygulama, kontroller, küçük `main` commit'leri ve sade anlatım istedi.

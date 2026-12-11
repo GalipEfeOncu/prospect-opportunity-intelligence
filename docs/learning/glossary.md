@@ -17,7 +17,8 @@
 - **Tenant/RLS:** Tenant müşterinin çalışma alanı; RLS veritabanının hangi satırı kimin okuyacağını sınırlar.
 - **Structured output:** AIdan belirlenen JSON biçiminde sonuç istemek. Uydurma bilgiye tek başına engel olmaz.
 - **Provenance/kanıt izi:** Bir bilginin hangi kaynaktan ne zaman ve nasıl çıkarıldığını bilmek.
-- **Rubric:** Puanlamada kullanılan açık kurallar. Aynı olgular aynı sürümde aynı puanı verir.
+- **Rubrik:** Puanlamada kullanılan açık kurallar ve ağırlıklar. `appointment-intake-v1` beş kuralı ve toplam 100 puanı tanımlar.
+- **Kanıt kapsamı:** Kuralların toplam ağırlığının ne kadarı geçerli kanıtla değerlendirilebildi. Örneğin eldeki tek kanıt 25 ağırlıklı bir kuralı açıkça çürütüyorsa kapsam %25, puan 0 olur.
 - **Fixture:** Deneyde kullanılan kontrollü örnek. Bizde gerçek müşteri yerine sentetik sayfalar.
 - **Precision@10:** İlk 10 adaydan kaçının insan değerlendirmesine göre uygun olduğu. Satış oranı değildir.
 - **Ablation:** Bir parçayı çıkarıp etkisini ölçmek; örneğin AI olmadan kalite ne oluyor?
@@ -40,7 +41,8 @@
 - **SaaS:** Kullanıcının tarayıcıdan hizmet olarak kullandığı yazılım; kullanım hakkı plan/kotayla yönetilebilir.
 - **Adapter / port:** Port beklenen işin sözleşmesi, adapter onu yapan bağlantıdır. Aynı araştırma akışı demoda yerel veri, canlıda izinli arama sağlayıcısı kullanabilir.
 - **Çalışma profili:** Uygulamanın hangi bağlantılarla açıldığı; bizde yerel demo veya canlı ortam. Ürün kodunun ikinci kopyası değildir.
-- **Deterministik:** Aynı veri ve aynı kuralların aynı sonucu üretmesi; açıklanabilir puanlamanın temeli.
+- **Deterministik:** Aynı girdi aynı sonucu üretir. Prospect'te teklif sürümü, gözlemler, rubrik ve değerlendirme zamanı sabitse puan da sabittir.
+- **Değişmez teklif sürümü:** Kaydedilmiş teklif koşullarının sonradan düzenlenmeyen kopyası. Prospect yeni koşullar için yeni sürüm oluşturur, eski sürümle yapılan hesabı korur.
 - **Demo / MVP:** Demo akışı göstermek içindir; örnek verili olabilir. MVP gerçek kullanıcıya dar bir kapsamda değer sunup varsayımı sınayan ilk kullanılabilir üründür. Demo tek başına pazar doğrulaması değildir.
 
 - **UML:** Bir sistemin yapı ve davranışını ortak sembollerle anlatan modelleme dili. Ders planımızda Class, Use Case ve Sequence görünümleri var.

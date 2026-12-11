@@ -5,24 +5,24 @@
 ## Current state
 
 - **Project:** `prospect-opportunity-intelligence`; current Windows checkout under `Documents/GitHub`. Working name not trademark/domain-cleared.
-- **Milestone:** M1 B1 local web foundation implemented and verified. B2 offer/evidence/rubric domain work is next. Research, scoring, drafts and M1 B7 offline acceptance remain pending.
+- **Milestone:** M1 B1 local foundation and B2 offer/evidence/rubric domain implemented and verified. B3 storage, cross-tenant checks and transactional job admission are next. Research UI, integrated scoring, drafts and M1 B7 offline acceptance remain pending.
 - **Architecture course (2026-12-10):** `UC-01` scenario text, three UML sources and rendered previews, design examples and the acceptance-to-test table are available in `docs/design/README.md`. Tool decisions are in ADR 0022. The five course PDFs are referenced by page in `docs/academic/course-and-capstone.md`. The Prospect final rubric and application test results remain open.
 - **User goals:** learning/understanding agent work, CV, school/competition presentation, and a sellable product. 10–20 paying customers is a goal, not a forecast.
 - **Accepted product direction:** offer → bounded company discovery → evidence → explainable fit score → selected-company personalized email drafts. Later: sampled market-to-service opportunity comparisons. Fit score is not purchase probability. No sending/contact enrichment.
 - **First family:** appointment-based businesses, online request intake / WhatsApp routing. Engineering starting choice, not validated demand. Internal reminder/CRM use, budgets and lost revenue cannot be inferred from sites.
 - **Critical gate change:** M1 synthetic learning/demo does not wait for concierge sales validation. M2 live sources/models, M3 real-user pilot and M4 payments/production each have separate evidence and authorization gates. Broad databases remain excluded.
-- **Latest session:** 2026-12-11 M1 B1 added the first Next.js/TypeScript UI, a local Auth/SQL demo and validation. The user asked for small direct commits on `main` and simple Turkish explanations. See `docs/learning/sessions/2026-12-11-m1-b1-local-web.md`.
-- **DoD:** B1 locally demonstrated clean install, lint/type/build, demo-only configuration, login, authorized read and logout. B2–B7, real provider benchmarks, legal/payment checks and customer validation remain open.
-- **Code state:** Next.js in `apps/web`; local startup in `scripts/demo-stack.mjs` and `supabase/compose.yml`; one SQL migration and synthetic seed. Node 24.24.0 and pnpm 12.9.1 pinned. B1 architecture in ADR 0024. `apps/web/README.md` contains startup/test commands.
+- **Latest session:** 2026-12-11 M1 B2 added the immutable offer snapshot, source-traced observations and `appointment-intake-v1` scoring in `packages/domain`. See `docs/learning/sessions/2026-12-11-m1-b2-domain-scoring.md`.
+- **DoD:** B1 verified clean install, app checks and local Auth/data. B2 verified the pure domain rules with the stated synthetic cases. B3–B7, real provider benchmarks, legal/payment checks and customer validation remain open.
+- **Code state:** Next.js in `apps/web`; local startup in `scripts/demo-stack.mjs` and `supabase/compose.yml`; one SQL migration and synthetic seed. The provider-free `@prospect/domain` package has a built ESM entry and `pnpm check:domain`. Node 24.24.0 and pnpm 12.9.1 pinned. See ADRs 0024 and 0025.
 - **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. Gemini excluded by explicit user instruction (ADR0020); GPT-6 Luna remains a live candidate against rules-only baseline, no benchmark winner. ADR0021 requires local provider-free demo after initial setup: same domain/API/SQL, local DB/Auth/jobs, synthetic HTML and template drafts; no cloud trial dependency. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
-- **Verification:** fresh Windows clone frozen install and web checks passed. Three unit and two browser tests passed. Disposable Postgres migration and repeat setup passed. Images cached initial boot 9.1s, existing volume restart 6.8s. Document checker covers 24 ADRs on Windows. Exact evidence is in the latest session record below.
+- **Verification:** fresh Windows clone install, domain and web checks passed. Domain format/lint/type/test/build passed with 12 synthetic cases. Imported the compiled package. B1's local Auth and both browser views passed in the preceding session. Document checker covers 25 ADRs on Windows.
 - **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence. The Windows checkout uses a repository-scoped SSH key and `ssh.github.com:443`. Course changes reached `main` unchanged by fast-forward at `d08106b`. GitHub marked draft PR #3 merged. The user wants routine scoped commits pushed directly to `main` with local checks before and Actions verification after. See ADR 0023 and `docs/operations/github-workflow.md`.
 
 ## Known issues, debt and risks
 
 - No source approved for production: Brave storage/display/export rights, target-site permissions and Turkish coverage not verified. No-company-site discovery needs separate licensed data; unresolved domain is not website absence.
 - Model/API account access, Turkish quality, end-to-end latency and total cost unknown. Vendor token prices are not total product economics. `store:false` is not zero provider retention.
-- Company-fit scoring and thresholds experimental; equivalent existing solutions/counterevidence exclude high-fit gap claims. Customer selection is not sale.
+- Company-fit rubric and thresholds remain experimental. B2 enforces explicit counterevidence and equivalent-solution exclusions. Real observations, provider/source authorization and held-out labels remain open.
 - No company: seller/product/payout approval and Turkish tax/document obligations unresolved. Official iyzico docs distinguish individual payment links from company-required POS; do not promise subscription eligibility. GİB pages did not yield readable content, so no exemption conclusion was made.
 - B1 local start and login verified; Internet-disconnected full workflow and presentation hardware remain D10/B7. No local LLM selected. The demo draft path remains a planned evidence template.
 - B1's workspace screen was inspected on desktop and at 390px. Navigation and separate Settings remain B4 design work.
@@ -40,8 +40,8 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 ## Next exact actions
 
 1. Read `docs/START-HERE.md`, `docs/product/implementation-backlog.md`, `agent-prompts/phase-5-bootstrap.md`, PRODUCT/DESIGN and relevant ADRs.
-2. B2: define the offer/evidence/rubric contracts in the domain package. Implement deterministic rules and use the positive, unknown, contradictory, stale and equivalent-solution synthetic cases from the backlog as acceptance tests.
-3. B3–B7: two-user tenant/transaction boundaries, app shell and inputs, synthetic research, draft/delete flow and fully offline proof. Follow current UI and contract docs.
+2. B3: document the SQL relationships and transaction scope, add the second synthetic identity and RLS isolation tests, then implement atomic run/outbox/usage reservation with disposable replay and duplicate/competing request checks.
+3. B4–B7: app shell and offer inputs, synthetic research with B2 scoring, draft/delete flow and fully offline proof. Follow current UI and contract docs.
 4. After every meaningful task explain in simple Turkish: what changed, concept definition, how/where used, how checked, remaining limit; write a short learning session and factual AI contribution entry.
 5. Before live adapter/provider spend/customer data/production/payment follow relevant gate and explicit authorization. Do not recreate the original research phase or ask for already-granted routine decisions.
 
@@ -50,6 +50,15 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; the initial Git commit e7aab93 now provides the aligned foundation baseline. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
 
 ## Session log
+
+### 2026-12-11 — M1 B2 offer and evidence scoring
+
+- Milestone and DoD: B2 established typed, pure offer/evidence/scoring contracts. The initial rubric retains the 25/25/25/15/10 weights, separates coverage, uses an explicit evaluation timestamp and uses synthetic evidence only. Positive, unknown, stale, contradictory and equivalent-solution behavior passed. B3 and whole M1 acceptance remain open.
+- Implementation files: `git show --name-only --format= a63138a` lists the domain package, tests, workspace and CI manifests, scoring/API/DB/design/traceability documents and changelog. Closeout files: `MEMORY.md`, `docs/academic/ai-contribution-log.md`, `docs/learning/glossary.md` and `docs/learning/sessions/2026-12-11-m1-b2-domain-scoring.md`.
+- Decision: ADR 0025 keeps offer snapshots immutable, recognizes source-authorized, scoped observations, adds 30-day/source expiry checks and holds previously supported or conflicting equivalent solutions for review. A current scoped refutation can make a criterion evaluable without increasing the fit score. Repeated evidence shares a single weight. The development tools were already present in the workspace lock, and the domain runtime has zero dependencies.
+- Verification: fresh local clone `pnpm install --frozen-lockfile`, `pnpm check:domain` (12 synthetic tests) and `pnpm check:web` (3 unit tests and optimized build) all exit 0. Compiled package import, `pnpm audit --audit-level=high`, `node scripts/check-docs.mjs` and `git diff --check` exit 0. Initial type checking rejected an overly broad status union; separating the contradiction variant fixed narrowing and all domain checks were rerun. Existing ESLint upgrade stays in D11.
+- Scope: no product screens, SQL migrations, real company data, live providers or research benchmark added. Storage, authorization and candidate ranking are later M1 tasks. Rollback: revert the scoped implementation and closeout commits. B2 does not require a DB or deployment rollback.
+- Next: B3 data relations and RLS for two synthetic accounts, then transactional run admission/outbox/usage and concurrent/replay tests.
 
 ### 2026-12-11 — M1 B1 local web foundation
 
