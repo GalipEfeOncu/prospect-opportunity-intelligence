@@ -1,5 +1,11 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-11 — M1 B1 yerel uygulama
+
+- İnsan: B1 için yerelde çalışan uygulama, kontroller, küçük `main` commit'leri ve sade anlatım istedi.
+- Agent: Next.js ve Supabase temelini, SQL erişim kurallarını, CI ve testleri hazırladı. Loopback portunu ve boş veri tabanından kurulumu doğruladı. Temiz kurulum, birim testleri, masaüstü ve 390 piksel tarayıcı testleri geçti. [Komutlar ve veri akışı](../learning/sessions/2026-12-11-m1-b1-local-web.md)
+- Bağımsız öğrenci kod incelemesi, hoca değerlendirmesi, B7 çevrimdışı tam akış ve canlı veri deneyi yürütülmedi.
+
 ## 2026-12-10 — UC-01 tasarım paketi
 
 - İnsan: dersle uyumlu dokümantasyon ve diyagramların hazırlanmasını, araçların araştırılmasını ve değişikliklerin düzenli Git commit'leriyle yayımlanmasını istedi.

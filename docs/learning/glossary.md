@@ -31,7 +31,12 @@
 - **Branch / PR:** Branch ayrı çalışma dalı; PR değişikliği ana dala almadan inceleme talebi.
 - **SSH / depo anahtarı:** SSH, Git'in uzak depoya şifreli bağlantı kurması için kullanılan protokoldür. Depo anahtarı yalnız bağlı olduğu GitHub deposuna erişim verir. Açık anahtar GitHub'a kaydedilir, özel anahtar bilgisayarda kalır.
 - **Fast-forward:** Dalın geçmişini yeniden yazmadan ilerideki commit'e taşınması. Yerel `main`, ders commit'lerini mevcut geçmişini koruyarak alabilir.
-- **CI:** Her değişiklikte otomatik kontrollerin çalışması. Bizde şimdilik belge denetimi; uygulama yayını değildir.
+- **CI:** Her değişiklikte otomatik kontrollerin çalışması. Bizde GitHub Actions belge kontrolü, derleme ve tarayıcı testini çalıştırır.
+- **Workspace / lockfile:** Workspace, aynı depodaki paketleri birlikte yönetir. Lockfile, doğrudan ve dolaylı paketlerin hangi sürümlerinin kurulduğunu kaydeder. Temiz kurulum `pnpm-lock.yaml` dosyasını kullanır.
+- **TypeScript / build:** TypeScript kodun hangi veri türleriyle çalıştığını tarif eder. Build bu kodu uygulamayı başlatabilecek dosyalara dönüştürür. Prospect'te `check:web` tip kontrolünü ve build'i çalıştırır.
+- **Docker Compose:** Birlikte çalışması gereken servisleri tek dosyada tarif eder. Bizde kimlik doğrulama, veri tabanı ve API geçidi yerelde bu tarifle açılır.
+- **HttpOnly çerez:** Tarayıcının isteklerde taşıdığı ve sayfadaki JavaScript'in okuyamadığı küçük veri. Prospect oturum belirtecini bu çerezde 15 dakika taşır.
+- **Playwright:** Tarayıcıda kullanıcı adımlarını otomatik yapan test aracı. Bizde klavyeyle demo girişi, çalışma alanı okuma ve çıkışı sınar.
 - **SaaS:** Kullanıcının tarayıcıdan hizmet olarak kullandığı yazılım; kullanım hakkı plan/kotayla yönetilebilir.
 - **Adapter / port:** Port beklenen işin sözleşmesi, adapter onu yapan bağlantıdır. Aynı araştırma akışı demoda yerel veri, canlıda izinli arama sağlayıcısı kullanabilir.
 - **Çalışma profili:** Uygulamanın hangi bağlantılarla açıldığı; bizde yerel demo veya canlı ortam. Ürün kodunun ikinci kopyası değildir.

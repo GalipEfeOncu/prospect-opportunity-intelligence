@@ -5,18 +5,17 @@
 ## Current state
 
 - **Project:** `prospect-opportunity-intelligence`; current Windows checkout under `Documents/GitHub`. Working name not trademark/domain-cleared.
-- **Milestone:** M0 foundation complete at document level; M1 synthetic end-to-end demo is next. No app implementation or commercial validation yet.
-- **Latest checkout review (2026-12-10):** Document verification covers numbered ADRs on Windows after `f9547f1`; the malformed-ADR check rejects invalid status/missing sections. `apps/` and `packages/` still contain only README and package manifests. M1 B1 remains next.
+- **Milestone:** M1 B1 local web foundation implemented and verified. B2 offer/evidence/rubric domain work is next. Research, scoring, drafts and M1 B7 offline acceptance remain pending.
 - **Architecture course (2026-12-10):** `UC-01` scenario text, three UML sources and rendered previews, design examples and the acceptance-to-test table are available in `docs/design/README.md`. Tool decisions are in ADR 0022. The five course PDFs are referenced by page in `docs/academic/course-and-capstone.md`. The Prospect final rubric and application test results remain open.
 - **User goals:** learning/understanding agent work, CV, school/competition presentation, and a sellable product. 10–20 paying customers is a goal, not a forecast.
 - **Accepted product direction:** offer → bounded company discovery → evidence → explainable fit score → selected-company personalized email drafts. Later: sampled market-to-service opportunity comparisons. Fit score is not purchase probability. No sending/contact enrichment.
 - **First family:** appointment-based businesses, online request intake / WhatsApp routing. Engineering starting choice, not validated demand. Internal reminder/CRM use, budgets and lost revenue cannot be inferred from sites.
 - **Critical gate change:** M1 synthetic learning/demo does not wait for concierge sales validation. M2 live sources/models, M3 real-user pilot and M4 payments/production each have separate evidence and authorization gates. Broad databases remain excluded.
-- **Last session:** 2026-10-07 user rejected Gemini and required a free presentation mode with a path to paid production. ADR0020/0021 supersede 0006/0007; current architecture/API/schema/evaluation/backlog updated. Academic course versus capstone scope documented; user studies Software Engineering at Fırat University and asks about project quality, not institutional reuse permission. No app implementation.
-- **DoD:** foundation reorganization complete; whole product, UI, source/model benchmark, legal/payment eligibility and customer validation incomplete. Never claim implementation from an accepted ADR.
-- **Code state:** application source, migrations, UI, app tests and deployment do not exist. GitHub document CI is configured and passed on initial push. Only documentation, workspace manifests and a dependency-free document-check script. Node 24.21.0 / pnpm 12.9.1 pinned, pnpm lock generated (includes package-manager metadata); app dependencies not installed.
+- **Latest session:** 2026-12-11 M1 B1 added the first Next.js/TypeScript UI, a local Auth/SQL demo and validation. The user asked for small direct commits on `main` and simple Turkish explanations. See `docs/learning/sessions/2026-12-11-m1-b1-local-web.md`.
+- **DoD:** B1 locally demonstrated clean install, lint/type/build, demo-only configuration, login, authorized read and logout. B2–B7, real provider benchmarks, legal/payment checks and customer validation remain open.
+- **Code state:** Next.js in `apps/web`; local startup in `scripts/demo-stack.mjs` and `supabase/compose.yml`; one SQL migration and synthetic seed. Node 24.24.0 and pnpm 12.9.1 pinned. B1 architecture in ADR 0024. `apps/web/README.md` contains startup/test commands.
 - **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. Gemini excluded by explicit user instruction (ADR0020); GPT-6 Luna remains a live candidate against rules-only baseline, no benchmark winner. ADR0021 requires local provider-free demo after initial setup: same domain/API/SQL, local DB/Auth/jobs, synthetic HTML and template drafts; no cloud trial dependency. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
-- **Verification:** document checker and JS syntax passed; lock generation/frozen lock verification passed. No application tests/build or visual QA possible yet. Detailed evidence and exact file list: `docs/engineering/reviews/2026-10-05-foundation.md`.
+- **Verification:** fresh Windows clone frozen install and web checks passed. Three unit and two browser tests passed. Disposable Postgres migration and repeat setup passed. Images cached initial boot 9.1s, existing volume restart 6.8s. Document checker covers 24 ADRs on Windows. Exact evidence is in the latest session record below.
 - **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence. The Windows checkout uses a repository-scoped SSH key and `ssh.github.com:443`. Course changes reached `main` unchanged by fast-forward at `d08106b`. GitHub marked draft PR #3 merged. The user wants routine scoped commits pushed directly to `main` with local checks before and Actions verification after. See ADR 0023 and `docs/operations/github-workflow.md`.
 
 ## Known issues, debt and risks
@@ -25,10 +24,10 @@
 - Model/API account access, Turkish quality, end-to-end latency and total cost unknown. Vendor token prices are not total product economics. `store:false` is not zero provider retention.
 - Company-fit scoring and thresholds experimental; equivalent existing solutions/counterevidence exclude high-fit gap claims. Customer selection is not sale.
 - No company: seller/product/payout approval and Turkish tax/document obligations unresolved. Official iyzico docs distinguish individual payment links from company-required POS; do not promise subscription eligibility. GİB pages did not yield readable content, so no exemption conclusion was made.
-- Free local/offline mode is a requirement, not a verified runtime. Local resource needs and no-egress restart/E2E must be proven in M1 (D10). No local LLM selected; free draft path is a labeled evidence template.
-- UI tokens/navigation are specifications only, not tested screens. User expressly wants settings separate from core tasks and a non-generic professional layout.
-- All accepted ADRs are development decisions, not production/provider acceptance. Review debt D1–D10 and risk R1–R10 before live gates.
-- No known runtime regression because no application exists. Source/tenant/SSRF/cost/deletion/retention remain major future implementation risks.
+- B1 local start and login verified; Internet-disconnected full workflow and presentation hardware remain D10/B7. No local LLM selected. The demo draft path remains a planned evidence template.
+- B1's workspace screen was inspected on desktop and at 390px. Navigation and separate Settings remain B4 design work.
+- D11 tracks the ESLint 9 lint-tool upgrade. Next's pinned React, accessibility and import lint plugins presently declare peer support through ESLint 9.
+- Review debt D1–D11 and risks R1–R10 before live gates. Source, two-user tenant isolation, fetch limits for future research, cost, cancellation, deletion and retention require their own tests.
 
 ## Pending decisions
 
@@ -41,8 +40,8 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 ## Next exact actions
 
 1. Read `docs/START-HERE.md`, `docs/product/implementation-backlog.md`, `agent-prompts/phase-5-bootstrap.md`, PRODUCT/DESIGN and relevant ADRs.
-2. B1: executable Next/TypeScript foundation with exact dependency pins, local DB instructions, actual lint/typecheck/build/CI scripts and fixture-only config; satisfy ADR0020/0021 no-Gemini and free local profile. Check local container resources; record licenses/advisories and checks.
-3. B2–B6: domain fixtures, tenant/transaction boundaries, app shell/offer/research, synthetic results/evidence and draft/delete flow. Follow current UI and contract docs.
+2. B2: define the offer/evidence/rubric contracts in the domain package. Implement deterministic rules and use the positive, unknown, contradictory, stale and equivalent-solution synthetic cases from the backlog as acceptance tests.
+3. B3–B7: two-user tenant/transaction boundaries, app shell and inputs, synthetic research, draft/delete flow and fully offline proof. Follow current UI and contract docs.
 4. After every meaningful task explain in simple Turkish: what changed, concept definition, how/where used, how checked, remaining limit; write a short learning session and factual AI contribution entry.
 5. Before live adapter/provider spend/customer data/production/payment follow relevant gate and explicit authorization. Do not recreate the original research phase or ask for already-granted routine decisions.
 
@@ -51,6 +50,16 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; the initial Git commit e7aab93 now provides the aligned foundation baseline. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
 
 ## Session log
+
+### 2026-12-11 — M1 B1 local web foundation
+
+- Milestone and DoD: application installed in a fresh clone with exact Node/pnpm and frozen dependencies. Web checks, real local sign-in, membership-filtered read and sign-out work. The milestone stays M1 until the full B7 evidence exists.
+- Implemented with prospect-design-sync for ADR and documentation alignment. Node moved to 24.24.0 LTS. On Windows the original Supabase CLI paths bound host ports outside loopback. Replaced those prototypes with exact Compose images and a single loopback gateway. First Compose DB initialization failed because the base image expects `supabase_admin`; corrected it and replayed against a fresh scoped demo volume. Disabled SQL statement logs after observing a generated local database password in bootstrap logs, then removed the disposable container logs and regenerated the local demo credentials.
+- Exact changes: `git show --name-only --format= 02ec7e3` lists all 39 implementation/operation files. Closeout files: `MEMORY.md`, `docs/architecture/adr/0024-local-web-foundation.md`, `docs/engineering/technical-debt.md`, `docs/learning/glossary.md`, `docs/learning/sessions/2026-12-11-m1-b1-local-web.md` and `docs/academic/ai-contribution-log.md`.
+- Verification on Windows: `pnpm install --frozen-lockfile` and `pnpm check:web` exit 0 in a fresh clone without demo config. `pnpm demo:setup`, `pnpm demo:stop` and repeated setup exit 0. DB query returned one migration, two synthetic workspaces and one membership. `pnpm test:browser` exit 0 (two Chromium tests, desktop and 390px). Looked at screenshots of both. `pnpm audit --audit-level=high` exit 0 (no advisories returned). `node --check scripts/demo-stack.mjs`, `node scripts/check-docs.mjs` and `git diff --check` exit 0. Local Auth health returned HTTP 200 while the request through the local LAN address timed out. Test used only synthetic entities.
+- Scope and risk: first migration and authorization checks cover a single signed-in user and two workspaces. B3 covers cross-user isolation. No disconnected B7 workflow proof yet. D5 resolved, D10 partial, D11 added. The setup is for a development machine and web run uses loopback. Package metadata licensing is listed in the web README. pnpm age exceptions are confined to exact Playwright/test and Node type packages.
+- Git evidence: implementation push `ae36921..02ec7e3` succeeded over SSH and `git ls-remote origin refs/heads/main` matched the implementation commit. Document checks and Web checks both passed on the [implementation workflow](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/actions/runs/48744559078).
+- Next: build the B2 pure domain contracts and deterministic fixtures. Rollback: revert the scoped Git commits and use `pnpm demo:stop` to stop only the local demo services while retaining the named volume.
 
 ### 2026-10-17 — Architecture course registration wording
 

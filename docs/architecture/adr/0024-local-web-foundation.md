@@ -28,7 +28,7 @@ Bu aşamada desteklenen çalışma profili `demo`. Profil ve Supabase adresi sun
 
 ## Consequences
 
-Yerel giriş, SQL değişikliklerinin tekrar çalıştırılması ve kullanıcı yetkisi gerçek servislerle doğrulanabilir. İlk kurulum Docker, disk ve indirme süresi gerektirir. B1 bir giriş ve okuma akışı sağlar. İki kullanıcılı ürün izolasyonu, görevler ve tam çevrimdışı demo kendi M1 işlerinde tamamlanır.
+Yerel giriş, SQL değişikliklerinin tekrar çalıştırılması ve kullanıcı yetkisi gerçek servislerle doğrulanabilir. İlk kurulum Docker, disk ve indirme süresi gerektirir. B1 bir giriş ve okuma akışı sağlar. İki kullanıcılı ürün izolasyonu, görevler ve tam çevrimdışı demo kendi M1 işlerinde tamamlanır. Next lint bağımlılıklarının ESLint 10 uyumu ve geçiş tetikleyicisi [D11'de](../../engineering/technical-debt.md) kayıtlıdır.
 
 ## Rollback
 
