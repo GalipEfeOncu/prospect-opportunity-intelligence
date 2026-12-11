@@ -5,17 +5,17 @@
 ## Current state
 
 - **Project:** `prospect-opportunity-intelligence`; current Windows checkout under `Documents/GitHub`. Working name not trademark/domain-cleared.
-- **Milestone:** M1 B1 local foundation, B2 scoring and B3 storage/admission implemented and verified. B4 app shell and offer/research forms are next. Worker, integrated scoring, drafts and M1 B7 offline acceptance remain pending.
+- **Milestone:** M1 B1–B4 implemented and verified. B5 synthetic dispatch, research results and evidence panel are next. Drafts and M1 B7 offline acceptance remain pending.
 - **Architecture course (2026-12-10):** `UC-01` scenario text, three UML sources and rendered previews, design examples and the acceptance-to-test table are available in `docs/design/README.md`. Tool decisions are in ADR 0022. The five course PDFs are referenced by page in `docs/academic/course-and-capstone.md`. The Prospect final rubric and application test results remain open.
 - **User goals:** learning/understanding agent work, CV, school/competition presentation, and a sellable product. 10–20 paying customers is a goal, not a forecast.
 - **Accepted product direction:** offer → bounded company discovery → evidence → explainable fit score → selected-company personalized email drafts. Later: sampled market-to-service opportunity comparisons. Fit score is not purchase probability. No sending/contact enrichment.
 - **First family:** appointment-based businesses, online request intake / WhatsApp routing. Engineering starting choice, not validated demand. Internal reminder/CRM use, budgets and lost revenue cannot be inferred from sites.
 - **Critical gate change:** M1 synthetic learning/demo does not wait for concierge sales validation. M2 live sources/models, M3 real-user pilot and M4 payments/production each have separate evidence and authorization gates. Broad databases remain excluded.
-- **Latest session:** 2026-12-11 M1 B3 added two isolated demo identities, tenant-scoped offer/run data and a single SQL admission transaction creating run/outbox/reservation. See `docs/learning/sessions/2026-12-11-m1-b3-research-admission.md`.
-- **DoD:** B3 verified clean migration and replay, authenticated cross-tenant denial, identical request replay, actual lock contention, different-content conflict, quota contention and full rollback. B4–B7 and commercial/live gates remain open.
-- **Code state:** Next.js in `apps/web`; local startup in `scripts/demo-stack.mjs` and `supabase/compose.yml`; two SQL migrations and synthetic seed. `pnpm test:db` runs isolation and admission tests in a disposable stack. Node 24.24.0 and pnpm 12.9.1 pinned. ADR 0026 covers the transaction.
+- **Latest session:** 2026-12-11 M1 B4 added Turkish workspace navigation, offer creation/editing, three-step research with a real accepted record, and separate Settings with persistent theme. See `docs/learning/sessions/2026-12-11-m1-b4-workspace-forms.md`.
+- **DoD:** B4 verified keyboard and validation, desktop and 390px browsers, offer revision history and research request replay following a lost response. B5–B7 and commercial/live gates remain open.
+- **Code state:** Next.js in `apps/web`; local startup in `scripts/demo-stack.mjs` and `supabase/compose.yml`; three SQL migrations and synthetic seed. ADR 0027 records form boundaries. Node 24.24.0 and pnpm 12.9.1 pinned. The standing demo serves `http://127.0.0.1:3000`.
 - **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. Gemini excluded by explicit user instruction (ADR0020); GPT-6 Luna remains a live candidate against rules-only baseline, no benchmark winner. ADR0021 requires local provider-free demo after initial setup: same domain/API/SQL, local DB/Auth/jobs, synthetic HTML and template drafts; no cloud trial dependency. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
-- **Verification:** B3 disposable integration and migration replay passed, then the standing local demo was upgraded without test research rows. Local web build and desktop/390px login tests passed. Document checker covers 26 ADRs on Windows.
+- **Verification:** B4 frozen install, four web unit tests, lint/types/build, disposable DB and two isolated browser flows passed. Inspected desktop and mobile screenshots and verified standing demo login and the new research form after migration. Document checker covers 27 ADRs.
 - **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence. The Windows checkout uses a repository-scoped SSH key and `ssh.github.com:443`. Course changes reached `main` unchanged by fast-forward at `d08106b`. GitHub marked draft PR #3 merged. The user wants routine scoped commits pushed directly to `main` with local checks before and Actions verification after. See ADR 0023 and `docs/operations/github-workflow.md`.
 
 ## Known issues, debt and risks
@@ -25,7 +25,7 @@
 - Company-fit rubric and thresholds remain experimental. B2 enforces explicit counterevidence and equivalent-solution exclusions. Real observations, provider/source authorization and held-out labels remain open.
 - No company: seller/product/payout approval and Turkish tax/document obligations unresolved. Official iyzico docs distinguish individual payment links from company-required POS; do not promise subscription eligibility. GİB pages did not yield readable content, so no exemption conclusion was made.
 - B1 local start and login verified; Internet-disconnected full workflow and presentation hardware remain D10/B7. No local LLM selected. The demo draft path remains a planned evidence template.
-- B1's workspace screen was inspected on desktop and at 390px. Navigation and separate Settings remain B4 design work.
+- B4 forms and Settings were inspected at desktop and 390px. B5 result/evidence and B6 draft flow still need their own checks.
 - D11 tracks the ESLint 9 lint-tool upgrade. Next's pinned React, accessibility and import lint plugins presently declare peer support through ESLint 9.
 - Review debt D1–D11 and risks R1–R10 before live gates. B3 covers tenant isolation for offers, run admission and reservations. Future worker/draft/export access, source/fetch limits, reservation settlement, cancellation, deletion and retention require their own tests.
 
@@ -40,8 +40,8 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 ## Next exact actions
 
 1. Read `docs/START-HERE.md`, `docs/product/implementation-backlog.md`, `agent-prompts/phase-5-bootstrap.md`, PRODUCT/DESIGN and relevant ADRs.
-2. B4: build the Turkish app shell with separate Settings and offer/research forms. Connect the research form through the app endpoint to the B3 admission function. Verify the main form and error states on desktop and at 390px.
-3. B5–B7: synthetic job dispatch and research, B2 scoring, actual usage settlement, draft/delete flow and fully offline proof. Follow current UI and contract docs.
+2. B5: connect the outbox to a local fixture-only worker, persist candidate/evidence and score each candidate with the B2 rubric. Surface real job states and evidence on desktop and at 390px. Verify partial/empty/cancel/quota and reservation settlement.
+3. B6–B7: draft/delete flow and fully offline proof. Follow current UI and contract docs.
 4. After every meaningful task explain in simple Turkish: what changed, concept definition, how/where used, how checked, remaining limit; write a short learning session and factual AI contribution entry.
 5. Before live adapter/provider spend/customer data/production/payment follow relevant gate and explicit authorization. Do not recreate the original research phase or ask for already-granted routine decisions.
 
@@ -50,6 +50,15 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; the initial Git commit e7aab93 now provides the aligned foundation baseline. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
 
 ## Session log
+
+### 2026-12-11 — M1 B4 workspace, offer and research forms
+
+- Milestone and DoD: implemented the Turkish workspace, separate Settings and persisted theme, offer creation and appended versions, a three-step research flow and saved detail. The internal JSON API checks the session and the selected offer's region, then calls the B3 admission transaction. Research execution and evidence remain B5.
+- Decisions: no external dependencies added. The app consumes the existing domain workspace package. The standing demo uses its fixed local port; browser tests use an explicit test flag to select only the assigned loopback port in separate disposable stacks. ADR 0027 records authorization, versioning, test isolation and rollback.
+- Exact implementation files: `git show --name-only --format= 4bedcde` lists API, migration and DB-test changes. `git show --name-only --format= 68b1242` lists UI, browser isolation, build integration and documentation. Closeout files: `MEMORY.md`, `docs/academic/ai-contribution-log.md`, `docs/learning/glossary.md` and `docs/learning/sessions/2026-12-11-m1-b4-workspace-forms.md`.
+- Verification: `pnpm install --frozen-lockfile`, `pnpm check:web` (four unit tests and build), `pnpm test:db`, `pnpm test:browser` (desktop and 390px each), `pnpm demo:setup`, `node scripts/check-docs.mjs` and `git diff --check` exit 0. The first browser run detected an ambiguous alert locator; scoped it to the main content and reran both views. The retry test intentionally dropped an accepted response and confirmed reuse of the same research ID and one reservation. Verified the old research title/version after editing the offer. Inspected desktop and mobile screenshots; the mobile summary label no longer breaks midword.
+- Standing demo: three applied migrations and zero test runs. Restarted the existing owned local server with the B4 build and opened the sign-in and research form in Chromium without writing an offer/run. Smoke check exit 0.
+- Next: B5 local worker, fixture-backed research, results/evidence UI, cancellation and quota settlement. Rollback: stop using the new routes and revert scoped code if needed. Preserve saved offers and research rows. Use a forward migration for storage changes in an existing database.
 
 ### 2026-12-11 — M1 B3 workspace isolation and atomic research admission
 

@@ -6,6 +6,9 @@
 - **ADR:** Teknik kararın gerekçesi. “Neden PostgreSQL?” sorusunun kayıtlı cevabı.
 - **Modüler monolit:** Tek ürün/kod tabanı içinde sorumlulukları ayrılmış parçalar. Mikroservis yönetmeden düzen sağlar.
 - **API:** Ekranın sunucudan bir iş/veri istemesi için tanımlı kapı. Örneğin araştırma başlatmak.
+- **Bileşen (component):** Ekranın bir işi üstlenen parçası. Prospect'te teklif formu ve iş menüsü ayrı bileşenlerdir.
+- **Ekran durumu (state):** Bir bileşenin o anda tuttuğu bilgiler. Araştırma formu geçerli adımı, girdi değerlerini ve gönderim durumunu saklar.
+- **Klavye odağı:** Klavye tuşlarının o anda hangi öğeye uygulanacağı. Prospect, araştırma adımı değişince klavye odağını yeni adımın başlığına taşır.
 - **Schema/şema:** Verinin hangi alanlardan oluşacağını belirleyen sözleşme; şeklin doğru olması içeriğin doğru olduğunu kanıtlamaz.
 - **Migration:** Veri tabanı yapısına sürümlü değişiklik; herkesin aynı yapıyı kurmasını sağlar.
 - **Scraping:** Sayfayı programla okuyup gerekli bilgiyi çıkarmak. Herkese açık olmak sınırsız kullanım izni değildir.

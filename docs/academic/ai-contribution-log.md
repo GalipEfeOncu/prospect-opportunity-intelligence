@@ -1,5 +1,11 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-11 — M1 B4 çalışma alanı ve formlar
+
+- İnsan: B3 sonrası aynı uygulama, kontrol ve küçük `main` commit'leri düzeniyle devam edilmesini istedi.
+- Agent: Türkçe çalışma alanını, teklif sürümleme fonksiyonunu, teklif ve araştırma rotalarını, form akışını ve ayrı Ayarlar ekranını hazırladı. Masaüstü ve 390 pikselde tarayıcı testlerini, veri tabanı kontrollerini ve tasarım izlenebilirliğini tamamladı. [Oturum ve kanıt](../learning/sessions/2026-12-11-m1-b4-workspace-forms.md)
+- Araştırma sonucu, bağımsız kullanılabilirlik çalışması ve canlı veri deneyi bu oturumun dışındadır.
+
 ## 2026-12-11 — M1 B3 çalışma alanı ve araştırma kabulü
 
 - İnsan: iki örnek hesabın veri ayrımının ve tekrarlanan isteğin ikinci iş veya kota kaydı üretmediğinin test edilmesini istedi. Küçük commit ve doğrudan `main` akışını sürdürdü.
