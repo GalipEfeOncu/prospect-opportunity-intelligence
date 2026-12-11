@@ -1,16 +1,19 @@
 # Ekran ve etkileşim şartnamesi
 
-Durum: M1 için plan. Mode: **Operate** — kullanıcı araştırma ve seçim işini tamamlar. [Tasarım tokenları](../../DESIGN.md).
+B4'te çalışma alanı, teklif kaydı ve düzenleme, üç adımlı araştırma formu ve ayrı Ayarlar ekranı uygulanır. Sonuç ve kanıt paneli B5, taslak inceleme B6 kapsamındadır. [Tasarım tokenları](../../DESIGN.md) · [ADR 0027](../architecture/adr/0027-workspace-forms-boundary.md)
 
 ## Gezinme
 
-Sol menü: **Araştırmalar, Teklifler, Taslaklar**. M5te **Pazar Araştırması** yeteneği hazırsa eklenir; boş “yakında” menüleri ilk sürümü doldurmaz. Sol altta yardım; sağ üst hesap menüsünden **Ayarlar** ve çıkış.
-Ayarların kendi sol alt menüsü: Profil, Görünüm ve Dil, Çalışma Alanı, Kullanım ve Plan, Veri ve Gizlilik. “Tema” ve “Dil” ana ürün menüsüne dağılmaz. Kullanıcı panelinde provider/model/prompt seçici veya geliştirici ölçümü yok.
+İş menüsü B4'te **Araştırmalar** ve **Teklifler** içerir. Taslaklar B6'da, Pazar Araştırması M5'te akışları hazır olduğunda eklenir. Sağ üst **Hesap** menüsünde **Ayarlar** ve çıkış yer alır.
+
+Ayarlar görünüm, dil ve çalışma alanı bilgisini ayrı sayfada gösterir. Açık, koyu veya sistem teması seçilebilir. Arayüz dili Türkçedir. Profil, kullanım ve veri tercihleri ilgili akışlar hazır olduğunda eklenir.
 
 ## Araştırmalar
 
-İlk kullanımda rastgele KPI kartları yerine “İlk araştırmanı oluştur” ve sentetik örneği inceleme. Teklif yoksa önce kısa teklif formu. Kullanıcı serbest metin girebilir; AI şablon önerisini açık alanlara dönüştürür, son onay kullanıcıda.
+Araştırma listesi kayıt durumunu ve kalan analiz hakkını gösterir. Teklif yoksa form kayıtlı teklif ister. B4 teklif metni kullanıcı tarafından yazılır ve düzenleme yeni sürüm yaratır.
 Yeni araştırma: Teklif → Pazar ve sınırlar → Özet ve başlat (3 adım). Sektör/bölge, hedef sayı, min uygunluk; tüketim üst sınırı ve keşif kısıtı eylemden önce. Teknik token/crawl parametreleri gösterilmez.
+
+Kabulden sonra gerçek araştırma ayrıntısı açılır. B4 bu sayfada seçilen teklif sürümü, analiz tavanı ve sıradaki iş durumunu gösterir.
 
 ## Sonuç çalışma alanı
 

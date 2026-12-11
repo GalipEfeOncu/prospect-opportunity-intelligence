@@ -3,6 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const baseURL = "http://127.0.0.1:3100";
 
 export default defineConfig({
+  timeout: 60000,
   testDir: "./tests",
   testMatch: "**/*.spec.ts",
   use: { baseURL },

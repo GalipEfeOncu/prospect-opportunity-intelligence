@@ -2,6 +2,11 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-11 — M1 B4 teklif ve araştırma ekranları
+
+- Türkçe çalışma alanında teklif oluşturma ve sürümleme, üç adımlı araştırma formu ve ayrı Ayarlar ekranı açıldı. Tema seçimi saklanır.
+- Araştırma formu gerçek yerel iş ve kota kaydı oluşturur. Tarayıcı kontrolleri ayrı geçici veri tabanlarında çalışır.
+
 ## 2026-12-11 — M1 B3 araştırma kabulü ve çalışma alanı ayrımı
 
 - Yerel Supabase iki sentetik hesabı ayrı çalışma alanlarına bağlar. Yeni araştırmanın iç iş kaydı ve analiz hakkı rezervasyonu tek veri tabanı işlemiyle yazılır.

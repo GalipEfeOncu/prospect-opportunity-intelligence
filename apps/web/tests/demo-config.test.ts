@@ -36,6 +36,27 @@ test("the demo rejects other profiles, external URLs and privileged keys", () =>
   );
 });
 
+test("only the browser test runner can select another loopback port", () => {
+  const alternate = {
+    ...valid,
+    PROSPECT_SUPABASE_URL: "http://127.0.0.1:54444",
+  };
+  assert.throws(() => readDemoConfig(alternate), /127\.0\.0\.1:54321/);
+  assert.equal(
+    readDemoConfig({ ...alternate, PROSPECT_BROWSER_TEST: "1" })?.origin,
+    alternate.PROSPECT_SUPABASE_URL,
+  );
+  assert.throws(
+    () =>
+      readDemoConfig({
+        ...alternate,
+        PROSPECT_BROWSER_TEST: "1",
+        PROSPECT_SUPABASE_URL: "http://example.invalid:54444",
+      }),
+    /127\.0\.0\.1/,
+  );
+});
+
 test("demo requests stay on the chosen port and refuse redirects", async (context) => {
   const fetchMock = context.mock.method(
     globalThis,

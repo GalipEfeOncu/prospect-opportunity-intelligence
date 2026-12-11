@@ -1,6 +1,6 @@
 # Use Case ve UC-01 araştırma senaryosu
 
-Durum: M1 davranış tasarımı. [Ürün kapsamı](../product/mvp.md) ve [iş akışları](../product/workflows.md) temel alınır.
+B4, UC-01'in teklif seçme, kriter girme ve araştırma kaydını açma adımlarını çalıştırır. İş yürütme ve sonuç inceleme sonraki aşamalardadır. [Ürün kapsamı](../product/mvp.md) · [İş akışları](../product/workflows.md)
 
 ![Ajans kullanıcısını beş Prospect kullanım hedefine bağlayan UML Use Case diyagramı](diagrams/use-cases.svg)
 

@@ -8,7 +8,10 @@ export type DemoConfig = {
   password: string;
 };
 
-export function localSupabaseOrigin(value: string) {
+export function localSupabaseOrigin(value: string, browserTest = false) {
+  if (browserTest && /^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/?$/.test(value)) {
+    return new URL(value).origin;
+  }
   if (value !== demoOrigin && value !== `${demoOrigin}/`) {
     throw new Error("The demo requires Supabase on 127.0.0.1:54321.");
   }
@@ -26,7 +29,9 @@ export function readDemoConfig(
   if (profile !== "demo") {
     throw new Error("This build supports only the local demo profile.");
   }
-  const origin = url ? localSupabaseOrigin(url) : undefined;
+  const origin = url
+    ? localSupabaseOrigin(url, env.PROSPECT_BROWSER_TEST === "1")
+    : undefined;
   if (anonKey) {
     const payload = anonKey.split(".")[1];
     try {

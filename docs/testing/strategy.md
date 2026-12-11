@@ -5,10 +5,10 @@
 ## M1 test yapısı
 
 - B1: `pnpm check:web` sırayla biçim, lint, TypeScript, Node birim testleri ve derlemeyi çalıştırır. [Birim testi](../../apps/web/tests/demo-config.test.ts) yalnız demo profilinin ve yerel veri bağlantısının çalışmasına izin veren ayarları denetler.
-- B1: `pnpm test:browser` gerçek yerel Auth ve PostgREST üzerinde giriş, yetkili okuma ve çıkışı masaüstü ve 390 pikselde çalıştırır. Anonim erişim reddedilir, tek sentetik kullanıcı üyesi olmadığı çalışma alanını göremez ve tarayıcı dış istek başlatmaz. [Tarayıcı testi](../../apps/web/tests/demo.spec.ts)
+- B1 ve B4: `pnpm test:browser` masaüstü ve 390 piksel için ayrı geçici Supabase projesi açar. Gerçek yerel oturum, yetkili okuma, klavye ve odak, ayarların saklanması, teklif sürümü, teklif/araştırma hataları ve bağlantı kaybından sonra aynı isteğin tekrar gönderilmesi sınanır. Kullanılan demo verileri korunur. [Tarayıcı testi](../../apps/web/tests/demo.spec.ts)
 - B2: `pnpm check:domain` biçim, lint, tip, sentetik puanlama testleri ve derlemeyi çalıştırır. [Domain testleri](../../packages/domain/tests/scoring.test.ts) teklif sürümünü, kaynak izini, kapsamı, tazeliği, eşdeğer çözümü ve eleme koşullarını güvenceye alır.
 - B3: `pnpm test:db` geçici Supabase projesinde sıfırdan migration uygular ve ikinci uygulamada veriyi koruduğunu doğrular. [DB testi](../../scripts/test-database.mjs) kullanıcılara gerçek yerel Auth oturumu açar. Çapraz okuma ve yazma, eşzamanlı tekrar, farklı içerik, kota yarışı ve işlem geri alma denetlenir. Test projesi ve hacmi bitişte kaldırılır.
-- B4–B7: sentetik HTML çıkarımı, iş yürütme, tüketim uzlaştırma, iptal/silme ve ürünün tam Playwright akışı kendi kabul koşullarıyla eklenir.
+- B5–B7: sentetik HTML çıkarımı, iş yürütme, tüketim uzlaştırma, iptal/silme ve ürünün kalan Playwright akışı kendi kabul koşullarıyla eklenir.
 
 [UC-01 izlenebilirlik tablosu](research-traceability.md), ilgili kabul koşullarını tasarıma ve beklenen kontrollere bağlar.
 

@@ -1,6 +1,6 @@
 # İlk ürün: tekliften kanıtlı aday ve taslağa
 
-Durum: onaylı yön; uygulanmadı. Aşamalar için [yol haritası](roadmap.md).
+Aşağıdaki akış MVP hedefini tanımlar. Yerel çalışma alanı, teklif sürümü ve araştırma kabulü B4'e kadar uygulanmıştır. [Uygulama durumu](implementation-backlog.md) · [Yol haritası](roadmap.md)
 
 ## Dahil
 

@@ -9,7 +9,7 @@ Henüz uygulama kodu borcu yok. Aşağıdaki kayıtlar görünür erteleme/eksik
 - **D5 / low / resolved:** docs-first başlangıçta uygulama derlemesi yoktu. M1 B1'de uygulama, sabit bağımlılıklar, [yerel derleme ve test kontrolleri](../../apps/web/README.md) eklendi. Owner: proje yürütücüsü. Introduced-by: docs-first başlangıç. Paydown: M1 B1.
 - **D6 / medium / deferred:** hosted telemetry exporter yok. Etki: ileri dağıtık tanı sınırlı; JSON/ledger önce yeterli. Introduced-by: ADR0010. Paydown: ölçülen tanı ihtiyacı.
 - **D7 / high / open:** ödeme sağlayıcı kabulü ve vergi/belge düzeni yok. Etki: tahsilat kapalı. Introduced-by: M0 ticari tasarım. Paydown: M4ten önce; prototipi engellemez.
-- **D8 / medium / open:** UI görsel/erişilebilirlik doğrulaması yok. Etki: tasarım kalitesi henüz gösterilmedi. Introduced-by: M0 tasarım şartnamesi. Paydown: M1 çalışan ekran incelemesi.
+- **D8 / medium / open:** B4'te masaüstü ve 390 piksel form akışları ve klavye doğrulandı. Sonuç, kanıt ve taslak akışlarının görsel ve erişilebilirlik incelemesi bekliyor. Etki: tam ürün akışı doğrulanmadı. Owner: proje yürütücüsü. Introduced-by: M0 tasarım şartnamesi. Paydown trigger: B5–B7 uçtan uca inceleme.
 
 - **D9 / medium / deferred:** 2026-10-05 kontrolünde private depoda main branch protection API'si HTTP 403 döndürdü. Etki: `main`e push öncesi inceleme ve CI koşulu sunucu tarafından zorunlu tutulmuyor. Owner: proje yürütücüsü. Introduced-by: ADR0019 GitHub kurulumu. Paydown trigger: ilk dış katkıcı veya M3 öncesi plan/koruma kararı. Geçerli akışta push öncesi yerel fark ve test, push sonrası Actions sonucu elle kontrol edilir. [ADR 0023](../architecture/adr/0023-solo-main-workflow.md)
 

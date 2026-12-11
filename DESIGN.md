@@ -1,6 +1,6 @@
-# Tasarım yönü — uygulama öncesi
+# Tasarım yönü
 
-**Durum: tasarım şartnamesi; çalışan tasarım sistemi veya görsel QA sonucu değildir.** Görsel sistemin uygulaması M1de yapılır. İşlev ve ekran planı: [experience-spec](docs/design/experience-spec.md). Ürün doğrusu: [PRODUCT](PRODUCT.md).
+B4'te çalışma alanı, teklif ve araştırma formları ile ayrı Ayarlar bu tokenları kullanır. Sonuç, kanıt ve taslak ekranlarının planı [ekran şartnamesinde](docs/design/experience-spec.md) yer alır. [Ürün kapsamı](PRODUCT.md)
 
 ## Yön
 
@@ -23,4 +23,4 @@ Masaüstünde sol gezinme, merkezde satırlı firma listesi, sağda seçili kan�
 
 ## Kalite koşulu
 
-Önce sentetik gerçekçi içerikle ana araştırma/kanıt/taslak ekranları. Desktop + 390px, zoom, klavye, uzun firma adı, çok satırlı Türkçe, boş/hata/kısmi durumlar incelenir. Uygulama sonrası token/ekran belgeleri gerçek çıktıyla güncellenir. Şimdi ekran uygulanmış gibi screenshot/QA raporu üretilmez.
+B4'ün [tarayıcı testi](apps/web/tests/demo.spec.ts) masaüstü ve 390 pikselde Türkçe teklif ve araştırma akışını, form hatasını ve klavye odağını denetler. Sonuç, kanıt ve taslak eklendiğinde aynı ekran ölçülerinde boş, kısmi ve hata durumları da sınanır.

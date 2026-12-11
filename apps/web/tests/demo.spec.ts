@@ -1,23 +1,27 @@
-import { readFile } from "node:fs/promises";
-import { parseEnv } from "node:util";
 import { expect, test } from "@playwright/test";
 import { readDemoConfig } from "../src/server/demo-config.ts";
 
-test("a local visitor can open and close the demo workspace with the keyboard", async ({
+test("creates and versions an offer, retries one research request, and keeps settings separate", async ({
   page,
   context,
   baseURL,
   request,
-}) => {
-  const config = readDemoConfig(
-    parseEnv(await readFile(new URL("../.env.local", import.meta.url), "utf8")),
-  );
-  if (!config) throw new Error("Run pnpm demo:setup before the browser test.");
+}, info) => {
+  const config = readDemoConfig(process.env);
+  if (!config || process.env.PROSPECT_BROWSER_TEST !== "1") {
+    throw new Error(
+      "Run pnpm test:browser to provision the disposable database.",
+    );
+  }
   const records = `${config.origin}/rest/v1/tenant?select=name`;
   const anonymous = await request.get(records, {
     headers: { Authorization: `Bearer ${config.anonKey}` },
   });
   expect([401, 403]).toContain(anonymous.status());
+  const deniedWrite = await request.post(`${baseURL}/api/v1/offers`, {
+    data: {},
+  });
+  expect(deniedWrite.status()).toBe(401);
 
   const externalRequests: string[] = [];
   await context.route("**/*", (route) => {
@@ -31,31 +35,143 @@ test("a local visitor can open and close the demo workspace with the keyboard", 
   await expect(
     page.getByRole("heading", { name: "Demo çalışma alanı" }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Örnek Ajans" })).toHaveCount(
-    0,
-  );
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Demoya gir" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
-    page.getByRole("heading", { name: "Örnek Ajans" }),
+    page.getByRole("heading", { name: "Araştırmalar", exact: true }),
   ).toBeVisible();
+  await expect(page.getByText("Örnek Ajans", { exact: true })).toBeVisible();
   await expect(page.getByText("Sentetik demo", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Henüz araştırma yok" }),
+  ).toBeVisible();
+
+  const cookie = (await context.cookies()).find(
+    ({ name }) => name === "prospect-demo-session",
+  );
+  expect(cookie?.httpOnly).toBe(true);
+  expect(cookie?.sameSite).toBe("Lax");
+  if (!cookie) throw new Error("Demo session is missing.");
+  const token = { Authorization: `Bearer ${cookie.value}` };
+  const allowed = await request.get(records, { headers: token });
+  expect(allowed.status()).toBe(200);
+  expect(await allowed.json()).toEqual([{ name: "Örnek Ajans" }]);
+  const menu = page.getByRole("navigation", { name: "İş menüsü" });
+  const notice = page.getByRole("main").getByRole("alert");
+  await expect(menu.getByRole("link", { name: "Ayarlar" })).toHaveCount(0);
+  await page.getByText("Hesap", { exact: true }).click();
+  await page.getByRole("link", { name: "Ayarlar" }).click();
+  await expect(page.getByRole("heading", { name: "Ayarlar" })).toBeVisible();
+  await page.getByLabel("Tema").selectOption("dark");
+  await page.getByRole("button", { name: "Temayı kaydet" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByLabel("Tema").selectOption("light");
+  await page.getByRole("button", { name: "Temayı kaydet" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+  await menu.getByRole("link", { name: "Teklifler" }).click();
+  await page.getByRole("link", { name: "Yeni teklif" }).click();
+  const name = "Örnek randevu taleplerini düzenleme hizmeti";
+  await page.getByLabel("Teklif adı").fill(name);
+  await page
+    .getByLabel("Çözdüğü sorun")
+    .fill(
+      "Randevu taleplerini bir araya toplar ve WhatsApp üzerinden yönlendirir.",
+    );
+  await page.getByRole("button", { name: "Teklifi kaydet" }).click();
+  await expect(notice).toHaveText("En az bir bölge seç.");
+  await expect(page.getByRole("checkbox", { name: "Elazığ" })).toBeFocused();
+  await page.keyboard.press("Space");
+  await page.getByRole("button", { name: "Teklifi kaydet" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Yeni araştırma" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Teklif").locator("option:checked")).toHaveText(
+    `${name} · Sürüm 1`,
+  );
+
+  const next = page.getByRole("button", { name: "Devam et" });
+  await next.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Pazarı ve analiz sınırını belirle" }),
+  ).toBeFocused();
+  await page.getByLabel("Hedef sonuç sayısı").fill("3");
+  await next.click();
+  await expect(notice).toHaveText("Hedef sonuç sayısı analiz tavanını aşamaz.");
+  await page.getByLabel("Hedef sonuç sayısı").fill("1");
+  await next.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Göndermeden önce kontrol et" }),
+  ).toBeFocused();
+  await expect(page.getByText("Ayrılacak analiz hakkı")).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(page.viewportSize()!.width);
-
-  const session = (await context.cookies()).find(
-    (entry) => entry.name === "prospect-demo-session",
-  );
-  expect(session?.httpOnly).toBe(true);
-  expect(session?.sameSite).toBe("Lax");
-  if (!session) throw new Error("The demo session cookie is missing.");
-  const allowed = await request.get(records, {
-    headers: { Authorization: `Bearer ${session.value}` },
+  await page.screenshot({
+    path: info.outputPath("research-summary.png"),
+    fullPage: true,
   });
-  expect(allowed.ok()).toBe(true);
-  expect(await allowed.json()).toEqual([{ name: "Örnek Ajans" }]);
+
+  const submittedKeys: (string | undefined)[] = [];
+  let firstAcceptedId = "";
+  await page.route("**/api/v1/analysis-runs", async (route) => {
+    submittedKeys.push(route.request().headers()["idempotency-key"]);
+    if (submittedKeys.length === 1) {
+      const accepted = await route.fetch();
+      expect(accepted.status()).toBe(202);
+      firstAcceptedId = (await accepted.json()).run_id;
+      await route.abort("failed");
+    } else {
+      await route.continue();
+    }
+  });
+  await page.getByRole("button", { name: "Araştırmayı başlat" }).click();
+  await expect(notice).toHaveText(
+    "Bağlantı kesildi. Aynı bilgilerle tekrar deneyebilirsin.",
+  );
+  await page.getByRole("button", { name: "Araştırmayı başlat" }).click();
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+  await expect(page.getByText("Sırada", { exact: true })).toBeVisible();
+  expect(firstAcceptedId).not.toBe("");
+  expect(page.url()).toContain(firstAcceptedId);
+  expect(submittedKeys).toEqual([submittedKeys[0], submittedKeys[0]]);
+  expect(submittedKeys[0]).toBeTruthy();
+  const researchUrl = page.url();
+  const usage = await request.get(
+    `${config.origin}/rest/v1/usage_reservation?select=run_id,units`,
+    { headers: token },
+  );
+  expect(await usage.json()).toEqual([{ run_id: firstAcceptedId, units: 2 }]);
+
+  await menu.getByRole("link", { name: "Teklifler" }).click();
+  await page.getByRole("link", { name: `${name} teklifini düzenle` }).click();
+  await page
+    .getByLabel("Teklif adı")
+    .fill("Örnek randevu hizmeti, güncel kapsam");
+  await page.getByRole("button", { name: "Yeni sürümü kaydet" }).click();
+  await expect(page.getByLabel("Teklif").locator("option:checked")).toHaveText(
+    /güncel kapsam · Sürüm 2/,
+  );
+  await page.goto(researchUrl);
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+  await expect(page.getByText("Teklif sürümü").locator("..")).toContainText(
+    "1",
+  );
+  await menu.getByRole("link", { name: "Araştırmalar" }).click();
+  await expect(page.getByRole("link", { name: new RegExp(name) })).toHaveCount(
+    1,
+  );
+  await page.screenshot({
+    path: info.outputPath("research-list.png"),
+    fullPage: true,
+  });
+
+  await page.getByText("Hesap", { exact: true }).click();
   await page.getByRole("button", { name: "Oturumu kapat" }).focus();
   await page.keyboard.press("Enter");
   await expect(
@@ -63,7 +179,7 @@ test("a local visitor can open and close the demo workspace with the keyboard", 
   ).toBeVisible();
   expect(
     (await context.cookies()).some(
-      (entry) => entry.name === "prospect-demo-session",
+      ({ name }) => name === "prospect-demo-session",
     ),
   ).toBe(false);
   expect(externalRequests).toEqual([]);

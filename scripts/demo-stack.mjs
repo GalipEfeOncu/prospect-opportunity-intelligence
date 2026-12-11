@@ -1,5 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
 import { createHmac, randomBytes } from "node:crypto";
+import { once } from "node:events";
 import {
   mkdtemp,
   readFile,
@@ -306,15 +307,14 @@ async function setup() {
   );
 }
 
-async function testDatabase() {
+async function disposableStack(check) {
   const directory = await mkdtemp(join(tmpdir(), "prospect-db-test-"));
   const envFile = join(directory, ".env.local");
   const project = `prospect-db-test-${randomBytes(8).toString("hex")}`;
   const stack = localStack(envFile, project);
   try {
     const api = await startStack(stack, envFile, true);
-    const { runDatabaseChecks } = await import("./test-database.mjs");
-    await runDatabaseChecks(stack, api, () => migrate(stack));
+    await check(stack, api);
   } finally {
     try {
       stack.compose(["down", "--volumes"], "remove the disposable test stack");
@@ -327,15 +327,57 @@ async function testDatabase() {
   }
 }
 
+async function testDatabase() {
+  const { runDatabaseChecks } = await import("./test-database.mjs");
+  await disposableStack((stack, api) =>
+    runDatabaseChecks(stack, api, () => migrate(stack)),
+  );
+}
+
+async function testBrowser() {
+  for (const project of ["desktop", "390px"]) {
+    await disposableStack(async (_, { origin, anonKey, owners }) => {
+      const child = spawn(
+        process.execPath,
+        [
+          "./node_modules/@playwright/test/cli.js",
+          "test",
+          "--project",
+          project,
+          "--output",
+          `test-results/${project}`,
+        ],
+        {
+          cwd: join(root, "apps/web"),
+          env: {
+            ...process.env,
+            PROSPECT_EXECUTION_PROFILE: "demo",
+            PROSPECT_BROWSER_TEST: "1",
+            PROSPECT_SUPABASE_URL: origin,
+            PROSPECT_SUPABASE_ANON_KEY: anonKey,
+            PROSPECT_DEMO_PASSWORD: owners[0].password,
+          },
+          stdio: "inherit",
+        },
+      );
+      const [code] = await once(child, "exit");
+      if (code !== 0) throw new Error(`Browser checks failed for ${project}.`);
+    });
+  }
+}
+
 try {
   localDockerOnly();
   if (process.argv[2] === "setup") await setup();
   else if (process.argv[2] === "test") await testDatabase();
+  else if (process.argv[2] === "browser") await testBrowser();
   else if (process.argv[2] === "stop") {
     localStack(stackEnv).compose(["stop"], "stop the demo");
     console.log("Yerel demo servisleri durduruldu. Veriler korundu.");
   } else
-    throw new Error("Use pnpm demo:setup, pnpm demo:stop or pnpm test:db.");
+    throw new Error(
+      "Use pnpm demo:setup, pnpm demo:stop, pnpm test:db or pnpm test:browser.",
+    );
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
