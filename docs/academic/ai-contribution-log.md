@@ -1,5 +1,11 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-11 — M1 B3 çalışma alanı ve araştırma kabulü
+
+- İnsan: iki örnek hesabın veri ayrımının ve tekrarlanan isteğin ikinci iş veya kota kaydı üretmediğinin test edilmesini istedi. Küçük commit ve doğrudan `main` akışını sürdürdü.
+- Agent: tenant politikaları, SQL işlem sınırı, başlangıç verileri ve bağımsız geçici Supabase testi hazırladı. Gerçek yerel Auth oturumlarıyla veri ayrımını, eşzamanlı tekrarı, kota yarışını ve geri almayı doğruladı. Tasarım ve test bağlantılarını ADR 0026 ile güncelledi. [Oturum ve kanıt](../learning/sessions/2026-12-11-m1-b3-research-admission.md)
+- Araştırma yürütücüsü, iptal, silme ve taslak akışı sonraki aşamalardadır. Test verileri sentetiktir.
+
 ## 2026-12-11 — M1 B2 teklif ve puanlama
 
 - İnsan: M1 B1 sonrası aynı küçük commit, kontrol ve sade anlatım düzeniyle ilerlenmesini istedi.

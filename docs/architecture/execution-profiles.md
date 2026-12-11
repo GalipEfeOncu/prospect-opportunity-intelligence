@@ -1,6 +1,6 @@
 # Demo ve ticari çalışma profilleri
 
-M1 B1'de yerel Next.js ekranı, Supabase Auth, tarihli SQL ve sentetik çalışma alanı okuması uygulanmıştır. Demo açma ve durdurma komutları [kurulum rehberinde](../../apps/web/README.md), yerel sınır [ADR 0024'te](adr/0024-local-web-foundation.md) yer alır. Aşağıdaki tam demo ve ticari profil [ADR 0021](adr/0021-zero-provider-cost-demo.md) ile [AI politikasına](adr/0020-ai-policy-no-gemini.md) dayanır.
+M1 B1'de yerel Next.js ekranı, Supabase Auth ve sentetik çalışma alanı okuması uygulanmıştır. B3, ikinci örnek hesabı ve yerel araştırma kabulü için çalışma alanı, iş ve kota sınırını ekler. Demo komutları [kurulum rehberinde](../../apps/web/README.md), yerel sınır [ADR 0024'te](adr/0024-local-web-foundation.md) yer alır. Aşağıdaki tam demo ve ticari profil [ADR 0021](adr/0021-zero-provider-cost-demo.md) ile [AI politikasına](adr/0020-ai-policy-no-gemini.md) dayanır.
 
 ## Ortak kalanlar
 

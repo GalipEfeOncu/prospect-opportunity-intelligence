@@ -4,8 +4,8 @@ Her iş AGENTS kapanışı ve kısa ders içerir; sıradaki milestone otomatik g
 
 1. **B1 / doğrulandı:** Sabit sürümlerle Next.js ve TypeScript temeli, yerel Supabase kurulumu ve sentetik çalışma alanı. Temiz kurulum, format/lint/typecheck/build, demo yapılandırması ve yerel giriş/okuma/çıkış doğrulandı. [Kurulum ve kontroller](../../apps/web/README.md) · [ADR 0024](../architecture/adr/0024-local-web-foundation.md)
 2. **B2 / doğrulandı:** Teklif sürümü, gözlem ve puan dökümü [domain paketinde](../../packages/domain/README.md). Pozitif, bilinmeyen, çelişkili, eski ve eşdeğer çözüm vakaları sentetik testlerde doğrulandı. [ADR 0025](../architecture/adr/0025-domain-scoring-inputs.md)
-3. **B3 / sıradaki:** SQL migration, sentetik iki tenant, auth sınırı, outbox/usage reservation. Kabul: disposable DB replay, negatif yetki ve double-submit/race. Ders: SQL, RLS, transaction/idempotency.
-4. **B4:** Uygulama kabuğu ve teklif/araştırma formu; ayrı Ayarlar. Kabul: Türkçe, klavye, 390px; sentetik etiket. Ders: component, state, erişilebilirlik.
+3. **B3 / doğrulandı:** İki sentetik hesap ve çalışma alanı ayrımı. Araştırma, iş kaydı ve analiz hakkı rezervasyonu tek işlemde oluşur. [Geçici DB testleri](../testing/strategy.md) migration tekrarını, negatif yetkiyi, eşzamanlı tekrarı, kota yarışını ve işlem geri almayı doğruladı. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md)
+4. **B4 / sıradaki:** Uygulama kabuğu ve teklif/araştırma formu; ayrı Ayarlar. Kabul: Türkçe, klavye, 390px; sentetik etiket. Ders: component, state, erişilebilirlik.
 5. **B5:** Simüle keşif ve job durumları → sonuç/kanıt paneli. Kabul: partial/empty/cancel/quota; kaynak/puan ilişkisi. Ders: queue, provenance.
 6. **B6:** Seçim → fixture taslak → düzenle/kopyala/export → silme. Kabul: claim referansları, CSV güvenliği, delete/late worker; uçtan uca kontrol. Ders: grounding ve veri yaşam döngüsü.
 7. **B7:** M1 demo/sunum yürüyüşü ve tekrarlanabilir kurulum, açık kalan M2 kapıları. Kabul: gerçek komut/ekran kanıtı; internet kapalı servisleri yeniden başlatıp tam akış, dış çağrı engeli ve güvenli yerel reset; kullanıcının açıklayacağı kısa veri akışı.

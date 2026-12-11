@@ -8,7 +8,7 @@ pnpm demo:setup
 pnpm dev
 ```
 
-Tarayıcıda <http://127.0.0.1:3000> adresinde **Demoya gir** ile sentetik **Örnek Ajans** çalışma alanını açabilirsin. `demo:setup` PostgreSQL, Auth, PostgREST ve yerel API geçidini başlatır, tarihli SQL değişikliğini uygular ve örnek hesabı oluşturur. Girişin dış e-posta veya bulut hesabı bağımlılığı yoktur. Uygulama `127.0.0.1:3000`, API geçidi `127.0.0.1:54321` kullanır. Bir port zaten kullanılıyorsa önce ilgili yerel servisi durdur.
+Tarayıcıda <http://127.0.0.1:3000> adresinde **Demoya gir** ile sentetik **Örnek Ajans** çalışma alanını açabilirsin. `demo:setup` PostgreSQL, Auth, PostgREST ve yerel API geçidini başlatır, SQL migration'larını uygular ve iki ayrı çalışma alanına ait örnek hesapları oluşturur. Web ekranında ilk örnek hesap kullanılır. Uygulama `127.0.0.1:3000`, API geçidi `127.0.0.1:54321` kullanır. Bir port zaten kullanılıyorsa önce ilgili yerel servisi durdur.
 
 İlk kurulum paket ve Docker imajı indirir. İmaj boyutlarının Docker tarafından raporlanan toplamı yaklaşık 1,81 GB. Windows 11 ve Docker Desktop denemesinde Docker motoruna yaklaşık 7,9 GB bellek ayrılmıştı. İmajlar hazırken boş veri tabanıyla başlangıç 9,1 saniye, mevcut veriyle yeniden başlatma 6,8 saniye sürdü. Bunlar tek makinedeki gözlemlerdir.
 
@@ -19,11 +19,14 @@ Terminalde Ctrl+C web sunucusunu kapatır. `pnpm demo:stop` yerel Docker servisl
 ```sh
 pnpm check:docs
 pnpm check:web
+pnpm test:db
 pnpm --filter @prospect/web exec playwright install chromium
 pnpm test:browser
 ```
 
 `check:web` biçim, lint, tip, birim testleri ve derleme çalıştırır. Tarayıcı testinden önce `demo:setup` çalışmış olmalıdır. Playwright derlenmiş web uygulamasını yerel 3100 portunda kendi başlatır. Masaüstü ve 390 pikselde klavyeyle giriş ve çıkış, oturum çerezi, üye olunmayan alana erişim reddi ve tarayıcının dış istekte bulunmaması sınanır.
+
+`test:db` ayrı bir geçici Supabase projesini yerelde rastgele bir portta açar ve testten sonra kendi veri hacmini kaldırır. Çalışma alanı ayrımı, tekrarlanan istek, kota yarışı ve işlem geri alma gerçek veri tabanında sınanır. Kullanımdaki demo verileri korunur.
 
 ## Araçlar
 

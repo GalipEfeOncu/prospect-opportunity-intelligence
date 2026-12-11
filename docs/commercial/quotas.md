@@ -1,6 +1,6 @@
 # Kota ve maliyet sınırları
 
-Durum: başlangıç geliştirme politikası; uygulama yok, harcama yetkisi değil. Tek kaynak olarak tüm API/UI/worker bu belgeyi izleyecek.
+B3 yerel demoda çalışma alanı başına beş analiz hakkı tanımlar. Araştırmanın analiz tavanı kabul işleminde ayrılır. Aynı isteği tekrarlamak yeni hak ayırmaz. Aşağıdaki ticari ve sağlayıcı sınırları geliştirme politikasını tanımlar. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md)
 
 ## Demo ve deneme
 

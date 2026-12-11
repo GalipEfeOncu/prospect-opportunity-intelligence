@@ -2,7 +2,7 @@
 
 A private product design for helping small agencies and independent B2B providers in Türkiye find prospects, review the evidence for a fit and draft an outreach message.
 
-**Status:** M1 B2 · local synthetic workspace and scoring rules · **Stack:** Next.js · TypeScript · Supabase
+**Status:** M1 B3 · local accounts, scoring and research admission · **Stack:** Next.js · TypeScript · Supabase
 
 ## What it does
 
@@ -32,11 +32,11 @@ Open <http://127.0.0.1:3000> and choose **Demoya gir**. This signs in to a synth
 
 ## Validation
 
-The repository checks cover Markdown references, formatting, lint, TypeScript, unit tests and builds. `pnpm check:domain` covers the scoring rules with synthetic evidence. Playwright covers the workspace flow at desktop and 390px. See [the test strategy](./docs/testing/strategy.md) for commands and scope.
+The repository checks cover Markdown references, formatting, lint, TypeScript, unit tests and builds. `pnpm check:domain` covers scoring with synthetic evidence. `pnpm test:db` checks workspace isolation and research admission in a disposable Supabase project. Playwright covers the workspace flow at desktop and 390px. See [the test strategy](./docs/testing/strategy.md) for commands and scope.
 
 ## Scope and limitations
 
-The local web flow covers signing in, reading an authorized sample workspace and signing out. Offer modeling and scoring can be run through the domain tests. The offer form, research flow, results display and drafting are later M1 items. Live collection, commercial validation, payment and public deployment each have separate milestones.
+The local web flow covers signing in, reading an authorized sample workspace and signing out. Offer modeling and scoring run in the domain package. B3 also records research, scheduled work and reservations through the local database function. The forms, worker, results display and drafting are later M1 items. Live collection, commercial validation, payment and public deployment each have separate milestones.
 
 ## Documentation
 

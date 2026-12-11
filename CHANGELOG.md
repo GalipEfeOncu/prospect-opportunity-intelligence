@@ -2,6 +2,11 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-11 — M1 B3 araştırma kabulü ve çalışma alanı ayrımı
+
+- Yerel Supabase iki sentetik hesabı ayrı çalışma alanlarına bağlar. Yeni araştırmanın iç iş kaydı ve analiz hakkı rezervasyonu tek veri tabanı işlemiyle yazılır.
+- `pnpm test:db` migration tekrarını, çapraz hesap erişimini, eşzamanlı tekrarı, kota yarışını ve yazma hatasında geri almayı geçici Supabase üzerinde sınar.
+
 ## 2026-12-11 — M1 B2 uygunluk kuralları
 
 - Domain paketi sürümlü teklif, kaynak izli gözlem, ayrı kanıt kapsamı ve beş kurallı ilk uygunluk puanını hesaplar.

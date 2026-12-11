@@ -7,6 +7,7 @@ Durum: M1 davranış tasarımı. Diyagram, [kullanım senaryosunun](use-cases.md
 [Düzenlenebilir UML kaynağı](diagrams/research-sequence.puml)
 
 - **Kabul isteği senkron.** Kullanıcı yanıt almadan önce yetki, girdi ve kota doğrulanır. Aynı istek eşzamanlı gelirse atomik kabul işlemi istek anahtarı benzersizliğini ve içerik karşılaştırmasını korur.
+- **B3 doğrulaması.** Diyagramın PostgreSQL kabul adımı, Supabase üzerinden gerçek Auth oturumlarıyla sınanır. Uygulama rotası ve iş dağıtımı sonraki aşamalarda bağlanır. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md) · [Doğrulama](../testing/research-traceability.md)
 - **Araştırma asenkron.** Kabul yanıtı işin kaydedildiğini bildirir. İş dağıtıcı kaydı daha sonra alır. İş yürütücü çalışma alanını ve geçerli iş denemesini kontrol edip sonuçları sunucu tarafında kaydeder.
 - **Sonuç ayrı istekle okunur.** Kullanıcı iş sürerken veya kısmen tamamlandığında durumu açabilir. İptal ve silme sınırları [durum akışlarında](../product/workflows.md) açıklanır.
 

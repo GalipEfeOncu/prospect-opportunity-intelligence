@@ -1,6 +1,6 @@
 # Tehdit modeli ve kapılar
 
-Uygulama yok; aşağıdaki kontroller tasarım gereğidir, uygulanmış güvenlik iddiası değildir.
+B3, yerel Auth kimliğiyle iki çalışma alanının ayrımını, doğrudan yazma engelini ve atomik araştırma kabulünü doğrular. İlerideki kaynak, iş yürütme, taslak ve silme kontrolleri aşağıdaki tasarım gereksinimlerini izler. [Veri modeli](../database/data-model.md)
 
 ## Saldırı yüzeyleri
 

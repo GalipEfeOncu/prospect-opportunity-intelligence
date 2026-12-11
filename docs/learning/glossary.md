@@ -12,8 +12,11 @@
 - **Crawler:** Hangi sayfaları hangi sırayla okuyacağını yöneten gezgin. Bizimki sınırlı ve izin kontrollü.
 - **SSRF:** Kullanıcının verdiği URL aracılığıyla sunucuyu iç ağ/özel adreslere istek attırma saldırısı. Bağlanılan adresi denetleriz.
 - **Queue/worker:** Uzun işi sıraya koyan yapı / işi arka planda yapan yürütücü. Kullanıcı ekranı bekleyerek donmaz.
-- **Idempotency:** Aynı istek tekrar geldiğinde aynı işin iki kez oluşmaması. Çift tıklama çift tüketim yapmaz.
-- **Outbox:** İş başlatma niyetinin DB işlemiyle birlikte kaydı; kuyruk geçici bozulunca iş kaybolmaz.
+- **Idempotency / tekrar güvenliği:** Aynı anahtar ve içerikle tekrar gelen istek mevcut sonucu döndürür. B3'te ikinci araştırma, iş veya rezervasyon oluşmaz.
+- **Outbox:** Daha sonra çalıştırılacak işin veri tabanındaki kaydı. B3'te araştırmayla aynı işlemde kaydedilir.
+- **Transaction / veri tabanı işlemi:** Birkaç yazmanın tamamının birlikte kalıcı olması. B3'te kota kaydı yazılamazsa o araştırmanın iş kaydı ve araştırma satırı da geri alınır.
+- **Satır kilidi:** Eşzamanlı isteklerin aynı kaydı değiştirmeden önce birbirini beklemesini sağlar. B3 kabul işlemleri kendi çalışma alanı satırında sıraya girer.
+- **Kota rezervasyonu:** Bir işin kullanabileceği en yüksek hakkı önceden ayırma. B3 hedef sonuç sayısını ve ayrılan analiz hakkını ayrı tutar.
 - **Tenant/RLS:** Tenant müşterinin çalışma alanı; RLS veritabanının hangi satırı kimin okuyacağını sınırlar.
 - **Structured output:** AIdan belirlenen JSON biçiminde sonuç istemek. Uydurma bilgiye tek başına engel olmaz.
 - **Provenance/kanıt izi:** Bir bilginin hangi kaynaktan ne zaman ve nasıl çıkarıldığını bilmek.
