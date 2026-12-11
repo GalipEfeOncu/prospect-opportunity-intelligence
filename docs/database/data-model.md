@@ -12,7 +12,13 @@ RLS, oturumun üyeliğine göre çalışma alanı, teklif, araştırma ve kullan
 
 B4'te [teklif sürümü migration'ı](../../supabase/migrations/20261211000200_offer_versions.sql) `save_appointment_offer` fonksiyonunu ekler. İlk teklif ve ilk sürüm bir işlemde oluşturulur. Düzenleme, mevcut sürüm numarası beklenenle uyuşuyorsa yeni satır ekler. Araştırma yabancı anahtarı seçilen eski sürümü okumaya devam eder. [ADR 0027](../architecture/adr/0027-workspace-forms-boundary.md)
 
-İşin alınması, sonucun yazılması ve harcanmayan hakkın geri bırakılması sonraki aşamadadır. Aşağıdaki diğer kayıtlar ürün tasarımındaki hedefi gösterir.
+## B5 araştırma sonuçları
+
+[B5 migration'ı](../../supabase/migrations/20261211000300_fixture_research.sql), `job_outbox` kaydına deneme ve geçici iş sahipliği alanları ekler. `research_candidate`, aday kimliği ile B2 puan dökümünü saklar. `research_observation`, aynı çalışma alanı, araştırma ve adaya bağlı kaynak, örnek alıntı ve kontrol zamanını saklar. Puan katkıları yayımlanan bu gözlem kimliklerine gider. UI yalnız oturumun kendi çalışma alanındaki satırları okuyabilir.
+
+İşleyici sonuçları ve kota kesintisini birlikte kesinleştirir. `usage_reservation.units` açıkken ayrılan, `settled_at` dolduktan sonra kullanılan hakkı gösterir. B3 kabul fonksiyonu aynı toplamı denetlemeye devam eder. İptal ve yayın aynı çalışma alanı kilidini kullanır. Geçersiz, eski veya iptal edilmiş sahiplik anahtarı yayın yapamaz. [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
+
+Aşağıdaki diğer kayıtlar ürün tasarımındaki hedefi gösterir.
 
 ## Kayıtlar
 

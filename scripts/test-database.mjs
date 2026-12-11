@@ -374,12 +374,173 @@ export async function runDatabaseChecks(
     stack.sql(
       "select version from supabase_migrations.schema_migrations order by version;",
     ),
-    "20261211000000\n20261211000100\n20261211000200",
+    "20261211000000\n20261211000100\n20261211000200\n20261211000300",
   );
   assert.equal(counts(stack, a.tenantId), "1|1|1|4");
   assert.equal(counts(stack, b.tenantId), "2|2|2|5");
   assert.deepEqual(await a.start(), first);
   console.log(
     "✓ Migrations replay without replacing offers, quota or accepted requests",
+  );
+
+  const privateClaim = await a.db("rpc/claim_fixture_run", {
+    method: "POST",
+    body: "{}",
+  });
+  assert.ok([403, 404].includes(privateClaim.status));
+
+  const claim = () =>
+    JSON.parse(
+      stack.sql(
+        "set role service_role; select public.claim_fixture_run()::text;",
+      ),
+    );
+  const leaseArgs = ({ tenantId, runId, leaseId }) =>
+    `'${tenantId}', '${runId}', '${leaseId}'`;
+  const originalLease = claim();
+  assert.equal(originalLease.runId, aRun.run_id);
+  stack.sql(
+    `update public.job_outbox set lease_until = now() - interval '1 second' where run_id = '${aRun.run_id}';`,
+  );
+  const activeLease = claim();
+  assert.equal(activeLease.runId, aRun.run_id);
+  assert.notEqual(activeLease.leaseId, originalLease.leaseId);
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.mark_fixture_analyzing(${leaseArgs(originalLease)}, 1);`,
+    ),
+    "f",
+  );
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.mark_fixture_analyzing(${leaseArgs(activeLease)}, 1);`,
+    ),
+    "t",
+  );
+
+  const cancel = (workspace, id) =>
+    workspace.db("rpc/cancel_fixture_run", {
+      method: "POST",
+      body: JSON.stringify({ p_tenant_id: workspace.tenantId, p_run_id: id }),
+    });
+  rejected(await cancel(b, aRun.run_id), 404, "run_not_found");
+  assert.deepEqual(await cancel(a, aRun.run_id), {
+    status: 200,
+    body: "canceled",
+  });
+  assert.deepEqual(await cancel(a, aRun.run_id), {
+    status: 200,
+    body: "canceled",
+  });
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.finish_fixture_run(${leaseArgs(activeLease)}, null);`,
+    ),
+    "f",
+  );
+  assert.equal(counts(stack, a.tenantId), "1|0|1|0");
+  console.log(
+    "✓ Expired claims and late publication after cancellation cannot write or consume quota",
+  );
+
+  const emptyLease = claim();
+  assert.equal(emptyLease.tenantId, b.tenantId);
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.mark_fixture_analyzing(${leaseArgs(emptyLease)}, 0);`,
+    ),
+    "t",
+  );
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.finish_fixture_run(${leaseArgs(emptyLease)}, '[]');`,
+    ),
+    "t",
+  );
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.finish_fixture_run(${leaseArgs(emptyLease)}, '[]');`,
+    ),
+    "f",
+  );
+  assert.equal(counts(stack, b.tenantId), "2|1|2|3");
+  assert.deepEqual(
+    await b.db(
+      `analysis_run?id=eq.${emptyLease.runId}&select=state,stop_reason`,
+    ),
+    {
+      status: 200,
+      body: [{ state: "completed", stop_reason: "no_candidates" }],
+    },
+  );
+  console.log(
+    "✓ Empty discovery settles zero analyses and duplicate completion is ignored",
+  );
+
+  const scheduled = await a.start({
+    ...a.body,
+    p_idempotency_key: "restricted-evidence",
+  });
+  assert.equal(scheduled.status, 200);
+  const published = claim();
+  assert.equal(published.runId, scheduled.body[0].run_id);
+  const candidateId = "b5000000-0000-4000-8000-000000000001";
+  const observationId = "b5000000-0000-4000-8000-000000000002";
+  const payload = [
+    {
+      id: candidateId,
+      name: "Örnek İzolasyon Kaydı",
+      domain: "izolasyon.example",
+      assessment: null,
+      evidence: [
+        {
+          excerpt: "Örnek sayfaya erişilemedi.",
+          observation: {
+            id: observationId,
+            candidateId,
+            observedAt: Date.UTC(2026, 11, 11),
+            signal: { kind: "appointment_service" },
+            status: "inaccessible",
+            source: {
+              id: "izolasyon",
+              url: "https://izolasyon.example/hizmetler",
+              kind: "public_page",
+              rightsVersion: "fixture-v1",
+              allowedForScoring: true,
+            },
+            method: "fixture",
+            extractorVersion: "fixture-v1",
+            confidence: "low",
+            confidenceReason: "Örnek sayfa yanıt vermedi.",
+            scope: "Örnek hizmet sayfası",
+            reference: "izolasyon",
+          },
+        },
+      ],
+    },
+  ];
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.mark_fixture_analyzing(${leaseArgs(published)}, 1);`,
+    ),
+    "t",
+  );
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.finish_fixture_run(${leaseArgs(published)}, $fixture$${JSON.stringify(payload)}$fixture$::jsonb);`,
+    ),
+    "t",
+  );
+  for (const [relation, id] of [
+    ["research_candidate", candidateId],
+    ["research_observation", observationId],
+  ]) {
+    const path = `${relation}?run_id=eq.${published.runId}&select=id`;
+    assert.deepEqual(await a.db(path), { status: 200, body: [{ id }] });
+    assert.deepEqual(await b.db(path), { status: 200, body: [] });
+  }
+  assert.equal(counts(stack, a.tenantId), "2|0|2|0");
+  console.log(
+    "✓ Published candidates and observations remain private to their workspace",
   );
 }

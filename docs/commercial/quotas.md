@@ -20,6 +20,8 @@ Başlamadan kullanıcı hakkı ve global sağlayıcı bütçesi atomik ayrılır
 
 Aynı idempotency key yeniden tüketmez. Yeni bilinçli araştırma yeni hak kullanır. Rezervasyonun timeout/worker-crash sonrası uzlaştırıcısı olmalı; açık rezervasyon sonsuza kadar kalmaz. İptalde yeni çağrı yok; uçuşta tüketim uzlaştırılır.
 
+B5 yerel demoda değerlendirilmiş aday sayısını hak tüketimi olarak kesinleştirir. Eşik altındaki tamamlanmış değerlendirme sayılır. Ulaşılamayan örnek kaynak, boş keşif ve yayın öncesi iptal hak tüketmez. Süresi dolan iş üç denemeden sonra başarısız olur ve ayrılan hak serbest kalır. [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
+
 ## Global sınır
 
 Canlı enable için `GLOBAL_DAILY_BUDGET_USD`, `GLOBAL_MONTHLY_BUDGET_USD`, tenant günlük ceiling, aktif job ve provider hesap limitleri operatör tarafından açıkça belirlenmeli; boşsa kapalı. Örnek tutar harcama izni değildir. Bütçe %80de uyarı, %100de yeni çağrı durur; çalışan işte ayrılmış bütçe aşılmaz. Tahmin/bakiye belirsizse yeni ücretli çağrı fail closed.

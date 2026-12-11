@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
+import { localKey } from "./local-token.mjs";
 import {
   createDemoFetch,
   demoOrigin,
@@ -116,13 +117,6 @@ async function credentials(file, ephemeral) {
     throw new Error("The local Supabase environment file is incomplete.");
   }
   return values;
-}
-
-function localKey(role, secret, ttl) {
-  const encode = (value) =>
-    Buffer.from(JSON.stringify(value)).toString("base64url");
-  const token = `${encode({ alg: "HS256", typ: "JWT" })}.${encode({ iss: "prospect-local-demo", role, exp: Math.floor(Date.now() / 1000) + ttl })}`;
-  return `${token}.${createHmac("sha256", secret).update(token).digest("base64url")}`;
 }
 
 async function migrate(stack) {
@@ -314,7 +308,7 @@ async function disposableStack(check) {
   const stack = localStack(envFile, project);
   try {
     const api = await startStack(stack, envFile, true);
-    await check(stack, api);
+    await check(stack, { ...api, envFile });
   } finally {
     try {
       stack.compose(["down", "--volumes"], "remove the disposable test stack");
@@ -336,7 +330,7 @@ async function testDatabase() {
 
 async function testBrowser() {
   for (const project of ["desktop", "390px"]) {
-    await disposableStack(async (_, { origin, anonKey, owners }) => {
+    await disposableStack(async (_, { origin, anonKey, owners, envFile }) => {
       const child = spawn(
         process.execPath,
         [
@@ -353,6 +347,7 @@ async function testBrowser() {
             ...process.env,
             PROSPECT_EXECUTION_PROFILE: "demo",
             PROSPECT_BROWSER_TEST: "1",
+            PROSPECT_WORKER_ENV_FILE: envFile,
             PROSPECT_SUPABASE_URL: origin,
             PROSPECT_SUPABASE_ANON_KEY: anonKey,
             PROSPECT_DEMO_PASSWORD: owners[0].password,
