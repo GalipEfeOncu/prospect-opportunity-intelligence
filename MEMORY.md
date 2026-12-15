@@ -6,18 +6,19 @@
 
 - **Project:** `prospect-opportunity-intelligence`; current Windows checkout under `Documents/GitHub`. Working name not trademark/domain-cleared.
 - **Milestone:** M1 B1–B5 implemented and verified. B6 evidence-grounded fixture drafts, copy/export and safe deletion are next. M1 B7 offline acceptance remains pending.
+- **Resume:** Use the [active work and acceptance criteria](docs/operations/agent-handoff.md). It specifies the current branch and minimal reading. The dated logs below are for targeted lookups.
 - **Architecture course (2026-12-10):** `UC-01` scenario text, three UML sources and rendered previews, design examples and the acceptance-to-test table are available in `docs/design/README.md`. Tool decisions are in ADR 0022. The five course PDFs are referenced by page in `docs/academic/course-and-capstone.md`. The Prospect final rubric and application test results remain open.
 - **User goals:** learning/understanding agent work, CV, school/competition presentation, and a sellable product. 10–20 paying customers is a goal, not a forecast.
 - **Accepted product direction:** offer → bounded company discovery → evidence → explainable fit score → selected-company personalized email drafts. Later: sampled market-to-service opportunity comparisons. Fit score is not purchase probability. No sending/contact enrichment.
 - **First family:** appointment-based businesses, online request intake / WhatsApp routing. Engineering starting choice, not validated demand. Internal reminder/CRM use, budgets and lost revenue cannot be inferred from sites.
 - **Critical gate change:** M1 synthetic learning/demo does not wait for concierge sales validation. M2 live sources/models, M3 real-user pilot and M4 payments/production each have separate evidence and authorization gates. Broad databases remain excluded.
-- **Latest session:** 2026-12-11 M1 B5 added fixture-only research dispatch, settlement, and a result/evidence panel. See `docs/learning/sessions/2026-12-11-m1-b5-fixture-research.md`.
+- **Latest application session:** 2026-12-11 M1 B5 added fixture-only research dispatch, settlement, and a result/evidence panel. See `docs/learning/sessions/2026-12-11-m1-b5-fixture-research.md`.
 - **UI skill:** `.agents/skills/prospect-ui/SKILL.md` is the project-local design and review skill. B5 uses it for the candidate list, contribution links, and separate mobile evidence view.
 - **DoD:** B5 verified result/evidence and keyboard navigation, desktop and 390px Chromium, partial/empty/quota, cancellation and stale lease fencing. B6–B7 and commercial/live gates remain open.
-- **Code state:** Next.js in `apps/web`; four SQL migrations and synthetic seed. `apps/web/scripts/demo-web.mjs` starts Next and the local worker together. ADR 0028 records fixture/evidence boundaries. Node 24.24.0 and pnpm 12.9.1 pinned. The standing demo serves `http://127.0.0.1:3000`.
+- **Code state:** Next.js in `apps/web`; four SQL migrations and synthetic seed. `apps/web/scripts/demo-web.mjs` starts Next and the local worker together. ADR 0028 records fixture/evidence boundaries. Node 24.24.0 and pnpm 12.9.1 pinned. When started, the demo serves `http://127.0.0.1:3000`.
 - **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. Gemini excluded by explicit user instruction (ADR0020); GPT-6 Luna remains a live candidate against rules-only baseline, no benchmark winner. ADR0021 requires local provider-free demo after initial setup: same domain/API/SQL, local DB/Auth/jobs, synthetic HTML and template drafts; no cloud trial dependency. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
-- **Verification:** B5 frozen install, 12 domain and four web unit tests, lint/types/build, disposable DB and desktop/390px Chromium passed. Inspected desktop/mobile light and mobile dark evidence. Document checker covers 28 ADRs.
-- **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence. The Windows checkout uses a repository-scoped SSH key and `ssh.github.com:443`. Course changes reached `main` unchanged by fast-forward at `d08106b`. GitHub marked draft PR #3 merged. The user wants routine scoped commits pushed directly to `main` with local checks before and Actions verification after. See ADR 0023 and `docs/operations/github-workflow.md`.
+- **Verification:** B5 frozen install, 12 domain and four web unit tests, lint/types/build, disposable DB and desktop/390px Chromium passed. Inspected desktop/mobile light and mobile dark evidence.
+- **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence. This Windows checkout uses a repository-scoped SSH setup at `ssh.github.com:443`. New team work uses a work branch, verified small commits and a draft PR. The team reviews and merges. [GitHub workflow](docs/operations/github-workflow.md) · [ADR 0029](docs/architecture/adr/0029-team-handoff-review-workflow.md)
 
 ## Known issues, debt and risks
 
@@ -40,11 +41,7 @@ See `docs/product/decisions.md`: D-02 discovery rights, D-03 model evaluation, D
 
 ## Next exact actions
 
-1. Read `docs/START-HERE.md`, `docs/product/implementation-backlog.md`, `agent-prompts/phase-5-bootstrap.md`, PRODUCT/DESIGN and relevant ADRs.
-2. B6: select candidates, generate fixture drafts from linked evidence, then edit/copy/export and delete. Verify claim references, CSV safety, tenant boundary and late worker fencing during deletion.
-3. B7: complete offline acceptance and capture reproducible demo evidence.
-4. After every meaningful task explain in simple Turkish: what changed, concept definition, how/where used, how checked, remaining limit; write a short learning session and factual AI contribution entry.
-5. Before live adapter/provider spend/customer data/production/payment follow relevant gate and explicit authorization. Do not recreate the original research phase or ask for already-granted routine decisions.
+Follow the [active work and acceptance criteria](docs/operations/agent-handoff.md) from `origin/main`. Apply [AGENTS.md](AGENTS.md) for verification, learning notes and authorization. The [implementation backlog](docs/product/implementation-backlog.md) tracks the full M1 scope.
 
 ## Rollback
 

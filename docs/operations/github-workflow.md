@@ -1,19 +1,25 @@
 # GitHub çalışma düzeni
 
-Karar [ADR 0023'te](../architecture/adr/0023-solo-main-workflow.md) kayıtlıdır. Hedef [özel Prospect deposudur](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence).
+Karar [ADR 0029'da](../architecture/adr/0029-team-handoff-review-workflow.md) kayıtlıdır. Hedef [özel Prospect deposudur](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence).
 
 ## Günlük akış
 
-1. Rutin işe güncel `main` üzerinde başla. Temiz çalışma ağacında `git pull --ff-only` kullan. Ayrı inceleme gereken veya bağımsız ilerleyen iş için `codex/kisa-konu` dalı ve gerektiğinde PR kullan.
-2. İlgili belge ve ADR'leri güncelle. Değişen kapsamın kontrollerini çalıştır ve staged farkı incele.
-3. Doğrulanmış tek amaçlı değişikliği commit et. Normal `git push origin main` ile gönder. Uzak dal ilerlediyse değişiklikleri inceleyip geçmişi koruyarak uzlaştır.
-4. GitHub'daki commit kimliğinin yerel `HEAD` ile aynı olduğunu ve Actions sonucunu doğrula. Geri alma gerektiğinde yeni bir düzeltme veya `git revert` commit'i kullan.
+1. `git status --short --branch` ve `git fetch origin` ile başla. Güncel [aktif işi](agent-handoff.md) gerektiğinde `git show origin/main:docs/operations/agent-handoff.md` ile doğrudan oku. Aynı iş için açık PR veya uzak dal varsa onu kullan. Yeni işte temiz çalışma ağacında `main`i `git pull --ff-only` ile güncelle ve karttaki `codex/` dalını aç. Başkasının değişikliklerini sahiplenme ya da silme.
+2. İlgili belgeleri güncelle, işi küçük ve tek amaçlı commit'lere böl. Kapsama uygun kontrolleri çalıştır, commit'e girecek farkı `git diff --cached` ile incele. Git'in canlıya ilişkin mevcut yetki sınırları [proje yönergesinde](../../AGENTS.md) kayıtlıdır.
+3. Dalı `git push -u origin <dal>` ile gönder. Varsa açık PR'ı güncelle. Yoksa hedefi `main` olan tek taslak PR oluştur ve [PR şablonunu](../../.github/PULL_REQUEST_TEMPLATE.md) doldur. GitHub erişimi PR açmaya yetmiyorsa itilen dalı ve erişim sorununu bildir.
+4. `git rev-parse HEAD` ve `git ls-remote origin refs/heads/<dal>` ile dalın yayımlandığını kontrol et. PR'ın güncel commit'indeki **Checks** sonucunu doğrula ve kullanıcıya bağlantı ver. Düzeltme aynı dalda yeni commit olur. Birleştirmeden sonraki geri alma için ekip kararıyla `git revert` kullanılır.
 
-GitHub kaynak kodunu ve doğrulama sonuçlarını saklar. M1 B1 web uygulaması [yerel kurulumla](../../apps/web/README.md) çalışır.
+## PR incelemesi
+
+1. **Conversation** sekmesinde iş kimliğini ve kabul ölçütlerini oku. Uygulama değiştiyse yazılan kısa demo adımlarından en önemli olanı deneyebilirsin. [Yerel kurulum](../../apps/web/README.md)
+2. **Commits** ve **Files changed** üzerinden değişikliğin kapsamda ve anlaşılır olduğunu kontrol et. Sorun varsa dosya ve satırı belirt. Ajan aynı dalda düzeltme commit'i hazırlayabilir.
+3. **Checks** altında **Document checks** ve **Application checks** sonuçlarını kontrol et. Ekip, son commit'leri inceleyip iki kontrol de geçince PR'ı hazır durumuna alabilir ve birleştirebilir. [GitHub PR ve taslak davranışı](https://docs.github.com/en/pull-requests/reference/pull-requests)
+
+“Devam et” iş dalındaki çalışmayı, doğrulamayı ve taslak PR'ı kapsar. Birleştirme ekip kararıdır. Sunucu tarafında zorunlu dal koruması için [D9](../engineering/technical-debt.md) kaydı geçerlidir. GitHub kaynak kodu ve kontrol sonuçlarını saklar. M1 uygulaması yerelde çalışır.
 
 ## SSH erişimi
 
-SSH bağlantısında GitHub'ın resmî Ed25519 sunucu parmak izi doğrulanır. Depoya özel anahtar kullanıldığında özel anahtar Windows kullanıcı profilinde, açık anahtar GitHub'da bu deponun Deploy Keys bölümünde durur. `main` push'u için anahtarın yazma izni gerekir. Özel anahtarı Git'e ekleme veya paylaşma. GitHub bu depoya SSH üzerinden erişebiliyorsa `origin` SSH adresine alınır. [GitHub parmak izleri](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) · [Depo anahtarları](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys)
+Takım arkadaşı kendi GitHub hesabını ve bağlantı kimliğini kullanır. SSH bağlantısında GitHub'ın resmî Ed25519 sunucu parmak izi doğrulanır. Depoya özel anahtar kullanıldığında özel anahtar Windows kullanıcı profilinde, açık anahtar GitHub'da bu deponun Deploy Keys bölümünde durur. Dal gönderimi için yazma izni gerekir. Özel anahtar bilgisayarda kalır. [GitHub parmak izleri](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) · [Depo anahtarları](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys)
 
 2026-12-11 Windows doğrulaması. Port 22 ile ilk `main` push'u tamamlandı. Sonraki bağlantı zaman aşımına uğradığı için `origin`, `ssh://git@ssh.github.com:443/GalipEfeOncu/prospect-opportunity-intelligence.git` adresine alındı. Depo yerelindeki `core.sshCommand` Windows OpenSSH'yi ve yalnız bu depo için ayrılan kimliği seçer. `git ls-remote origin refs/heads/main` bağlantıyı ve depo erişimini doğrular. Özel anahtar, erişim izinleri sınırlandırılmış Windows kullanıcı profilinde parola olmadan saklanır. [GitHub 443 üzerinden SSH](https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port)
 

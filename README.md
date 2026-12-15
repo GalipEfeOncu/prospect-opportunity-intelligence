@@ -4,6 +4,8 @@ A private product design for helping small agencies and independent B2B provider
 
 **Status:** M1 B5 · local research results and evidence · **Stack:** Next.js · TypeScript · Supabase
 
+**Projeye yeni katıldıysan** [beş dakikalık başlangıç ve inceleme rehberini](./docs/START-HERE.md) aç. Codex'te proje klasörünü seçip **“devam et”** yaz. [Aktif iş ve kabul ölçütleri](./docs/operations/agent-handoff.md) buradan takip edilir.
+
 ## What it does
 
 - Designs an evidence trail from a service offering and a market to a reviewed, ranked list of candidate firms.

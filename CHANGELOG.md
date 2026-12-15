@@ -2,6 +2,11 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-15 — Ekip devri
+
+- Kök yönergeler yeni ajanı kabul ölçütleri ve kısa okuma listesi bulunan [aktif işe](docs/operations/agent-handoff.md) yönlendirir.
+- Ekip katkıları küçük çalışma dalları, taslak PR ve birleştirme öncesi insan incelemesiyle ilerler. [GitHub çalışma düzeni](docs/operations/github-workflow.md)
+
 ## 2026-12-11 — M1 B5 örnek araştırma, puan ve kanıt
 
 - Yerel işleyici sıradaki sentetik araştırmayı tamamlar, değerlendirme ve kaynak gözlemlerini saklar ve kullanılan analiz hakkını kesinleştirir.

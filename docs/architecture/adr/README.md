@@ -32,5 +32,6 @@ ADR, “ne seçtik, neden, bedeli ne, ne zaman değiştireceğiz?” kaydıdır.
 - [0026 — Araştırma kaydı ve kota rezervasyonunu birlikte oluştur](0026-atomic-research-admission.md)
 - [0027 — Teklif ve araştırma formlarının sunucu sınırı](0027-workspace-forms-boundary.md)
 - [0028 — Yerel örnek araştırma işleyicisi ve kanıt kaydı](0028-local-fixture-research-worker.md)
+- [0029 — Ekip devri ve birleştirme öncesi inceleme (0023 yerine)](0029-team-handoff-review-workflow.md)
 
 Şablon: [000-template](000-template.md). Her karar ilgili product/API/schema/güvenlik belgelerine yansır. Araştırma ile çalışma sonucu ayrı kayıt edilir.

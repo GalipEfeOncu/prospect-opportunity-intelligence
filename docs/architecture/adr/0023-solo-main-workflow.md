@@ -1,9 +1,10 @@
 # ADR 0023: Tek geliştiriciyle doğrulanan commit'leri main'e gönder
 
-- Status: accepted
+- Status: superseded
 - Date: 2026-12-11
 - Owner: proje yürütücüsü
 - Supersedes: [ADR 0019](0019-github-private-source-ci.md)
+- Superseded by: [ADR 0029](0029-team-handoff-review-workflow.md)
 - Scope: Prospect'in kaynak yönetimi ve yerel Git erişimi.
 
 ## Context

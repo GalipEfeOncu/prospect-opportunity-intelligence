@@ -10,7 +10,7 @@ Kaynaklar 2026-12-10 ve 2026-12-11 tarihlerinde kontrol edildi. Beceri, tekrarla
 | [Prospect UI](../../.agents/skills/prospect-ui/SKILL.md) | Araştırma satırları, kanıt ve puan ilişkisi, Türkçe form durumları ve ayrı Ayarlar için projeye özgü görsel kararları yönlendirir. |
 | PDF ve OpenAI Docs becerileri | PDF becerisi ders notlarındaki şekil ve sayfa referanslarının incelenmesinde, OpenAI Docs becerisi Codex özelleştirme kaynaklarının kontrolünde kullanıldı. |
 | PlantUML ve mevcut Mermaid | Use Case, Class ve Sequence için depoda sürümlü PlantUML. Mimari genel görünüm mevcut Mermaid akışında kalır. [ADR 0022](../architecture/adr/0022-versioned-uml.md) · [GitHub çizim desteği](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) |
-| Git ve GitHub Actions | Küçük commit, rutin işte doğrudan `main` push'u ve Actions belge kontrolü. İnceleme gerektiğinde PR kullanılabilir. Belgelerin yolu, ADR bölümleri ve runtime pinleri mevcut Node aracıyla kontrol edilir. [GitHub çalışma düzeni](../operations/github-workflow.md) |
+| Git ve GitHub Actions | Küçük commit, iş dalı, taslak PR ve ekip incelemesi. Kontroller belge bağlantılarını, ADR bölümlerini, runtime sürümlerini ve yerel uygulama akışını doğrular. [GitHub çalışma düzeni](../operations/github-workflow.md) |
 
 ## Uygulama işine bağlı seçenekler
 
