@@ -49,6 +49,14 @@ Before changes, original files were backed up to `/tmp/prospect-before-alignment
 
 ## Session log
 
+### 2026-12-15 — Team handoff and review workflow
+
+- Milestone and DoD: M1 B5 remains the last verified application slice. A fresh checkout points a new agent to M1 B6.1 with one working branch, bounded reading, acceptance tests and a draft PR process. B6 implementation remains open.
+- Workflow commit `dc0c303`: `.github/PULL_REQUEST_TEMPLATE.md`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `MEMORY.md`, `README.md`, `agent-prompts/README.md`, `docs/START-HERE.md`, `docs/architecture/adr/0023-solo-main-workflow.md`, `docs/architecture/adr/0029-team-handoff-review-workflow.md`, `docs/architecture/adr/README.md`, `docs/engineering/skills-and-tools.md`, `docs/engineering/technical-debt.md`, `docs/learning/glossary.md`, `docs/operations/agent-handoff.md`, `docs/operations/github-workflow.md`, `docs/product/implementation-backlog.md`. Session documentation adds `docs/learning/sessions/2026-12-15-team-handoff.md` and updates `docs/academic/ai-contribution-log.md` and this log.
+- Verification: `node scripts/check-docs.mjs`, `git diff --check` and `git diff --cached --check` exited 0 for `dc0c303`. `git clone --no-hardlinks --single-branch --branch main` to a disposable local copy and Node assertions exited 0. Assertions followed the startup links, read the card from `origin/main`, checked section anchors and confirmed the PR instructions and template. See [learning and verification](docs/learning/sessions/2026-12-15-team-handoff.md).
+- Limits: docs only. Teammate account access and current server-enforced `main` protection were not verified. No repository setting, database or runtime change. The initial publication uses the previous direct-main procedure. Future team changes go through draft PRs.
+- Next: open a fresh Codex session at the repository root and request the active M1 B6.1 slice. If an open PR exists, inspect it before making edits. Rollback: revert the handoff commits after a team decision or supersede ADR 0029. No data restore is required.
+
 ### 2026-12-11 — M1 B5 fixture research and linked evidence
 
 - Milestone and DoD: B5 starts a local Node worker with the demo, claims jobs from the PostgreSQL outbox using an expiring lease, scores fixed synthetic observations with B2, and publishes candidates, observation rows and settlement together. UI separates the score and evidence coverage, supports keyboard-linked source observations and a narrow evidence pane. No changes to external providers or B6 capabilities.

@@ -1,5 +1,10 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-15 — Ekip devri
+
+- İnsan, proje geçmişini tek tek okumadan sıradaki işi sürdürebilen bir başlangıç ve commit'leri birlikte inceleme akışı istedi.
+- Ajan, aktif iş kaydını ve ekip inceleme yönergelerini yazdı. Temiz yerel kopyada doküman yolunu doğruladı. Gelecek B6 çalışmasının insan incelemesi henüz yapılmadı. [Oturum ve kanıt](../learning/sessions/2026-12-15-team-handoff.md)
+
 ## 2026-12-11 — M1 B5 yerel örnek araştırma
 
 - İnsan: örnek araştırmayı çalıştırma, puan ve kanıt ilişkisini `prospect-ui` ile gösterme, test etme ve küçük commit'lerle `main`e gönderme isteğini verdi.
