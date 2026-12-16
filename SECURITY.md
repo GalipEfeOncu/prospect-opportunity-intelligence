@@ -1,7 +1,7 @@
 # Güvenlik
 
-Henüz desteklenen production sürümü yok. Kod deposu private; gerçek müşteri verisi ve secret saklama yeri değildir.
+Güvenlik bildirimlerinin kapsamı, varsayılan `main` dalındaki yerel prototiptir. İnceleme ve doğrulama için sentetik demo verisini kullanın.
 
-Yetkili katkıcı bir açık bulursa depo sahibine mevcut özel iletişim kanalıyla bildirsin. Aktif anahtarları, gerçek müşteri verisini veya sömürü ayrıntılarını herkese açık yere göndermeyin. Bildirimde etkilenen sürüm, sentetik yeniden üretim adımları ve beklenen etki yeterlidir. Garanti edilmiş yanıt süresi veya ödül programı yoktur.
+Bir güvenlik sorunu için GitHub'da **Security → Report a vulnerability** ile özel bildirim açın. Bu seçenek görünmüyorsa ekip yöneticisine özel kanaldan ulaşın. Bildirimde etkilenen commit veya sürümü, etkiyi ve sentetik ortamda gözlemlediğiniz davranışı belirtin. Kimlik bilgilerini ve kişisel verileri gönderimden çıkarın. [GitHub Security](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/security)
 
-Uygulama tehditleri ve önlemler: [tehdit modeli](docs/security/threat-model.md). GitHub ayarları: [çalışma düzeni](docs/operations/github-workflow.md). Private görünürlük; tenant izolasyonu, sunucu yetkilendirmesi ve secret yönetiminin yerine geçmez.
+Uygulamanın tehditleri ve kontrolleri [tehdit modelinde](docs/security/threat-model.md), ekip ve GitHub ayarları [çalışma düzeninde](docs/operations/github-workflow.md) açıklanır.

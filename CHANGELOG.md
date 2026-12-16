@@ -2,6 +2,10 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-16 — GitHub depo düzeni
+
+- Ana sayfaya yerel demo, mimari ve doğrulama bağlantıları eklendi. Hata ve öneriler için Issue şablonları, güvenlik için özel bildirim yolu tanımlandı. [ADR 0030](docs/architecture/adr/0030-public-source-and-main-rules.md)
+
 ## 2026-12-15 — Ekip devri
 
 - Kök yönergeler yeni ajanı kabul ölçütleri ve kısa okuma listesi bulunan [aktif işe](docs/operations/agent-handoff.md) yönlendirir.

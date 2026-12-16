@@ -1,6 +1,6 @@
 # GitHub çalışma düzeni
 
-Karar [ADR 0029'da](../architecture/adr/0029-team-handoff-review-workflow.md) kayıtlıdır. Hedef [özel Prospect deposudur](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence).
+Ekip iş akışı [ADR 0029'da](../architecture/adr/0029-team-handoff-review-workflow.md), kaynak görünürlüğü ve dal koruması [ADR 0030'da](../architecture/adr/0030-public-source-and-main-rules.md) kayıtlıdır. [Prospect GitHub deposu](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence)
 
 ## Günlük akış
 
@@ -15,7 +15,7 @@ Karar [ADR 0029'da](../architecture/adr/0029-team-handoff-review-workflow.md) ka
 2. **Commits** ve **Files changed** üzerinden değişikliğin kapsamda ve anlaşılır olduğunu kontrol et. Sorun varsa dosya ve satırı belirt. Ajan aynı dalda düzeltme commit'i hazırlayabilir.
 3. **Checks** altında **Document checks** ve **Application checks** sonuçlarını kontrol et. Ekip, son commit'leri inceleyip iki kontrol de geçince PR'ı hazır durumuna alabilir ve birleştirebilir. [GitHub PR ve taslak davranışı](https://docs.github.com/en/pull-requests/reference/pull-requests)
 
-“Devam et” iş dalındaki çalışmayı, doğrulamayı ve taslak PR'ı kapsar. Birleştirme ekip kararıdır. Sunucu tarafında zorunlu dal koruması için [D9](../engineering/technical-debt.md) kaydı geçerlidir. GitHub kaynak kodu ve kontrol sonuçlarını saklar. M1 uygulaması yerelde çalışır.
+“Devam et” iş dalındaki çalışmayı, doğrulamayı ve taslak PR'ı kapsar. Birleştirme ekip kararıdır. Uygulanan dal kurallarını GitHub'da [Rulesets](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/rules) üzerinden kontrol et. M1 uygulaması yerelde çalışır.
 
 ## SSH erişimi
 
