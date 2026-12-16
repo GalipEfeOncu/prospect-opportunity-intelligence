@@ -2,7 +2,7 @@
 
 ## Takım arkadaşının ilk oturumu
 
-1. Kendi GitHub hesabınla [özel depoya](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence) erişebildiğini kontrol et. Depoyu klonla ve Codex'te klonladığın proje klasörünü seçerek yeni sohbet aç.
+1. [Depoyu](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence) klonla ve Codex'te proje klasörünü seçerek yeni sohbet aç. Ekip dalına göndermek için kendi GitHub hesabınla yazma erişimi gerekir.
 2. **devam et** yaz. Codex açılışta kökteki `AGENTS.md` yönergelerini okur. Ajan [aktif işi](operations/agent-handoff.md) bulur, hangi sonucun beklendiğini söyler ve iş dalında çalışır. Yarım iş varsa mevcut dalı sürdürür. [Codex başlangıç yönergeleri](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 3. Ajan bitirince taslak PR bağlantısını aç. PR, dalda yapılan değişiklikleri `main`e alma önerisidir. **Commits** altında adımları, **Files changed** altında dosya farklarını, **Checks** altında otomatik testleri görebilirsin. İncelemeye başlamak için PR'daki kabul ölçütlerini ve inceleme notunu kullan. [İnceleme ve düzeltme adımları](operations/github-workflow.md#pr-incelemesi)
 

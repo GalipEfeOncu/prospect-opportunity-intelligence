@@ -1,20 +1,14 @@
 # Prospect
 
-A private product design for helping small agencies and independent B2B providers in Türkiye find prospects, review the evidence for a fit and draft an outreach message.
+[![Repository checks](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/actions/workflows/docs.yml)
 
-**Status:** M1 B5 · local research results and evidence · **Stack:** Next.js · TypeScript · Supabase
+Prospect, küçük ajanslar ve bağımsız B2B hizmet sağlayıcıları için kanıta dayalı bir firma araştırma prototipi. Bir hizmet teklifinden yola çıkar, örnek adayları sürümlenmiş kurallarla puanlar ve her puan katkısını dayandığı gözleme bağlar.
 
-**Projeye yeni katıldıysan** [beş dakikalık başlangıç ve inceleme rehberini](./docs/START-HERE.md) aç. Codex'te proje klasörünü seçip **“devam et”** yaz. [Aktif iş ve kabul ölçütleri](./docs/operations/agent-handoff.md) buradan takip edilir.
+**Çalışan kapsam · M1 B5** — örnek hesap, teklif sürümleri, yerel araştırma, aday sıralaması ve kanıt paneli. Taslak hazırlama, dışa aktarma ve silme B6 kapsamında. [Yol haritası](docs/product/roadmap.md)
 
-## What it does
+## Yerel demoyu çalıştır
 
-- Designs an evidence trail from a service offering and a market to a reviewed, ranked list of candidate firms.
-- Distinguishes a fit score from a prediction of sales or intent.
-- Defines a provider-free synthetic demo and a separate future commercial profile with gated data sources and model integrations.
-
-## Getting started
-
-Install Node.js 24.24.0, pnpm 12.9.1 and Docker with Compose v2. Start Docker and run these commands from the repository root.
+Gerekenler Node.js `24.24.0`, pnpm `12.9.1` ve Docker Compose v2. Docker'ı başlat ve depo kökünde çalıştır.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -22,29 +16,21 @@ pnpm demo:setup
 pnpm dev
 ```
 
-Open <http://127.0.0.1:3000> and choose **Demoya gir**. In **Örnek Ajans**, choose **Yeni araştırma** and the sample Elazığ offer. The local worker runs from the same terminal and publishes synthetic candidates. Open a candidate and select **Kanıtı göster** to inspect the observation behind a score contribution. See [the web setup and test guide](./apps/web/README.md).
+<http://127.0.0.1:3000> adresinde **Demoya gir** seçeneğini aç. **Örnek Ajans → Yeni araştırma** yolunu izle ve örnek Elazığ teklifini seç. Sonuçtan bir adayı açıp **Kanıtı göster** düğmesine bas. Yerel işleyici sentetik veriyi kullanır. [Kurulum ve test ayrıntıları](apps/web/README.md)
 
-## Project structure
+## Mimari ve doğrulama
 
-- [`docs/product/`](./docs/product/) defines the supported workflow, score and acceptance criteria.
-- [`packages/domain/`](./packages/domain/README.md) contains the offer, evidence and scoring rules.
-- [`docs/architecture/`](./docs/architecture/) records the architecture and decisions.
-- [Design index](./docs/design/README.md) contains the research use case, UML views and their links to planned checks.
-- [`docs/academic/`](./docs/academic/) contains evaluation and coursework material.
+| Parça | Sorumluluk |
+| --- | --- |
+| [Web uygulaması](apps/web/README.md) | Next.js ekranları, oturum ve çalışma alanı akışı |
+| [Domain paketi](packages/domain/README.md) | TypeScript ile teklif, kanıt ve puanlama kuralları |
+| [Veri modeli](docs/database/data-model.md) | PostgreSQL kayıtları, Supabase Auth ve çalışma alanı sınırları |
+| [Sistem tasarımı](docs/architecture/system-design.md) | Bileşenler, sınırlar ve veri akışı |
+| [Mimari kararlar](docs/architecture/adr/README.md) | Kararların gerekçeleri ve değerlendirilen seçenekler |
+| [Ders tasarım paketi](docs/design/README.md) | Kullanım senaryosu, UML görünümleri ve kabul ölçütleri |
 
-## Validation
+GitHub Actions belge, biçim, tip, birim testi, derleme, geçici veri tabanı ve Chromium kontrollerini çalıştırır. Tarayıcı testleri masaüstünü ve 390 piksel görünümü kapsar. [Test stratejisi](docs/testing/strategy.md)
 
-The repository checks cover Markdown references, formatting, lint, TypeScript, unit tests and builds. `pnpm check:domain` covers scoring with synthetic evidence. `pnpm test:db` checks workspace isolation and research admission. `pnpm test:browser` covers offer and research forms at desktop and 390px using disposable databases. See [the test strategy](./docs/testing/strategy.md) for commands and scope.
+## Katkı ve güvenlik
 
-## Scope and limitations
-
-The local web flow covers sign-in, offer versions, research submission, fixture-backed scoring and the evidence panel. Drafting, exports and deletion are later M1 items. Live collection, commercial validation, payment and public deployment each have separate milestones.
-
-## Documentation
-
-- [Implementation backlog](./docs/product/implementation-backlog.md)
-- [Execution profiles](./docs/architecture/execution-profiles.md)
-- [System design](./docs/architecture/system-design.md)
-- [Architecture decisions](./docs/architecture/adr/README.md)
-- [Evaluation protocol](./docs/academic/evaluation-protocol.md)
-- [Skills and engineering tools](./docs/engineering/skills-and-tools.md)
+Ekip üyeleri ilk oturumda [başlangıç rehberini](docs/START-HERE.md) kullanır. Küçük dallar, taslak PR ve ekip incelemesi için [katkı rehberi](CONTRIBUTING.md) geçerlidir. Güvenlik bildirimleri için [güvenlik politikası](SECURITY.md) izlenir.

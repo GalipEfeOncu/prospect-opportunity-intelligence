@@ -1,6 +1,6 @@
 # GitHub çalışma düzeni
 
-Karar [ADR 0029'da](../architecture/adr/0029-team-handoff-review-workflow.md) kayıtlıdır. Hedef [özel Prospect deposudur](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence).
+Ekip iş akışı [ADR 0029'da](../architecture/adr/0029-team-handoff-review-workflow.md), kaynak görünürlüğü ve dal koruması [ADR 0030'da](../architecture/adr/0030-public-source-and-main-rules.md) kayıtlıdır. [Prospect GitHub deposu](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence)
 
 ## Günlük akış
 
@@ -15,7 +15,7 @@ Karar [ADR 0029'da](../architecture/adr/0029-team-handoff-review-workflow.md) ka
 2. **Commits** ve **Files changed** üzerinden değişikliğin kapsamda ve anlaşılır olduğunu kontrol et. Sorun varsa dosya ve satırı belirt. Ajan aynı dalda düzeltme commit'i hazırlayabilir.
 3. **Checks** altında **Document checks** ve **Application checks** sonuçlarını kontrol et. Ekip, son commit'leri inceleyip iki kontrol de geçince PR'ı hazır durumuna alabilir ve birleştirebilir. [GitHub PR ve taslak davranışı](https://docs.github.com/en/pull-requests/reference/pull-requests)
 
-“Devam et” iş dalındaki çalışmayı, doğrulamayı ve taslak PR'ı kapsar. Birleştirme ekip kararıdır. Sunucu tarafında zorunlu dal koruması için [D9](../engineering/technical-debt.md) kaydı geçerlidir. GitHub kaynak kodu ve kontrol sonuçlarını saklar. M1 uygulaması yerelde çalışır.
+“Devam et” iş dalındaki çalışmayı, doğrulamayı ve taslak PR'ı kapsar. Birleştirme ekip kararıdır. Uygulanan dal kurallarını GitHub'da [Rulesets](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/rules) üzerinden kontrol et. M1 uygulaması yerelde çalışır.
 
 ## SSH erişimi
 
@@ -27,7 +27,13 @@ Takım arkadaşı kendi GitHub hesabını ve bağlantı kimliğini kullanır. SS
 
 [Workflow](../../.github/workflows/docs.yml) `main` push'unda, PR'da ve elle çalışır. **Document checks** (5 dakika) Node sözdizimi, bağlantılar, ADR ve sürüm pinlerini doğrular. **Application checks** (12 dakika) temiz kurulum, domain ve web kontrolleri, geçici Supabase üzerinde B3 veri tabanı testleri ve Chromium testlerini çalıştırır. Token salt okunurdur ve yerel demo ayarları her çalışmada üretilir. Aynı ref için eski çalışma iptal edilir.
 
-## Doğrulanan hesap durumu
+## Herkese açık depo ayarları
+
+16 Aralık 2026'da depo geçmişi korunarak herkese açıldı. [Protect main](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/rules/29710531) kuralı `main` için PR, çözülmüş inceleme konuşmaları ve iki başarılı GitHub Actions kontrolü ister. Birleşme squash ile yapılır. Silme ve force push engellenir. Ekip incelemesi birleştirme kararıdır. Bir zorunlu GitHub onayı eşiği, ikinci bir yazma yetkilisi eklendikten sonra yeniden değerlendirilir.
+
+GitHub App tokeni salt okunur ve PR onayı veremez. Harici katkıcıların fork PR'larında Actions çalışması ekip yetkilisinin onayıyla başlar. Secret scanning ve push protection, özel güvenlik bildirimi ve Dependabot uyarıları etkin. [Güvenlik politikası](../../SECURITY.md)
+
+## İlk kurulum kaydı
 
 2026-10-05 GitHub API ve uzak Git kontrolü:
 

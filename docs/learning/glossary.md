@@ -38,6 +38,7 @@
 - **Commit / push:** Commit yerelde kayıtlı değişiklik paketi; push bu kayıtları GitHub'a aktarır.
 - **Branch / PR:** Branch ayrı çalışma dalı; PR değişikliği ana dala almadan inceleme talebi.
 - **Taslak PR:** Commit'leri ekip incelemesine açan, hazır durumuna alınana kadar birleştirilemeyen PR. Prospect'te her küçük işin kabul ölçütü ve test sonucu burada görülür. [GitHub çalışma düzeni](../operations/github-workflow.md)
+- **Dal koruması:** GitHub'ın belirli bir dalı değiştirmek için uyguladığı koşullar. Prospect'te `main` güncellenmeden önce PR, başarılı CI ve çözülmüş inceleme konuşmaları gerekir. [GitHub çalışma düzeni](../operations/github-workflow.md)
 - **SSH / depo anahtarı:** SSH, Git'in uzak depoya şifreli bağlantı kurması için kullanılan protokoldür. Depo anahtarı yalnız bağlı olduğu GitHub deposuna erişim verir. Açık anahtar GitHub'a kaydedilir, özel anahtar bilgisayarda kalır.
 - **Fast-forward:** Dalın geçmişini yeniden yazmadan ilerideki commit'e taşınması. Yerel `main`, ders commit'lerini mevcut geçmişini koruyarak alabilir.
 - **CI:** Her değişiklikte otomatik kontrollerin çalışması. Bizde GitHub Actions belge kontrolü, derleme ve tarayıcı testini çalıştırır.

@@ -18,7 +18,7 @@
 - **Code state:** Next.js in `apps/web`; four SQL migrations and synthetic seed. `apps/web/scripts/demo-web.mjs` starts Next and the local worker together. ADR 0028 records fixture/evidence boundaries. Node 24.24.0 and pnpm 12.9.1 pinned. When started, the demo serves `http://127.0.0.1:3000`.
 - **Stack decision:** Next.js/TypeScript, tailored Tailwind/shadcn components, Supabase Postgres/Auth/RLS with SQL migrations, Trigger.dev adapter, Crawlee/Cheerio HTTP-first. Browser fallback disabled until egress/quality justified. Gemini excluded by explicit user instruction (ADR0020); GPT-6 Luna remains a live candidate against rules-only baseline, no benchmark winner. ADR0021 requires local provider-free demo after initial setup: same domain/API/SQL, local DB/Auth/jobs, synthetic HTML and template drafts; no cloud trial dependency. Brave discovery candidate, rights unresolved. MoR checkout candidate Lemon Squeezy, Paddle alternative; live payments off.
 - **Verification:** B5 frozen install, 12 domain and four web unit tests, lint/types/build, disposable DB and desktop/390px Chromium passed. Inspected desktop/mobile light and mobile dark evidence.
-- **Git:** private remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence. This Windows checkout uses a repository-scoped SSH setup at `ssh.github.com:443`. New team work uses a work branch, verified small commits and a draft PR. The team reviews and merges. [GitHub workflow](docs/operations/github-workflow.md) · [ADR 0029](docs/architecture/adr/0029-team-handoff-review-workflow.md)
+- **Git:** public remote https://github.com/GalipEfeOncu/prospect-opportunity-intelligence. This Windows checkout uses repository-scoped SSH on port 443. Team work uses a work branch, verified small commits and a draft PR. The `main` ruleset requires PRs and two GitHub Actions checks. The team reviews and merges. [GitHub workflow](docs/operations/github-workflow.md) · [ADR 0030](docs/architecture/adr/0030-public-source-and-main-rules.md)
 
 ## Known issues, debt and risks
 
@@ -48,6 +48,14 @@ Follow the [active work and acceptance criteria](docs/operations/agent-handoff.m
 Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; the initial Git commit e7aab93 now provides the aligned foundation baseline. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
 
 ## Session log
+
+### 2026-12-16 — Public repository and GitHub rules
+
+- Milestone and DoD: repository operation alongside M1 B5. Verified public access without authentication and the active `main` ruleset with PR, two Actions checks, resolved review threads, linear history, and blocked force push/deletion. B6.1 remains next.
+- Repository presentation commit `4c6f755`: `.github/ISSUE_TEMPLATE/bug_report.md`, `.github/ISSUE_TEMPLATE/feature_request.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `README.md`, `SECURITY.md`, `docs/START-HERE.md`, `docs/architecture/adr/0030-public-source-and-main-rules.md`, `docs/architecture/adr/README.md`, `docs/operations/github-workflow.md`. Operational follow-up updates `MEMORY.md`, `docs/engineering/technical-debt.md`, `docs/learning/glossary.md`, `docs/learning/sessions/2026-12-16-public-repository.md` and the GitHub workflow guide.
+- Verification: `gitleaks git --redact=100 --log-opts=--all` after fetching three PR heads (exit 0, 28 commits), `gitleaks dir --redact=100` over 19 available Actions runs and Issue/PR text (exit 0), `node scripts/check-docs.mjs` (exit 0), `git diff --check` and `git diff --cached --check` (exit 0). GitHub API readback verified visibility, ruleset, private security reports, secret scanning, push protection, Dependabot alerts and fork workflow approval.
+- Boundaries: the owner explicitly approved preservation of commit author information. There is one account with write authorization. Team review applies before merge, with the approval count threshold tracked under D9. Repository files go through the draft PR. No app, data or deployment changes.
+- Next: team review of public-facing documents, then M1 B6.1. The owner can edit repo settings or revert docs through a new PR. Existing external copies can persist after a visibility change. [Verification and learning](docs/learning/sessions/2026-12-16-public-repository.md)
 
 ### 2026-12-15 — Team handoff and review workflow
 
