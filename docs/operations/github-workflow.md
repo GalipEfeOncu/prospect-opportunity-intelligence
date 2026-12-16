@@ -27,7 +27,13 @@ Takım arkadaşı kendi GitHub hesabını ve bağlantı kimliğini kullanır. SS
 
 [Workflow](../../.github/workflows/docs.yml) `main` push'unda, PR'da ve elle çalışır. **Document checks** (5 dakika) Node sözdizimi, bağlantılar, ADR ve sürüm pinlerini doğrular. **Application checks** (12 dakika) temiz kurulum, domain ve web kontrolleri, geçici Supabase üzerinde B3 veri tabanı testleri ve Chromium testlerini çalıştırır. Token salt okunurdur ve yerel demo ayarları her çalışmada üretilir. Aynı ref için eski çalışma iptal edilir.
 
-## Doğrulanan hesap durumu
+## Herkese açık depo ayarları
+
+16 Aralık 2026'da depo geçmişi korunarak herkese açıldı. [Protect main](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/rules/29710531) kuralı `main` için PR, çözülmüş inceleme konuşmaları ve iki başarılı GitHub Actions kontrolü ister. Birleşme squash ile yapılır. Silme ve force push engellenir. Ekip incelemesi birleştirme kararıdır. Bir zorunlu GitHub onayı eşiği, ikinci bir yazma yetkilisi eklendikten sonra yeniden değerlendirilir.
+
+GitHub App tokeni salt okunur ve PR onayı veremez. Harici katkıcıların fork PR'larında Actions çalışması ekip yetkilisinin onayıyla başlar. Secret scanning ve push protection, özel güvenlik bildirimi ve Dependabot uyarıları etkin. [Güvenlik politikası](../../SECURITY.md)
+
+## İlk kurulum kaydı
 
 2026-10-05 GitHub API ve uzak Git kontrolü:
 
