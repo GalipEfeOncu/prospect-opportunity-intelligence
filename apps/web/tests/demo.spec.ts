@@ -271,6 +271,53 @@ test("creates and versions an offer, retries one research request, and keeps set
     path: info.outputPath("draft-review.png"),
     fullPage: true,
   });
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = "dark";
+  });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const contrast = await page.evaluate(() => {
+    const channel = (value: number) => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    const rgb = (value: string) =>
+      (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    const luminance = (value: string) => {
+      const [r, g, b] = rgb(value).map(channel);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a: string, b: string) => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    const backgroundOf = (el: Element) => {
+      for (let n: Element | null = el; n; n = n.parentElement) {
+        const color = getComputedStyle(n).backgroundColor;
+        if (rgb(color).length === 3 && !color.endsWith(", 0)")) return color;
+      }
+      return "rgb(17, 23, 29)";
+    };
+    const targets = [
+      ...document.querySelectorAll(
+        ".draft-body, .draft-claims li, .draft-claims li *, [role='status'], .run-status",
+      ),
+    ].filter((el) => el.textContent?.trim() && el.children.length === 0);
+    return targets.map((el) => ({
+      text: el.textContent!.trim().slice(0, 40),
+      ratio: ratio(getComputedStyle(el).color, backgroundOf(el)),
+    }));
+  });
+  expect(contrast.length).toBeGreaterThan(5);
+  for (const item of contrast) {
+    expect(item.ratio, item.text).toBeGreaterThanOrEqual(4.5);
+  }
+  await page.screenshot({
+    path: info.outputPath("draft-review-dark.png"),
+    fullPage: true,
+  });
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = "light";
+  });
   await page.goto(researchUrl);
 
   await menu.getByRole("link", { name: "Teklifler" }).click();
