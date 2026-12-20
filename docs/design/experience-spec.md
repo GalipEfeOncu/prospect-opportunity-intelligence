@@ -1,6 +1,6 @@
 # Ekran ve etkileşim şartnamesi
 
-B4 çalışma alanı, teklif ve araştırma formlarını sağlar. B5 sonuç listesini ve bağlı kanıt panelini uygular. Taslak inceleme B6 kapsamındadır. [Tasarım tokenları](../../DESIGN.md) · [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
+B4 çalışma alanı, teklif ve araştırma formlarını sağlar. B5 sonuç listesini ve bağlı kanıt panelini uygular. B6.1 aday panelinden tek taslak üretir ve önizler. Düzenleme, kopyalama ve dışa aktarma B6.2, silme B6.3 kapsamındadır. [Tasarım tokenları](../../DESIGN.md) · [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
 
 ## Gezinme
 
@@ -27,6 +27,8 @@ Seçim olduğunda bağlamsal araç çubuğu: “3 firma için taslak oluştur”
 ## Taslak inceleme
 
 Firma listesi → düzenlenebilir konu/gövde → bağlı kanıt. Her taslak durum etiketi: hazırlanıyor, hazır, inceleme gerekli, başarısız. Düzenlemede kaydet/geri al; kaydedilmemiş içerik kaybolmaz. Toplu işte tek firmanın hatası diğerini silmez. Kopyala/export sonrası somut onay; otomatik gönderim yok. Eski/silinmiş kanıt görünür uyarı ve yeniden inceleme ister.
+
+**B6.1 önizleme.** Aday kanıt panelinde **Taslak** bölümü, kullanılabilir gözlem varsa **Taslak hazırla**, varsa **Taslağı aç** gösterir. Kullanılabilir gözlem yoksa neden bir uyarıyla açıklanır ve taslak oluşmaz. Önizleme sayfası konu ve gövdeyi, “Sentetik örnek · Yerel şablon · Hiçbir yere gönderilmez” satırını ve **Dayanaklar** listesini gösterir. Her cümle kaynak adresi, kontrol zamanı ve **Kanıtı göster** bağlantısıyla (bağlı gözleme) ya da sabit teklif sürümüyle gösterilir. Durum etiketi **Hazır** veya **İnceleme gerekli**dir. Dayanağın süresi taslak oluştuktan sonra dolarsa taslak açıldığında **İnceleme gerekli** olur, sayfa başında açıklama çıkar ve ilgili cümle **Kanıtın süresi geçti** ya da **Kanıt kullanılamıyor** diye işaretlenir. Metin değişmez ve gizlenmez. Güncel taslak için araştırma yeniden çalıştırılır. [ADR 0031](../architecture/adr/0031-evidence-grounded-template-drafts.md)
 
 ## Zorunlu durumlar
 

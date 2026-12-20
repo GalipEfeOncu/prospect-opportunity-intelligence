@@ -29,6 +29,6 @@ Next.js ve TypeScript ekranı çalıştırır. Supabase Auth ve PostgreSQL örne
 
 ## Şimdi ne yapılabilir?
 
-Örnek hesapla yerelde araştırma başlatılabilir, adaylar ve puanın dayandığı kanıtlar incelenebilir. Kurulum adımları [yerel çalışma rehberinde](../apps/web/README.md), tüm aşamalar [uygulama listesinde](product/implementation-backlog.md) ve [yol haritasında](product/roadmap.md).
+Örnek hesapla yerelde araştırma başlatılabilir, adaylar ve puanın dayandığı kanıtlar incelenebilir. Bir aday için, her cümlesi kayıtlı bir gözleme bağlı yerel şablon taslağı açılabilir. Kurulum adımları [yerel çalışma rehberinde](../apps/web/README.md), tüm aşamalar [uygulama listesinde](product/implementation-backlog.md) ve [yol haritasında](product/roadmap.md).
 
 Her iş bittiğinde agent şunu anlatır: **Ne yaptım? Bu kavram ne? Bizde nerede kullanıldı? Nasıl kontrol ettim? Neyi henüz bilmiyoruz?** Ayrıntılar [öğrenme dosyasında](learning/README.md), karar nedenleri ADR'dedir.

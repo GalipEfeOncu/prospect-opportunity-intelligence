@@ -34,5 +34,6 @@ ADR, “ne seçtik, neden, bedeli ne, ne zaman değiştireceğiz?” kaydıdır.
 - [0028 — Yerel örnek araştırma işleyicisi ve kanıt kaydı](0028-local-fixture-research-worker.md)
 - [0029 — Ekip devri ve birleştirme öncesi inceleme (0023 yerine)](0029-team-handoff-review-workflow.md)
 - [0030 — Herkese açık kaynak deposu ve main kuralları](0030-public-source-and-main-rules.md)
+- [0031 — Kanıta dayalı yerel şablon taslağı](0031-evidence-grounded-template-drafts.md)
 
 Şablon: [000-template](000-template.md). Her karar ilgili product/API/schema/güvenlik belgelerine yansır. Araştırma ile çalışma sonucu ayrı kayıt edilir.

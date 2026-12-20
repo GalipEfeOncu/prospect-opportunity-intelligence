@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { createDraft } from "../app/actions";
 import type {
   ResearchCandidate,
   ResearchObservation,
@@ -25,6 +26,15 @@ const observationLabels: Record<string, string> = {
   not_checked: "Kontrol edilmedi",
   inaccessible: "Kaynak erişilemedi",
   contradictory: "Gözlemler çelişkili",
+};
+const draftNotices: Record<string, string> = {
+  no_usable_evidence:
+    "Bu aday için taslakta kullanılabilecek güncel bir gözlem yok. Taslak hazırlanmadı.",
+  candidate_not_draftable: "Bu aday için taslak hazırlanamaz.",
+  run_not_ready: "Araştırma tamamlanmadan taslak hazırlanamaz.",
+  offer_version_mismatch:
+    "Teklif sürümü bu araştırmayla eşleşmiyor. Araştırmayı yeniden başlat.",
+  candidate_not_found: "Aday bulunamadı.",
 };
 const formattedDate = new Intl.DateTimeFormat("tr-TR", {
   dateStyle: "medium",
@@ -87,10 +97,16 @@ export function CandidateEvidence({
   candidate,
   observations,
   runPath,
+  runId,
+  draftId,
+  draftError,
 }: {
   candidate: ResearchCandidate;
   observations: ResearchObservation[];
   runPath: string;
+  runId: string;
+  draftId: string | null;
+  draftError?: string;
 }) {
   const { assessment } = candidate;
   const evidenceIds = new Set(observations.map(({ id }) => id));
@@ -135,6 +151,48 @@ export function CandidateEvidence({
               listesine alınmadı.
             </p>
           )}
+          <section className="draft-entry" aria-labelledby="draft-entry-title">
+            <h3 id="draft-entry-title">Taslak</h3>
+            {assessment.status === "evaluated" ? (
+              <>
+                <p className="evidence-caption">
+                  Yerel şablon, yalnız bu adayın güncel gözlemlerinden ve
+                  araştırmanın kayıtlı teklif metninden cümle kurar. Hiçbir yere
+                  gönderilmez.
+                </p>
+                {draftError && draftNotices[draftError] && (
+                  <p className="notice" role="alert">
+                    {draftNotices[draftError]}
+                  </p>
+                )}
+                {draftId ? (
+                  <Link
+                    className="button"
+                    href={`${runPath}/drafts/${draftId}`}
+                  >
+                    Taslağı aç
+                  </Link>
+                ) : (
+                  <form action={createDraft}>
+                    <input name="runId" type="hidden" value={runId} />
+                    <input
+                      name="candidateId"
+                      type="hidden"
+                      value={candidate.id}
+                    />
+                    <button className="button" type="submit">
+                      Taslak hazırla
+                    </button>
+                  </form>
+                )}
+              </>
+            ) : (
+              <p className="evidence-caption">
+                Eşdeğer çözüm nedeniyle listeden çıkarılan aday için taslak
+                hazırlanmaz.
+              </p>
+            )}
+          </section>
           <h3>Puan katkıları</h3>
           <ul className="contributions">
             {assessment.components.map((component) => (

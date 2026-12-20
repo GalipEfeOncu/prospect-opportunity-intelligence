@@ -1,6 +1,8 @@
 import "server-only";
 import {
   createOfferVersion,
+  reviewDraft,
+  type DraftReview,
   type FitResult,
   type Observation,
   type OfferVersion,
@@ -31,11 +33,12 @@ export type ResearchRun = {
   created_at: string;
   discovered_count: number;
   stop_reason: string | null;
+  offer_version_id: string;
   offer: { name: string; version: number } | null;
 };
 
 const runColumns =
-  "id,state,sector,region,target_count,min_fit,max_analyses,created_at,discovered_count,stop_reason,offer:offer_version(name,version)";
+  "id,state,offer_version_id,sector,region,target_count,min_fit,max_analyses,created_at,discovered_count,stop_reason,offer:offer_version(name,version)";
 
 export type ResearchCandidate = {
   id: string;
@@ -86,6 +89,151 @@ export async function getObservations(
     .returns<ResearchObservation[]>();
   if (error) throw new Error("Observations unavailable");
   return data;
+}
+
+export type DraftClaim = {
+  position: number;
+  subject: "company" | "offer";
+  text: string;
+  observation: ResearchObservation | null;
+};
+
+export type ResearchDraft = {
+  id: string;
+  candidateId: string;
+  candidateName: string;
+  subject: string;
+  body: string;
+  generationMethod: string;
+  dataOrigin: string;
+  createdAt: string;
+  offer: { name: string; version: number };
+  claims: DraftClaim[];
+  review: DraftReview;
+};
+
+export async function getCandidateDraftId(
+  { client, tenantId }: DemoWorkspace,
+  runId: string,
+  candidateId: string,
+) {
+  const { data, error } = await client
+    .from("research_draft")
+    .select("id")
+    .eq("tenant_id", tenantId)
+    .eq("run_id", runId)
+    .eq("candidate_id", candidateId)
+    .maybeSingle<{ id: string }>();
+  if (error) throw new Error("Draft unavailable");
+  return data?.id ?? null;
+}
+
+type DraftRow = {
+  id: string;
+  candidate_id: string;
+  subject: string;
+  body: string;
+  generation_method: string;
+  data_origin: string;
+  created_at: string;
+  offer_version_id: string;
+};
+
+/** Reads a stored draft and re-checks, right now, whether its evidence is still usable. */
+export async function getDraft(
+  { client, tenantId }: DemoWorkspace,
+  runId: string,
+  draftId: string,
+): Promise<ResearchDraft | null> {
+  const { data: row, error } = await client
+    .from("research_draft")
+    .select(
+      "id,candidate_id,offer_version_id,subject,body,generation_method,data_origin,created_at",
+    )
+    .eq("tenant_id", tenantId)
+    .eq("run_id", runId)
+    .eq("id", draftId)
+    .maybeSingle<DraftRow>();
+  if (error) throw new Error("Draft unavailable");
+  if (!row) return null;
+
+  const [claimResult, observationResult, candidateResult, offerResult] =
+    await Promise.all([
+      client
+        .from("research_draft_claim")
+        .select("position,subject,text,observation_id")
+        .eq("tenant_id", tenantId)
+        .eq("draft_id", draftId)
+        .order("position")
+        .returns<
+          {
+            position: number;
+            subject: "company" | "offer";
+            text: string;
+            observation_id: string | null;
+          }[]
+        >(),
+      client
+        .from("research_observation")
+        .select("id,excerpt,observation")
+        .eq("tenant_id", tenantId)
+        .eq("run_id", runId)
+        .eq("candidate_id", row.candidate_id)
+        .returns<ResearchObservation[]>(),
+      client
+        .from("research_candidate")
+        .select("name")
+        .eq("tenant_id", tenantId)
+        .eq("run_id", runId)
+        .eq("id", row.candidate_id)
+        .single<{ name: string }>(),
+      client
+        .from("offer_version")
+        .select("name,version")
+        .eq("tenant_id", tenantId)
+        .eq("id", row.offer_version_id)
+        .single<{ name: string; version: number }>(),
+    ]);
+  if (
+    claimResult.error ||
+    observationResult.error ||
+    candidateResult.error ||
+    offerResult.error
+  )
+    throw new Error("Draft unavailable");
+
+  const observations = new Map(
+    observationResult.data.map((entry) => [entry.id, entry]),
+  );
+  const claims = claimResult.data.map((claim) => ({
+    position: claim.position,
+    subject: claim.subject,
+    text: claim.text,
+    observation: claim.observation_id
+      ? (observations.get(claim.observation_id) ?? null)
+      : null,
+  }));
+  return {
+    id: row.id,
+    candidateId: row.candidate_id,
+    candidateName: candidateResult.data.name,
+    subject: row.subject,
+    body: row.body,
+    generationMethod: row.generation_method,
+    dataOrigin: row.data_origin,
+    createdAt: row.created_at,
+    offer: offerResult.data,
+    claims,
+    review: reviewDraft(
+      claims.map(({ position, subject, observation }) => ({
+        position,
+        subject,
+        candidateId: row.candidate_id,
+        observation: observation?.observation,
+      })),
+      Date.now(),
+    ),
+  };
 }
 
 export async function requireDemoWorkspace() {

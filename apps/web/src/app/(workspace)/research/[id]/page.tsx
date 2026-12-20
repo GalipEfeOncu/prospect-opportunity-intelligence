@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isUuid } from "../../../../server/form-api";
 import {
+  getCandidateDraftId,
   getCandidates,
   getObservations,
   getResearch,
@@ -35,7 +36,7 @@ export default async function ResearchDetail({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ candidate?: string }>;
+  searchParams: Promise<{ candidate?: string; draft?: string }>;
 }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const workspace = await requireDemoWorkspace();
@@ -53,6 +54,9 @@ export default async function ResearchDetail({
   const observations = selected
     ? await getObservations(workspace, id, selected.id)
     : [];
+  const draftId = selected
+    ? await getCandidateDraftId(workspace, id, selected.id)
+    : null;
   const runPath = `/research/${id}`;
   return (
     <>
@@ -139,6 +143,9 @@ export default async function ResearchDetail({
                   candidate={selected}
                   observations={observations}
                   runPath={runPath}
+                  runId={id}
+                  draftId={draftId}
+                  draftError={query.draft}
                 />
               </div>
             </>
