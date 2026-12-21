@@ -19,6 +19,7 @@
 - **Outbox:** Daha sonra çalıştırılacak işin veri tabanındaki kaydı. Prospect bu kaydı araştırmayla birlikte yazar ve yerel işleyici onu sıradan alır.
 - **Geçici iş sahipliği (lease):** İşleyicinin bir işi belirli süre boyunca yayınlama hakkı. Süre dolduğunda yeni işleyici farklı bir anahtar alabilir. Eski anahtar sonuç yazamaz.
 - **Transaction / veri tabanı işlemi:** Birkaç yazmanın tamamının birlikte kalıcı olması. B3'te kota kaydı yazılamazsa o araştırmanın iş kaydı ve araştırma satırı da geri alınır.
+- **Ertelenmiş kısıt:** Veri tabanının işlemin sonundaki durumu denetleyen kuralı. B6.1'de taslak ve dayanakları ayrı adımlarda yazılabilir. Kaydedilmeden önce birbirine uymaları gerekir.
 - **Satır kilidi:** Eşzamanlı isteklerin aynı kaydı değiştirmeden önce birbirini beklemesini sağlar. B3 kabul işlemleri kendi çalışma alanı satırında sıraya girer.
 - **Kota rezervasyonu:** Bir işin kullanabileceği en yüksek hakkı önceden ayırma. B3 hedef sonuç sayısını ve ayrılan analiz hakkını ayrı tutar.
 - **Tenant/RLS:** Tenant müşterinin çalışma alanı; RLS veritabanının hangi satırı kimin okuyacağını sınırlar.

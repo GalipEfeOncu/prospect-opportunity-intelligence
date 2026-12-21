@@ -1,5 +1,10 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-21 — M1 B6.1 PR inceleme düzeltmeleri
+
+- İnsan, PR #5'teki uzun alıntı ve tutarlılık bulgularının aynı dalda düzeltilmesini, kontrollerin çalışmasını ve birleşme kararının ekipte kalmasını istedi.
+- Codex gövde sınırını ve veri tabanındaki tutarlılık kontrolünü güncelledi, sentetik testleri genişletti ve karar notunu güncelledi. Ekip incelemesi PR'da bekliyor. [Oturum kaydı](../learning/sessions/2026-12-21-m1-b6-1-draft-review-fixes.md)
+
 ## 2026-12-20 — M1 B6.1 kanıta bağlı taslak
 
 - İnsan: B6.1'in yalnız bu işle sınırlı yapılmasını, planın onaylanmasını, istemciden gelen metnin geçerli bir gözleme bağlanıp kaydedilememesini, dayanağın süresi dolarsa taslağın ne göstereceğinin belirlenip belgelenmesini, mevcut demo verisinin silinmemesini, push ve PR açılmamasını istedi.

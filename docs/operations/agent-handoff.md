@@ -6,7 +6,7 @@
 
 M1 B1–B5 `main` üzerinde doğrulandı. Örnek hesapla teklif seçilebiliyor, yerel işleyici sentetik adayları puanlayabiliyor ve her puan katkısı arayüzdeki kanıta bağlanıyor. [B5 uygulama ve test kaydı](../learning/sessions/2026-12-11-m1-b5-fixture-research.md) · [B5 GitHub kontrolleri](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/actions/runs/48775437804)
 
-B6.1 `codex/m1-b6-1-evidence-draft` dalında yerelde uygulandı ve doğrulandı. Aday panelinden kanıta bağlı tek yerel şablon taslağı üretiliyor. GitHub kontrolleri ve ekip incelemesi PR açıldıktan sonra yapılacak. [B6.1 kaydı](../learning/sessions/2026-12-20-m1-b6-1-evidence-draft.md) · [ADR 0031](../architecture/adr/0031-evidence-grounded-template-drafts.md)
+B6.1, [taslak PR #5](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/pull/5) üzerinden ekip incelemesinde. Aday panelinden tek yerel taslak üretiliyor. İnceleme düzeltmeleri uzun alıntıları ve sonraki taslak/dayanak yazmalarını kapsıyor. [B6.1 kaydı](../learning/sessions/2026-12-20-m1-b6-1-evidence-draft.md) · [ADR 0031](../architecture/adr/0031-evidence-grounded-template-drafts.md)
 
 ## Aktif iş
 
