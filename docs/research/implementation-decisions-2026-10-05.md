@@ -1,5 +1,7 @@
 # Teknoloji ve ödeme araştırması — 2026-10-05
 
+> 2026-10-07 güncellemesi: aşağıdaki model karşılaştırması tarihsel kayıttır. Gemini kullanıcı tercihiyle kaldırıldı; güncel karar [ADR0020](../architecture/adr/0020-ai-policy-no-gemini.md).
+
 Kaynak türü: resmi dokümantasyon/sağlayıcı beyanı. Erişim tarihi 2026-10-05. Hiçbir fiyat, hesap kabulü, Türkiye kapsaması veya kalite ölçülmüş proje sonucu değildir. ADRler geliştirme tercihidir; canlı aktivasyon koşulları ayrıdır.
 
 ## Web / veri / işler

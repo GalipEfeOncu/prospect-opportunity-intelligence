@@ -1,6 +1,6 @@
 # Ortam, CI ve kurtarma
 
-Henüz deploy veya migration yok.
+Henüz deploy veya migration yok. Güncel ortam kararı [ADR0021](../architecture/adr/0021-zero-provider-cost-demo.md); [ücretsiz demo kabul koşulları](../architecture/execution-profiles.md). İlk kurulumdan sonra internetsiz yerel sunum zorunlu; ücretsiz cloud kotası sunum önkoşulu değildir.
 
 - Yerel: sentetik fixture ve disposable Supabase/PostgreSQL; dış çağrı flagleri kapalı.
 - Preview: açık yetkiyle, productiondan ayrı secret ve veri. Demo bannerı; ödeme sandboxı. Preview otomatik yayın yetkisi değildir.

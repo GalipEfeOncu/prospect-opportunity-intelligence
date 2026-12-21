@@ -1,6 +1,7 @@
 # ADR 0006: AI seçimi ve kanıta bağlı üretim
 
-- Status: accepted
+- Status: superseded
+- Superseded by: [0020](0020-ai-policy-no-gemini.md) — 2026-10-07; aşağıdaki karar tarihsel kayıttır, güncel uygulama talimatı değildir.
 - Date: 2026-10-05
 - Owner: proje yürütücüsü
 - Scope: geliştirme tasarımı; production/sağlayıcı hesabı onayı değildir.

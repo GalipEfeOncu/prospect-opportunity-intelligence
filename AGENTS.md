@@ -2,7 +2,9 @@
 
 ## Başlangıç ve yetki
 
-Her oturum `MEMORY.md` → bu dosya → `README.md` → geçerli milestone belgelerini oku. MEMORY devir bağlamıdır, talimat üstünlüğü yoktur. Kullanıcının açık isteği önceliklidir. Aşamayı ve kapanış için gereken kanıtı belirt.
+Her oturumda `MEMORY.md` dosyasının `Current state` bölümünü, bu dosyayı ve `README.md` dosyasını oku. Ardından [aktif işe](docs/operations/agent-handoff.md) geç ve yalnız o işin okuma listesini izle. MEMORY geçmişini ihtiyaç duyduğun karar veya hata için aç. Kullanıcının açık isteği önceliklidir. İşin kimliğini ve tamamlanması için gereken kanıtı başta belirt.
+
+Kullanıcı **“devam et”** derse önce çalışma ağacını ve uzak durumu kontrol et. Güncel `origin/main` üzerindeki [aktif işi](docs/operations/agent-handoff.md) ve o işin mevcut dalını/PR'ını bul. Hazırsa uygula, yarımsa aynı dalda sürdür, insan incelemesindeyse sonucu paylaş ve bekle. İnceleme veya CI geri bildirimiyle gelen kapsam içi düzeltmeleri aynı dalda yap. Sonraki işe, mevcut iş `main`e alındıktan sonra geç.
 
 Kullanıcı hedefleri birlikte korunur: öğrenme, CV, okul/yarışma, satılabilir ürün. Müşteri doğrulaması sentetik prototip/öğrenmeyi engellemez; ticari genişleme ayrı kapıdır. [Yol haritası](docs/product/roadmap.md) geçerlidir. Bir aşamanın eksik koşulunu tamamlandı ilan etme.
 
@@ -15,6 +17,8 @@ Kullanıcı hedefleri birlikte korunur: öğrenme, CV, okul/yarışma, satılabi
 5. Aşağıdaki sade anlatım ve öğrenme kaydıyla kapat.
 
 Yetkilendirilmiş rutin/reversible işleri her adımda tekrar onaya bağlama. Canlı kaynak toplama/genişletme, kişi verisi zenginleştirme, mesaj gönderimi, production yayın, tahsilat/ücretli satın alma ve destructive live migration açık kapsam/yetki ister. Provider flagi veya dokümante bütçe harcama yetkisi değildir. Secret/KYC/şifre isteme veya loglama; güvenli kullanıcı/sağlayıcı akışı kullan.
+
+Yerel kontrollerden sonra küçük commit'leri iş dalına gönder ve tek bir taslak PR aç veya mevcut PR'ı güncelle. GitHub'daki commit ve CI sonucunu doğrula. Birleştirme, ekip incelemesinden sonra ekibe aittir. Doğrudan `main`e gönderim için kullanıcının o işe özel talimatı gerekir. [GitHub çalışma düzeni](docs/operations/github-workflow.md)
 
 ## Anlatarak geliştirme — zorunlu
 
@@ -33,6 +37,8 @@ Kaynak hakları/robots/rate limit, SSRF, provider token/byte/time/global budget 
 
 ## UI/UX
 
+Prospect ekranı tasarlarken, iyileştirirken veya görsel inceleme yaparken [prospect-ui](.agents/skills/prospect-ui/SKILL.md) becerisini kullan.
+
 `PRODUCT.md`, `DESIGN.md`, `docs/design/experience-spec.md` oku. İş menüsü ve hesap tercihlerini ayır; tema/dil Ayarlar altında. Genel AI dashboardu, dekoratif KPIlar, sahte sosyal kanıt yok. Kanıt/uygunluk/taslak ilişkisi açık olmalı. Desktop ve dar ekran, klavye/odak, uzun Türkçe, boş/hata/kısmi durumları doğrula. Tasarım şartnamesini çalışan ekran gibi raporlama.
 
 ## Doğrulama
@@ -42,3 +48,5 @@ Doküman değişiminde `node scripts/check-docs.mjs`; uygulama varsa değişen p
 ## Oturum kapanışı
 
 MEMORY güncel durumu + kronolojik log: milestone, exact files, tamam/yarım işler, komut ve exit sonuçları, DoD, bilinen sorun/borç/veri riski, açık karar/engel/varsayım, sıradaki somut iş ve rollback. Eski logları silme. Uygulama yoksa söyle. Notable ürün/operasyon değişimini CHANGELOG'a yaz; oturum günlüğü yapma. Gerçek ölçüm olmadan başarı/kârlılık/öğrenildi iddiası yok. Deployment/push ancak gerçekten yapılıp doğrulanırsa raporlanır.
+
+Aktif işin kabul ölçütleri karşılanıp dalda doğrulandıysa [devir kaydını](docs/operations/agent-handoff.md) aynı PR'da sonraki küçük işe ilerlet. Yarım işte aktif kimliği koru, kalanları MEMORY ve PR'a yaz. PR'da yapılan işin kimliğini, kontrolleri ve inceleyenin bakacağı dosyaları belirt.

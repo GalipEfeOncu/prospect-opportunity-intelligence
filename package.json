@@ -4,10 +4,19 @@
   "version": "0.1.0",
   "packageManager": "pnpm@12.9.1",
   "engines": {
-    "node": "24.21.0"
+    "node": "24.24.0"
   },
   "description": "Evidence-first service-fit opportunity intelligence for B2B sellers",
   "scripts": {
-    "check:docs": "node scripts/check-docs.mjs"
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:domain": "pnpm --filter @prospect/domain check",
+    "check:web": "pnpm --filter @prospect/domain build && pnpm --filter @prospect/web check",
+    "dev": "pnpm --filter @prospect/domain build && pnpm --filter @prospect/web dev",
+    "build": "pnpm --filter @prospect/domain build && pnpm --filter @prospect/web build",
+    "start": "pnpm --filter @prospect/web start",
+    "demo:setup": "node scripts/demo-stack.mjs setup",
+    "demo:stop": "node scripts/demo-stack.mjs stop",
+    "test:db": "node scripts/demo-stack.mjs test",
+    "test:browser": "node scripts/demo-stack.mjs browser"
   }
 }

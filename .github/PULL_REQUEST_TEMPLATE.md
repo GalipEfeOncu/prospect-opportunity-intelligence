@@ -1,14 +1,18 @@
-## Problem ve sonuç
+## İş ve sonuç
 
-Hangi kullanıcı işi değişiyor? Önce / sonra; ilgili iş veya ADR.
+İş kimliği, kullanıcıya görünen sonuç ve ilgili kabul ölçütleri. Tasarım veya sözleşme değiştiyse güncel belge ve ADR bağlantıları.
+
+## İnceleme yolu
+
+Önce bakılacak dosyalar, inceleyenin deneyebileceği kısa örnek ve beklenen sonuç.
 
 ## Doğrulama
 
-Tam komut ve sonucu; çalıştırılmayan kontroller ve nedeni. UI değiştiyse dar ekran sonucu. CI geçti diye canlı sağlayıcı doğrulandı deme.
+Komut ve sonucu. Çalıştırılmayan kontroller ve nedeni. UI değiştiyse masaüstü ve dar ekran sonucu. Varsa güncel CI bağlantısı.
 
 ## Kalan sınırlar
 
-Bilinen risk, borç kaydı ve geri alma yolu. Veri, secret, yeni bağımlılık veya maliyet etkisi varsa belirt.
+Yarım kalan iş, bilinen risk ve geri alma yolu. Veri, bağımlılık veya maliyet etkisi varsa belirt.
 
 ## Öğrenme kaydı
 

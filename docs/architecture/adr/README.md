@@ -23,4 +23,17 @@ ADR, “ne seçtik, neden, bedeli ne, ne zaman değiştireceğiz?” kaydıdır.
 
 - [0019 — Private GitHub ve CI](0019-github-private-source-ci.md)
 
+- [0020 — AI sağlayıcı sınırı (0006 yerine)](0020-ai-policy-no-gemini.md)
+- [0021 — Ücretsiz yerel demo ve ticari profil (0007 yerine)](0021-zero-provider-cost-demo.md)
+- [0022 — UML kaynaklarını depoda sürümle](0022-versioned-uml.md)
+- [0023 — Tek geliştiriciyle doğrulanan commit'leri main'e gönder (0019 yerine)](0023-solo-main-workflow.md)
+- [0024 — M1 B1 yerel web temeli ve araç zinciri (0012 yerine)](0024-local-web-foundation.md)
+- [0025 — Teklif sürümü ve puanlama girdileri](0025-domain-scoring-inputs.md)
+- [0026 — Araştırma kaydı ve kota rezervasyonunu birlikte oluştur](0026-atomic-research-admission.md)
+- [0027 — Teklif ve araştırma formlarının sunucu sınırı](0027-workspace-forms-boundary.md)
+- [0028 — Yerel örnek araştırma işleyicisi ve kanıt kaydı](0028-local-fixture-research-worker.md)
+- [0029 — Ekip devri ve birleştirme öncesi inceleme (0023 yerine)](0029-team-handoff-review-workflow.md)
+- [0030 — Herkese açık kaynak deposu ve main kuralları](0030-public-source-and-main-rules.md)
+- [0031 — Kanıta dayalı yerel şablon taslağı](0031-evidence-grounded-template-drafts.md)
+
 Şablon: [000-template](000-template.md). Her karar ilgili product/API/schema/güvenlik belgelerine yansır. Araştırma ile çalışma sonucu ayrı kayıt edilir.
