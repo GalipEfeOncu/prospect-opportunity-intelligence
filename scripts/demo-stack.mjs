@@ -308,7 +308,7 @@ async function disposableStack(check) {
   const stack = localStack(envFile, project);
   try {
     const api = await startStack(stack, envFile, true);
-    await check(stack, { ...api, envFile });
+    await check(stack, { ...api, envFile, project });
   } finally {
     try {
       stack.compose(["down", "--volumes"], "remove the disposable test stack");
@@ -330,34 +330,38 @@ async function testDatabase() {
 
 async function testBrowser() {
   for (const project of ["desktop", "390px"]) {
-    await disposableStack(async (_, { origin, anonKey, owners, envFile }) => {
-      const child = spawn(
-        process.execPath,
-        [
-          "./node_modules/@playwright/test/cli.js",
-          "test",
-          "--project",
-          project,
-          "--output",
-          `test-results/${project}`,
-        ],
-        {
-          cwd: join(root, "apps/web"),
-          env: {
-            ...process.env,
-            PROSPECT_EXECUTION_PROFILE: "demo",
-            PROSPECT_BROWSER_TEST: "1",
-            PROSPECT_WORKER_ENV_FILE: envFile,
-            PROSPECT_SUPABASE_URL: origin,
-            PROSPECT_SUPABASE_ANON_KEY: anonKey,
-            PROSPECT_DEMO_PASSWORD: owners[0].password,
+    await disposableStack(
+      async (_, { origin, anonKey, owners, envFile, project: stack }) => {
+        const child = spawn(
+          process.execPath,
+          [
+            "./node_modules/@playwright/test/cli.js",
+            "test",
+            "--project",
+            project,
+            "--output",
+            `test-results/${project}`,
+          ],
+          {
+            cwd: join(root, "apps/web"),
+            env: {
+              ...process.env,
+              PROSPECT_EXECUTION_PROFILE: "demo",
+              PROSPECT_BROWSER_TEST: "1",
+              PROSPECT_WORKER_ENV_FILE: envFile,
+              PROSPECT_TEST_STACK_PROJECT: stack,
+              PROSPECT_SUPABASE_URL: origin,
+              PROSPECT_SUPABASE_ANON_KEY: anonKey,
+              PROSPECT_DEMO_PASSWORD: owners[0].password,
+            },
+            stdio: "inherit",
           },
-          stdio: "inherit",
-        },
-      );
-      const [code] = await once(child, "exit");
-      if (code !== 0) throw new Error(`Browser checks failed for ${project}.`);
-    });
+        );
+        const [code] = await once(child, "exit");
+        if (code !== 0)
+          throw new Error(`Browser checks failed for ${project}.`);
+      },
+    );
   }
 }
 

@@ -1,5 +1,16 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-21 — M1 B6.1 PR inceleme düzeltmeleri
+
+- İnsan, PR #5'teki uzun alıntı ve tutarlılık bulgularının aynı dalda düzeltilmesini, kontrollerin çalışmasını ve birleşme kararının ekipte kalmasını istedi.
+- Codex gövde sınırını ve veri tabanındaki tutarlılık kontrolünü güncelledi, sentetik testleri genişletti ve karar notunu güncelledi. Ekip incelemesi PR'da bekliyor. [Oturum kaydı](../learning/sessions/2026-12-21-m1-b6-1-draft-review-fixes.md)
+
+## 2026-12-20 — M1 B6.1 kanıta bağlı taslak
+
+- İnsan: B6.1'in yalnız bu işle sınırlı yapılmasını, planın onaylanmasını, istemciden gelen metnin geçerli bir gözleme bağlanıp kaydedilememesini, dayanağın süresi dolarsa taslağın ne göstereceğinin belirlenip belgelenmesini, mevcut demo verisinin silinmemesini, push ve PR açılmamasını istedi.
+- Agent: planı hazırladı. ADR 0031'i, migration'ı (veri tabanında metin üretimi, tetikleyiciler, tek yazma fonksiyonu), `reviewDraft` domain fonksiyonunu, sunucu eylemini, aday paneli ve taslak ekranını, DB/domain/tarayıcı testlerini ve belge güncellemelerini yazdı. Testleri geçici veri tabanlarında çalıştırdı, kendi hatalarını (SQL söz dizimi, PostgREST ilişki gömme, test kapsamı) düzeltti. Tasarım kararlarını (metni veri tabanında üretme, süre dolumunu açılışta hesaplama) kendisi önerdi ve gerekçelerini ADR'ye yazdı.
+- İnsan tarafından yapılmayan: kod, SQL ve ekran incelemesi, kavrayış doğrulaması, kullanıcı denemesi. Ekran görüntülerine agent baktı. İnsan incelemesi PR açıldıktan sonra ekipte olacak. Şablon cümleleri sentetik demo içindir, dil kalitesi bağımsız değerlendirilmedi. [Oturum ve kanıt](../learning/sessions/2026-12-20-m1-b6-1-evidence-draft.md)
+
 ## 2026-12-15 — Ekip devri
 
 - İnsan, proje geçmişini tek tek okumadan sıradaki işi sürdürebilen bir başlangıç ve commit'leri birlikte inceleme akışı istedi.

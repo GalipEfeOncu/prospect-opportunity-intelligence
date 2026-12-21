@@ -1,3 +1,9 @@
+export {
+  reviewDraft,
+  type DraftClaimInput,
+  type DraftClaimState,
+  type DraftReview,
+} from "./draft.ts";
 export type { Observation } from "./evidence.ts";
 export {
   appointmentIntakeFamily,

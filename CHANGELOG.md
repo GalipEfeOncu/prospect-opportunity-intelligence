@@ -2,6 +2,12 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-20 — M1 B6.1 kanıta bağlı taslak
+
+- Aday panelinden tek yerel şablon taslağı hazırlanır ve önizlenir. Her cümle kayıtlı bir gözleme veya araştırmanın sabit teklif sürümüne bağlıdır. Taslak gönderilmez.
+- İstemci metin gönderemez. Metin veri tabanında kayıtlı gözlemden üretilir, uydurma veya eski dayanak reddedilir. Dayanağın süresi sonradan dolarsa taslak **İnceleme gerekli** olarak açılır. [ADR 0031](docs/architecture/adr/0031-evidence-grounded-template-drafts.md)
+- Dört tam uzunlukta gözlem alıntısı şablona sığar. Veri tabanı sonraki taslak ve dayanak yazmalarında da metin bütünlüğünü korur.
+
 ## 2026-12-16 — GitHub depo düzeni
 
 - Ana sayfaya yerel demo, mimari ve doğrulama bağlantıları eklendi. Hata ve öneriler için Issue şablonları, güvenlik için özel bildirim yolu tanımlandı. [ADR 0030](docs/architecture/adr/0030-public-source-and-main-rules.md)

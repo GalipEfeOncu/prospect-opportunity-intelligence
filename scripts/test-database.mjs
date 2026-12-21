@@ -8,7 +8,13 @@ const offerVersions = [
   "7a200000-0000-4000-8000-000000000002",
 ];
 
-async function raceAdmission(stack, body, start, requests) {
+async function raceAdmission(
+  stack,
+  body,
+  start,
+  requests,
+  routine = "start_analysis_run",
+) {
   const holder = stack.sqlSession();
   const output = createInterface({ input: holder.stdout });
   const exit = once(holder, "exit");
@@ -36,7 +42,7 @@ async function raceAdmission(stack, body, start, requests) {
         stack.sql(`
         select count(*) from pg_stat_activity
         where usename = 'authenticator' and wait_event_type = 'Lock'
-          and query like '%start_analysis_run%';
+          and query like '%${routine}%';
       `),
       );
     }
@@ -374,7 +380,14 @@ export async function runDatabaseChecks(
     stack.sql(
       "select version from supabase_migrations.schema_migrations order by version;",
     ),
-    "20261211000000\n20261211000100\n20261211000200\n20261211000300",
+    [
+      "20261211000000",
+      "20261211000100",
+      "20261211000200",
+      "20261211000300",
+      "20261220000000",
+      "20261221000000",
+    ].join("\n"),
   );
   assert.equal(counts(stack, a.tenantId), "1|1|1|4");
   assert.equal(counts(stack, b.tenantId), "2|2|2|5");
@@ -542,5 +555,575 @@ export async function runDatabaseChecks(
   assert.equal(counts(stack, a.tenantId), "2|0|2|0");
   console.log(
     "✓ Published candidates and observations remain private to their workspace",
+  );
+
+  // M1 B6.1: drafts are rendered by the database from stored evidence.
+  const day = 24 * 60 * 60 * 1000;
+  const now = Date.now();
+  const draftUuid = (n) =>
+    `b6000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+  let observationCounter = 100;
+  function evidence(candidate, kind, excerpt, options = {}) {
+    const {
+      signal = { kind },
+      status = "observed",
+      verdict = "supports",
+      age = day,
+      source = {},
+    } = options;
+    const id = draftUuid(++observationCounter);
+    return {
+      excerpt,
+      observation: {
+        id,
+        candidateId: candidate,
+        signal,
+        observedAt: now - age,
+        status,
+        ...(status === "observed" && { verdict }),
+        source: {
+          id: `taslak-${id}`,
+          url: `https://taslak.example/${kind}`,
+          kind: "public_page",
+          rightsVersion: "fixture-v1",
+          allowedForScoring: true,
+          ...source,
+        },
+        method: "fixture",
+        extractorVersion: "fixture-v1",
+        confidence: "high",
+        confidenceReason: "Örnek kayıtta açıkça belirtilmiş.",
+        scope: "Yalnız örnek sayfa.",
+        reference: `taslak-${id}`,
+      },
+    };
+  }
+  const evaluated = {
+    status: "evaluated",
+    eligibleForHighFit: true,
+    fitScore: 80,
+    coverage: 1,
+    components: [],
+  };
+  const ids = {
+    usable: draftUuid(1),
+    stale: draftUuid(2),
+    unassessed: draftUuid(3),
+    excluded: draftUuid(4),
+    race: draftUuid(5),
+  };
+  const sources = {
+    usable: [
+      evidence(
+        ids.usable,
+        "appointment_service",
+        "Seanslarımız randevuyla yapılır.",
+      ),
+      evidence(
+        ids.usable,
+        "manual_intake",
+        "Randevu taleplerini telefonla alıyoruz.",
+      ),
+      evidence(ids.usable, "market", "Eski pazar notu.", { age: 40 * day }),
+      evidence(ids.usable, "public_channel", "WhatsApp kanalımız yok.", {
+        signal: { kind: "public_channel", channel: "whatsapp" },
+        verdict: "refutes",
+      }),
+      evidence(ids.usable, "intake_issue", "Bağlantı 500 yanıtı verdi.", {
+        signal: { kind: "intake_issue", repeatedStatus: 500 },
+        source: { kind: "public_get_check" },
+      }),
+      evidence(ids.usable, "appointment_service", "İzinsiz kaynak cümlesi.", {
+        source: { allowedForScoring: false },
+      }),
+    ],
+    stale: [
+      evidence(ids.stale, "market", "Süresi geçmiş pazar notu.", {
+        age: 31 * day,
+      }),
+      evidence(ids.stale, "manual_intake", "İzinsiz telefon notu.", {
+        source: { allowedForScoring: false },
+      }),
+    ],
+    unassessed: [
+      evidence(ids.unassessed, "appointment_service", "Sayfa yanıt vermedi.", {
+        status: "inaccessible",
+      }),
+    ],
+    excluded: [
+      evidence(
+        ids.excluded,
+        "appointment_service",
+        "Randevuyla hizmet veriyoruz.",
+      ),
+    ],
+    race: [
+      evidence(
+        ids.race,
+        "appointment_service",
+        "Örnek randevu hizmeti.".padEnd(1000, "a"),
+      ),
+      evidence(
+        ids.race,
+        "manual_intake",
+        "Örnek telefon randevusu.".padEnd(1000, "b"),
+      ),
+      evidence(
+        ids.race,
+        "market",
+        "Örnek Elazığ pazar gözlemi.".padEnd(1000, "c"),
+      ),
+      evidence(
+        ids.race,
+        "intake_issue",
+        "İki kontrolde rezervasyon bağlantısı 404 verdi.".padEnd(1000, "d"),
+        {
+          signal: { kind: "intake_issue", repeatedStatus: 404 },
+          source: { kind: "public_get_check" },
+        },
+      ),
+    ],
+  };
+  const draftPayload = [
+    ["usable", "Örnek Taslak Atölyesi", "taslak-bir.example", evaluated],
+    ["stale", "Örnek Eski Kayıt", "taslak-iki.example", evaluated],
+    ["unassessed", "Örnek Yanıtsız Kayıt", "taslak-uc.example", null],
+    [
+      "excluded",
+      "Örnek Dışlanan Kayıt",
+      "taslak-dort.example",
+      { ...evaluated, status: "excluded", eligibleForHighFit: false },
+    ],
+    ["race", "Örnek Yarış Atölyesi", "taslak-bes.example", evaluated],
+  ].map(([key, name, domain, assessment]) => ({
+    id: ids[key],
+    name,
+    domain,
+    assessment,
+    evidence: sources[key],
+  }));
+  const draftRun = await a.start({
+    ...a.body,
+    p_idempotency_key: "evidence-drafts",
+    p_target_count: 1,
+    p_max_analyses: 5,
+  });
+  assert.equal(draftRun.status, 200, draftRun.body.message);
+  const draftRunId = draftRun.body[0].run_id;
+  let draftLease;
+  for (
+    let attempt = 0;
+    attempt < 5 && draftLease?.runId !== draftRunId;
+    attempt++
+  ) {
+    draftLease = claim();
+    assert.ok(draftLease, "The draft run should be claimable");
+  }
+  assert.equal(draftLease.runId, draftRunId);
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.mark_fixture_analyzing(${leaseArgs(draftLease)}, 5);`,
+    ),
+    "t",
+  );
+  assert.equal(
+    stack.sql(
+      `set role service_role; select public.finish_fixture_run(${leaseArgs(draftLease)}, $fixture$${JSON.stringify(draftPayload)}$fixture$::jsonb);`,
+    ),
+    "t",
+  );
+  const offerA = a.body.p_offer_version_id;
+  const createDraft = (workspace, candidate, overrides = {}) =>
+    workspace.db("rpc/create_candidate_draft", {
+      method: "POST",
+      body: JSON.stringify({
+        p_tenant_id: workspace.tenantId,
+        p_run_id: draftRunId,
+        p_candidate_id: candidate,
+        p_offer_version_id: offerA,
+        ...overrides,
+      }),
+    });
+  const draftCount = () =>
+    stack.sql("select count(*) from public.research_draft;");
+  const claimCount = () =>
+    stack.sql("select count(*) from public.research_draft_claim;");
+
+  const created = await createDraft(a, ids.usable);
+  assert.equal(created.status, 200, created.body.message);
+  assert.equal(created.body.created, true);
+  const draftId = created.body.draft_id;
+  const [draft] = (
+    await a.db(
+      `research_draft?select=id,subject,body,generation_method,data_origin,offer_version_id&candidate_id=eq.${ids.usable}`,
+    )
+  ).body;
+  assert.equal(draft.subject, "Randevu Talebi A hakkında kısa bir not");
+  assert.equal(
+    draft.body,
+    "Merhaba Örnek Taslak Atölyesi ekibi,\n\nHerkese açık örnek sayfalarınızda şunları not ettim:\n- Seanslarımız randevuyla yapılır.\n- Randevu taleplerini telefonla alıyoruz.\n\nSunduğum hizmet, “Randevu Talebi A”: Randevu taleplerini WhatsApp üzerinden düzenler.\n\nUygun görürseniz kısa bir görüşme için zaman ayırabilirim.\n\nSelamlar",
+  );
+  assert.deepEqual(
+    [draft.generation_method, draft.data_origin, draft.offer_version_id],
+    ["template", "synthetic", offerA],
+  );
+  const storedClaims = (
+    await a.db(
+      `research_draft_claim?select=position,subject,text,observation_id&draft_id=eq.${draftId}&order=position`,
+    )
+  ).body;
+  assert.deepEqual(
+    storedClaims.map(({ position, subject, text, observation_id: source }) => [
+      position,
+      subject,
+      text,
+      source,
+    ]),
+    [
+      [
+        1,
+        "company",
+        "Seanslarımız randevuyla yapılır.",
+        sources.usable[0].observation.id,
+      ],
+      [
+        2,
+        "company",
+        "Randevu taleplerini telefonla alıyoruz.",
+        sources.usable[1].observation.id,
+      ],
+      [3, "offer", "Randevu taleplerini WhatsApp üzerinden düzenler.", null],
+    ],
+  );
+  assert.deepEqual(await createDraft(a, ids.usable), {
+    status: 200,
+    body: { draft_id: draftId, created: false },
+  });
+  assert.equal(draftCount(), "1");
+  console.log(
+    "✓ A draft is rendered from stored evidence and the fixed offer version only; retries return it",
+  );
+
+  const [raceOne, raceTwo] = await raceAdmission(
+    stack,
+    {
+      p_tenant_id: a.tenantId,
+      p_run_id: draftRunId,
+      p_candidate_id: ids.race,
+      p_offer_version_id: offerA,
+    },
+    (parameters) =>
+      a.db("rpc/create_candidate_draft", {
+        method: "POST",
+        body: JSON.stringify(parameters),
+      }),
+    [{}, {}],
+    "create_candidate_draft",
+  );
+  assert.equal(raceOne.status, 200, raceOne.body.message);
+  assert.equal(raceTwo.status, 200, raceTwo.body.message);
+  assert.equal(raceOne.body.draft_id, raceTwo.body.draft_id);
+  assert.deepEqual([raceOne.body.created, raceTwo.body.created].sort(), [
+    false,
+    true,
+  ]);
+  assert.equal(draftCount(), "2");
+  assert.equal(claimCount(), "8");
+  const longDraftId = raceOne.body.draft_id;
+  const longDraft = await a.db(
+    `research_draft?select=body&id=eq.${longDraftId}`,
+  );
+  assert.equal(longDraft.status, 200);
+  assert.ok(longDraft.body[0].body.length > 4000);
+  const longClaims = await a.db(
+    `research_draft_claim?select=text&draft_id=eq.${longDraftId}&subject=eq.company&order=position`,
+  );
+  assert.equal(longClaims.status, 200);
+  assert.deepEqual(
+    longClaims.body.map(({ text }) => text),
+    sources.race.map(({ excerpt }) => excerpt),
+  );
+  for (const { excerpt } of sources.race) {
+    assert.ok(longDraft.body[0].body.includes(excerpt));
+  }
+  console.log("✓ Two simultaneous draft requests create one draft");
+  console.log("✓ Four maximum-length evidence excerpts are stored in full");
+
+  rejected(
+    await createDraft(b, ids.usable, { p_tenant_id: a.tenantId }),
+    404,
+    "workspace_not_found",
+  );
+  rejected(await createDraft(b, ids.usable), 404, "run_not_found");
+  rejected(
+    await createDraft(a, ids.usable, {
+      p_offer_version_id: b.body.p_offer_version_id,
+    }),
+    409,
+    "offer_version_mismatch",
+  );
+  rejected(await createDraft(a, draftUuid(99)), 404, "candidate_not_found");
+  rejected(await createDraft(a, ids.stale), 422, "no_usable_evidence");
+  rejected(
+    await createDraft(a, ids.unassessed),
+    422,
+    "candidate_not_draftable",
+  );
+  rejected(await createDraft(a, ids.excluded), 422, "candidate_not_draftable");
+  rejected(
+    await createDraft(a, ids.usable, { p_run_id: aRun.run_id }),
+    409,
+    "run_not_ready",
+  );
+  const anonymous = await request(
+    `${origin}/rest/v1/rpc/create_candidate_draft`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${anonKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        p_tenant_id: a.tenantId,
+        p_run_id: draftRunId,
+        p_candidate_id: ids.usable,
+        p_offer_version_id: offerA,
+      }),
+      signal: AbortSignal.timeout(10000),
+    },
+  );
+  assert.ok([401, 403, 404].includes(anonymous.status));
+  await anonymous.body?.cancel();
+  assert.equal(draftCount(), "2");
+  for (const relation of ["research_draft", "research_draft_claim"]) {
+    assert.deepEqual(await b.db(`${relation}?select=tenant_id`), {
+      status: 200,
+      body: [],
+    });
+    for (const write of [
+      { method: "POST", body: JSON.stringify({ tenant_id: a.tenantId }) },
+      {
+        method: "PATCH",
+        body: JSON.stringify(
+          relation === "research_draft"
+            ? { body: "Uydurma" }
+            : { text: "Uydurma" },
+        ),
+      },
+      { method: "DELETE" },
+    ]) {
+      const result = await a.db(
+        `${relation}?tenant_id=eq.${a.tenantId}`,
+        write,
+      );
+      assert.ok(
+        [401, 403].includes(result.status),
+        `${relation} ${write.method} returned ${result.status} ${JSON.stringify(result.body)}`,
+      );
+    }
+  }
+  console.log(
+    "✓ Another workspace, wrong offer version, unusable evidence and direct table writes are rejected",
+  );
+
+  const supplied = await a.db("rpc/create_candidate_draft", {
+    method: "POST",
+    body: JSON.stringify({
+      p_tenant_id: a.tenantId,
+      p_run_id: draftRunId,
+      p_candidate_id: ids.excluded,
+      p_offer_version_id: offerA,
+      p_body: "Uydurma cümle",
+      p_claims: [
+        {
+          text: "Uydurma cümle",
+          observation_id: sources.excluded[0].observation.id,
+        },
+      ],
+    }),
+  });
+  assert.equal(supplied.status, 404);
+  assert.equal(supplied.body.code, "PGRST202");
+  assert.equal(draftCount(), "2");
+
+  const attemptFunction = `
+    create function pg_temp.attempt(statements text[]) returns text
+    language plpgsql as $$
+    declare statement text;
+    begin
+      foreach statement in array statements loop execute statement; end loop;
+      set constraints all immediate;
+      raise exception 'accepted';
+    exception when others then return sqlerrm;
+    end;
+    $$;
+  `;
+  const attempt = (...statements) =>
+    stack.sql(
+      `${attemptFunction} select pg_temp.attempt(array[${statements.map((statement) => `$s$${statement}$s$`).join(", ")}]);`,
+    );
+  const insertClaim = (position, subject, candidate, observation, text) =>
+    `insert into public.research_draft_claim (tenant_id, draft_id, position, subject, run_id, candidate_id, offer_version_id, observation_id, text)
+     values ('${a.tenantId}', '${draftId}', ${position}, '${subject}', '${draftRunId}', '${candidate}', '${offerA}', ${observation ? `'${observation}'` : "null"}, $t$${text}$t$)`;
+  const real = sources.usable[0];
+  assert.equal(
+    attempt(
+      insertClaim(
+        9,
+        "company",
+        ids.usable,
+        real.observation.id,
+        "Uydurma cümle",
+      ),
+    ),
+    "draft_claim_not_grounded",
+  );
+  assert.equal(
+    attempt(
+      insertClaim(9, "offer", ids.usable, null, "Uydurma teklif cümlesi"),
+    ),
+    "draft_claim_not_grounded",
+  );
+  assert.equal(
+    attempt(
+      insertClaim(
+        9,
+        "company",
+        ids.usable,
+        sources.race[0].observation.id,
+        sources.race[0].excerpt,
+      ),
+    ),
+    "draft_claim_not_grounded",
+  );
+  assert.equal(
+    attempt(
+      insertClaim(
+        9,
+        "company",
+        ids.usable,
+        sources.usable[2].observation.id,
+        "Eski pazar notu.",
+      ),
+    ),
+    "draft_claim_not_grounded",
+  );
+  assert.equal(
+    attempt(
+      insertClaim(
+        9,
+        "company",
+        ids.usable,
+        sources.usable[3].observation.id,
+        "WhatsApp kanalımız yok.",
+      ),
+    ),
+    "draft_claim_not_grounded",
+  );
+  assert.equal(
+    attempt(
+      `update public.research_draft_claim set text = 'Uydurma' where tenant_id = '${a.tenantId}' and draft_id = '${draftId}' and position = 1`,
+    ),
+    "draft_claim_immutable",
+  );
+  const draftScope = `tenant_id = '${a.tenantId}' and id = '${draftId}'`;
+  const claimScope = `tenant_id = '${a.tenantId}' and draft_id = '${draftId}'`;
+  const deleteFirstClaim = `delete from public.research_draft_claim where ${claimScope} and position = 1`;
+  assert.equal(
+    attempt(
+      `update public.research_draft set subject = 'Başka konu' where ${draftScope}`,
+    ),
+    "draft_not_rendered_from_claims",
+  );
+  assert.equal(
+    attempt(
+      `update public.research_draft set body = 'Başka gövde' where ${draftScope}`,
+    ),
+    "draft_not_rendered_from_claims",
+  );
+  assert.equal(
+    attempt(
+      insertClaim(9, "company", ids.usable, real.observation.id, real.excerpt),
+    ),
+    "draft_not_rendered_from_claims",
+  );
+  assert.equal(attempt(deleteFirstClaim), "draft_not_rendered_from_claims");
+  assert.equal(
+    attempt(
+      `update public.research_draft set body = public.render_draft_body(
+        'Örnek Taslak Atölyesi', 'Randevu Talebi A', array[$t$${sources.usable[1].excerpt}$t$],
+        'Randevu taleplerini WhatsApp üzerinden düzenler.') where ${draftScope}`,
+      deleteFirstClaim,
+    ),
+    "accepted",
+  );
+  assert.equal(
+    attempt(
+      `delete from public.research_draft_claim where ${claimScope}`,
+      `delete from public.research_draft where ${draftScope}`,
+    ),
+    "accepted",
+  );
+  const forged = (body, withClaims = true) => [
+    `insert into public.research_draft (tenant_id, id, run_id, candidate_id, offer_version_id, subject, body, generation_method, data_origin)
+     values ('${a.tenantId}', '${draftUuid(50)}', '${draftRunId}', '${ids.excluded}', '${offerA}', 'Randevu Talebi A hakkında kısa bir not', ${body}, 'template', 'synthetic')`,
+    ...(withClaims
+      ? [
+          `insert into public.research_draft_claim (tenant_id, draft_id, position, subject, run_id, candidate_id, offer_version_id, observation_id, text)
+           values ('${a.tenantId}', '${draftUuid(50)}', 1, 'company', '${draftRunId}', '${ids.excluded}', '${offerA}', '${sources.excluded[0].observation.id}', $t$${sources.excluded[0].excerpt}$t$),
+                  ('${a.tenantId}', '${draftUuid(50)}', 2, 'offer', '${draftRunId}', '${ids.excluded}', '${offerA}', null, 'Randevu taleplerini WhatsApp üzerinden düzenler.')`,
+        ]
+      : []),
+  ];
+  assert.equal(
+    attempt(...forged("$t$Uydurma gövde$t$")),
+    "draft_not_rendered_from_claims",
+  );
+  assert.equal(
+    attempt(...forged("$t$Uydurma gövde$t$", false)),
+    "draft_not_rendered_from_claims",
+  );
+  assert.equal(
+    attempt(
+      ...forged(
+        `public.render_draft_body('Örnek Dışlanan Kayıt', 'Randevu Talebi A', array[$t$${sources.excluded[0].excerpt}$t$], 'Randevu taleplerini WhatsApp üzerinden düzenler.')`,
+      ),
+    ),
+    "accepted",
+  );
+  assert.equal(
+    attempt(
+      `insert into public.research_draft (tenant_id, id, run_id, candidate_id, offer_version_id, subject, body, generation_method, data_origin)
+       values ('${a.tenantId}', '${draftUuid(51)}', '${draftRunId}', '${ids.excluded}', '${b.body.p_offer_version_id}', 's', 'b', 'template', 'synthetic')`,
+    ).startsWith("insert or update on table"),
+    true,
+  );
+  assert.equal(draftCount(), "2");
+  assert.equal(claimCount(), "8");
+  assert.equal(
+    stack.sql(
+      `select text from public.research_draft_claim where draft_id = '${draftId}' and position = 1;`,
+    ),
+    "Seanslarımız randevuyla yapılır.",
+  );
+  console.log(
+    "✓ The transaction keeps the stored draft and its claims consistent after inserts, updates and deletes",
+  );
+
+  stack.sql(`
+    update public.research_observation
+    set observation = jsonb_set(observation, '{observedAt}', to_jsonb((observation->>'observedAt')::numeric - ${31 * day}))
+    where observation->>'id' = '${sources.usable[0].observation.id}';
+  `);
+  assert.deepEqual(await createDraft(a, ids.usable), {
+    status: 200,
+    body: { draft_id: draftId, created: false },
+  });
+  assert.equal(
+    (await a.db(`research_draft?select=body&id=eq.${draftId}`)).body[0].body,
+    draft.body,
+  );
+  console.log(
+    "✓ Evidence that expires after creation leaves the stored draft unchanged for the app to flag",
   );
 }

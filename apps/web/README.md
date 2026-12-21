@@ -8,7 +8,7 @@ pnpm demo:setup
 pnpm dev
 ```
 
-Tarayıcıda <http://127.0.0.1:3000> adresinde **Demoya gir** ile sentetik **Örnek Ajans** çalışma alanını açabilirsin. **Teklifler** bölümünde yeni bir teklif ekle veya kayıtlı teklifi düzenle. **Yeni araştırma** ile teklif seçip pazarı ve analiz tavanını belirle. `demo:setup` yerel Supabase servislerini başlatır ve SQL migration'larını uygular. Uygulama `127.0.0.1:3000`, API geçidi `127.0.0.1:54321` kullanır.
+Tarayıcıda <http://127.0.0.1:3000> adresinde **Demoya gir** ile sentetik **Örnek Ajans** çalışma alanını açabilirsin. **Teklifler** bölümünde yeni bir teklif ekle veya kayıtlı teklifi düzenle. **Yeni araştırma** ile teklif seçip pazarı ve analiz tavanını belirle. Sonuçta bir aday seçip **Taslak hazırla** ile kanıta bağlı yerel şablon taslağını aç. Mevcut yerel veriyle denemek için önce `pnpm demo:setup` çalıştır. Yeni migration eklenir, veri silinmez. `demo:setup` yerel Supabase servislerini başlatır ve SQL migration'larını uygular. Uygulama `127.0.0.1:3000`, API geçidi `127.0.0.1:54321` kullanır.
 
 İlk kurulum paket ve Docker imajı indirir. İmaj boyutlarının Docker tarafından raporlanan toplamı yaklaşık 1,81 GB. Windows 11 ve Docker Desktop denemesinde Docker motoruna yaklaşık 7,9 GB bellek ayrılmıştı. İmajlar hazırken boş veri tabanıyla başlangıç 9,1 saniye, mevcut veriyle yeniden başlatma 6,8 saniye sürdü. Bunlar tek makinedeki gözlemlerdir.
 

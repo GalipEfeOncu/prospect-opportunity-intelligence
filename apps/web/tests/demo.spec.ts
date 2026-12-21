@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readDemoConfig } from "../src/server/demo-config.ts";
+import { testDatabase } from "./stack-sql.ts";
 
 test("creates and versions an offer, retries one research request, and keeps settings separate", async ({
   page,
@@ -181,6 +182,143 @@ test("creates and versions an offer, retries one research request, and keeps set
     path: info.outputPath("result-evidence.png"),
     fullPage: true,
   });
+
+  const draftCandidate = page.url();
+  const createDraft = evidence.getByRole("button", { name: "Taslak hazırla" });
+  await expect(evidence.getByRole("heading", { name: "Taslak" })).toBeVisible();
+  await createDraft.focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Taslak: Örnek Ritim Hareket Atölyesi" }),
+  ).toBeVisible();
+  const draftUrl = page.url();
+  expect(draftUrl).toMatch(/\/drafts\/[a-f0-9-]{36}$/);
+  await expect(
+    page.getByText("Sentetik örnek · Yerel şablon · Hiçbir yere gönderilmez"),
+  ).toBeVisible();
+  await expect(page.locator(".run-status")).toHaveText("Hazır");
+  await expect(
+    page.getByRole("button", { name: /gönder|kopyala/i }),
+  ).toHaveCount(0);
+  const draftText = page.locator(".draft-body");
+  await expect(draftText).toContainText(
+    "Merhaba Örnek Ritim Hareket Atölyesi ekibi,",
+  );
+  await expect(draftText).toContainText("- Seanslarımız randevuyla yapılır.");
+  await expect(draftText).toContainText(
+    "- İki örnek kontrolde rezervasyon bağlantısı 404 yanıtı verdi.",
+  );
+  await expect(draftText).not.toContainText(
+    "WhatsApp iletişim kanalımız bulunmuyor.",
+  );
+  await expect(draftText).toContainText(
+    `Sunduğum hizmet, “${name}”: Randevu taleplerini bir araya toplar ve WhatsApp üzerinden yönlendirir.`,
+  );
+  const claims = page.locator(".draft-claims li");
+  await expect(claims).toHaveCount(5);
+  await expect(claims.nth(4)).toContainText("Sabit teklif sürümü");
+  await expect(claims.nth(4)).toContainText("sürüm 1");
+  await expect(claims.nth(0)).toContainText("Kanıt güncel");
+  await expect(claims.nth(0)).toContainText(
+    "https://ritim-hareket.example/hizmetler",
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.screenshot({
+    path: info.outputPath("draft-ready.png"),
+    fullPage: true,
+  });
+  const sourceLink = page.getByRole("link", {
+    name: "1. cümlenin kanıtını göster",
+  });
+  await sourceLink.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(
+    /\?candidate=[a-f0-9-]{36}#evidence-[a-f0-9-]{36}$/,
+  );
+  await expect(page.locator(":target")).toContainText(
+    "Seanslarımız randevuyla yapılır.",
+  );
+  await page.goto(draftCandidate);
+  await expect(
+    evidence.getByRole("link", { name: "Taslağı aç" }),
+  ).toBeVisible();
+  await expect(
+    evidence.getByRole("button", { name: "Taslak hazırla" }),
+  ).toHaveCount(0);
+  await page.goto(draftUrl);
+  await page.reload();
+  await expect(draftText).toContainText(
+    "Merhaba Örnek Ritim Hareket Atölyesi ekibi,",
+  );
+
+  testDatabase(`
+    update public.research_observation
+    set observation = jsonb_set(observation, '{observedAt}', to_jsonb((observation->>'observedAt')::numeric - 2678400000))
+    where run_id = '${firstAcceptedId}' and excerpt = 'Seanslarımız randevuyla yapılır.'
+      and candidate_id = (select id from public.research_candidate where run_id = '${firstAcceptedId}' and domain = 'ritim-hareket.example');
+  `);
+  await page.reload();
+  await expect(page.locator(".run-status")).toHaveText("İnceleme gerekli");
+  await expect(page.getByRole("status")).toContainText(
+    "bazı dayanakları artık güncel değil",
+  );
+  await expect(claims.nth(0)).toContainText("Kanıtın süresi geçti");
+  await expect(claims.nth(1)).toContainText("Kanıt güncel");
+  await expect(draftText).toContainText("- Seanslarımız randevuyla yapılır.");
+  await page.screenshot({
+    path: info.outputPath("draft-review.png"),
+    fullPage: true,
+  });
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = "dark";
+  });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const contrast = await page.evaluate(() => {
+    const channel = (value: number) => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    const rgb = (value: string) =>
+      (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    const luminance = (value: string) => {
+      const [r, g, b] = rgb(value).map(channel);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a: string, b: string) => {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    const backgroundOf = (el: Element) => {
+      for (let n: Element | null = el; n; n = n.parentElement) {
+        const color = getComputedStyle(n).backgroundColor;
+        if (rgb(color).length === 3 && !color.endsWith(", 0)")) return color;
+      }
+      return "rgb(17, 23, 29)";
+    };
+    const targets = [
+      ...document.querySelectorAll(
+        ".draft-body, .draft-claims li, .draft-claims li *, [role='status'], .run-status",
+      ),
+    ].filter((el) => el.textContent?.trim() && el.children.length === 0);
+    return targets.map((el) => ({
+      text: el.textContent!.trim().slice(0, 40),
+      ratio: ratio(getComputedStyle(el).color, backgroundOf(el)),
+    }));
+  });
+  expect(contrast.length).toBeGreaterThan(5);
+  for (const item of contrast) {
+    expect(item.ratio, item.text).toBeGreaterThanOrEqual(4.5);
+  }
+  await page.screenshot({
+    path: info.outputPath("draft-review-dark.png"),
+    fullPage: true,
+  });
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = "light";
+  });
+  await page.goto(researchUrl);
 
   await menu.getByRole("link", { name: "Teklifler" }).click();
   await page.getByRole("link", { name: `${name} teklifini düzenle` }).click();

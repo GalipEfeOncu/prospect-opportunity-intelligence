@@ -645,6 +645,58 @@ legend small {
   align-items: center;
   min-height: 44px;
 }
+.draft-entry {
+  margin-top: 0.9rem;
+}
+.draft-entry form,
+.draft-entry .button {
+  margin-top: 0.5rem;
+}
+.page-title + .notice {
+  margin-bottom: 1rem;
+}
+.draft-panel + .draft-panel {
+  margin-top: 1rem;
+}
+.draft-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0.75rem 0;
+  line-height: 1.55;
+}
+.draft-claims {
+  list-style: none;
+  padding: 0;
+  margin: 0.55rem 0 0;
+}
+.draft-claims li {
+  padding: 0.7rem 0 0.4rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.draft-claims p {
+  margin: 0.15rem 0;
+}
+.draft-claim-text {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.draft-claims li:is([data-state="expired"], [data-state="unavailable"]) {
+  border-inline-start: 3px solid var(--warning);
+  padding-inline-start: 0.65rem;
+  background: var(--warning-soft);
+}
+.draft-claims
+  li:is([data-state="expired"], [data-state="unavailable"])
+  .draft-claim-state {
+  color: var(--warning);
+}
+.draft-evidence-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .evidence-observation {
   border-top: 1px solid var(--border);
   padding: 0.75rem 0;
