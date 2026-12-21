@@ -15,6 +15,14 @@ const messages: Record<string, string> = {
   active_run_exists: "Bir araştırman zaten sırada veya devam ediyor.",
   analysis_quota_exhausted: "Bu araştırma için yeterli analiz hakkın yok.",
   unsupported_offer: "Bu teklif için araştırma henüz desteklenmiyor.",
+  invalid_draft_edit:
+    "Geçerli bir konu, kapanış ve en az bir firma cümlesi seç.",
+  draft_not_found: "Seçili taslağa bu araştırmadan erişilemiyor.",
+  draft_version_conflict:
+    "Taslak başka bir oturumda değişti. Son sürümü ayrı sekmede açıp seçimlerini karşılaştır.",
+  draft_evidence_required:
+    "Seçili taslakların dayanaklarını gözden geçir. Güncel olmayan dayanakla kaydetme veya çıktı alınamaz.",
+  invalid_draft_selection: "Bir ile yirmi farklı taslak seç.",
   unavailable: "Veri tabanına ulaşılamadı. Biraz sonra tekrar dene.",
 };
 

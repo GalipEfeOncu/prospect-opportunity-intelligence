@@ -9,6 +9,10 @@ import {
 } from "@prospect/domain";
 import { redirect } from "next/navigation";
 import { getDemoWorkspace, type DemoWorkspace } from "./demo-session";
+import type {
+  DraftClosingStyle,
+  DraftSubjectStyle,
+} from "../workspace/draft-options";
 
 type OfferRow = {
   id: string;
@@ -107,25 +111,30 @@ export type ResearchDraft = {
   generationMethod: string;
   dataOrigin: string;
   createdAt: string;
+  revision: number;
+  subjectStyle: DraftSubjectStyle;
+  closingStyle: DraftClosingStyle;
+  positions: number[];
   offer: { name: string; version: number };
   claims: DraftClaim[];
   review: DraftReview;
+  claimStates: DraftReview["claims"];
 };
 
-export async function getCandidateDraftId(
+export async function getResearchDrafts(
   { client, tenantId }: DemoWorkspace,
   runId: string,
-  candidateId: string,
 ) {
   const { data, error } = await client
     .from("research_draft")
-    .select("id")
+    .select("id,candidate_id,subject")
     .eq("tenant_id", tenantId)
     .eq("run_id", runId)
-    .eq("candidate_id", candidateId)
-    .maybeSingle<{ id: string }>();
-  if (error) throw new Error("Draft unavailable");
-  return data?.id ?? null;
+    .order("id")
+    .limit(20)
+    .returns<{ id: string; candidate_id: string; subject: string }[]>();
+  if (error) throw new Error("Drafts unavailable");
+  return data;
 }
 
 type DraftRow = {
@@ -137,6 +146,10 @@ type DraftRow = {
   data_origin: string;
   created_at: string;
   offer_version_id: string;
+  revision: number;
+  subject_style: DraftSubjectStyle;
+  closing_style: DraftClosingStyle;
+  selected_positions: number[] | null;
 };
 
 /** Reads a stored draft and re-checks, right now, whether its evidence is still usable. */
@@ -148,7 +161,7 @@ export async function getDraft(
   const { data: row, error } = await client
     .from("research_draft")
     .select(
-      "id,candidate_id,offer_version_id,subject,body,generation_method,data_origin,created_at",
+      "id,candidate_id,offer_version_id,subject,body,generation_method,data_origin,created_at,revision,subject_style,closing_style,selected_positions",
     )
     .eq("tenant_id", tenantId)
     .eq("run_id", runId)
@@ -213,6 +226,26 @@ export async function getDraft(
       ? (observations.get(claim.observation_id) ?? null)
       : null,
   }));
+  const positions =
+    row.selected_positions ??
+    claims
+      .filter(({ subject }) => subject === "company")
+      .map(({ position }) => position);
+  const evidence = claims.map(({ position, subject, text, observation }) => ({
+    position,
+    subject,
+    candidateId: row.candidate_id,
+    observation:
+      observation?.excerpt === text ? observation.observation : undefined,
+  }));
+  const evaluatedAt = Date.now();
+  const review = reviewDraft(
+    evidence.filter(
+      ({ subject, position }) =>
+        subject === "offer" || positions.includes(position),
+    ),
+    evaluatedAt,
+  );
   return {
     id: row.id,
     candidateId: row.candidate_id,
@@ -222,17 +255,17 @@ export async function getDraft(
     generationMethod: row.generation_method,
     dataOrigin: row.data_origin,
     createdAt: row.created_at,
+    revision: row.revision,
+    subjectStyle: row.subject_style,
+    closingStyle: row.closing_style,
+    positions,
     offer: offerResult.data,
     claims,
-    review: reviewDraft(
-      claims.map(({ position, subject, observation }) => ({
-        position,
-        subject,
-        candidateId: row.candidate_id,
-        observation: observation?.observation,
-      })),
-      Date.now(),
-    ),
+    review,
+    claimStates:
+      positions.length === claims.length - 1
+        ? review.claims
+        : reviewDraft(evidence, evaluatedAt).claims,
   };
 }
 

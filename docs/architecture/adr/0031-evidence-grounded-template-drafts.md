@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Owner: proje yürütücüsü
 - Scope: M1 B6.1 yerel sentetik taslak. [ADR 0021](0021-zero-provider-cost-demo.md), [ADR 0028](0028-local-fixture-research-worker.md) ve [ADR 0026](0026-atomic-research-admission.md) ile birlikte geçerli. Düzenleme, kopyalama, CSV (B6.2) ve silme (B6.3) bu kararın dışında.
+- Extended by: [ADR 0032](0032-versioned-draft-edit-and-export.md) B6.2'de şablon düzenleme ve çıktı kurallarını ekler.
 
 ## Context
 

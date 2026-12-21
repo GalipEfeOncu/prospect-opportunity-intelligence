@@ -4,30 +4,27 @@
 
 ## Son doğrulanan durum
 
-M1 B1–B5 `main` üzerinde doğrulandı. Örnek hesapla teklif seçilebiliyor, yerel işleyici sentetik adayları puanlayabiliyor ve her puan katkısı arayüzdeki kanıta bağlanıyor. [B5 uygulama ve test kaydı](../learning/sessions/2026-12-11-m1-b5-fixture-research.md) · [B5 GitHub kontrolleri](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/actions/runs/48775437804)
-
-B6.1, [taslak PR #5](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/pull/5) üzerinden ekip incelemesinde. Aday panelinden tek yerel taslak üretiliyor. İnceleme düzeltmeleri uzun alıntıları ve sonraki taslak/dayanak yazmalarını kapsıyor. [B6.1 kaydı](../learning/sessions/2026-12-20-m1-b6-1-evidence-draft.md) · [ADR 0031](../architecture/adr/0031-evidence-grounded-template-drafts.md)
+M1 B1–B6.1 `main` üzerinde doğrulandı. B6.1 yerel taslağı kaydediyor ve cümlelerini kanıta bağlıyor. B6.2, konu ve gövde seçimlerini sürümlü olarak kaydediyor, hazır taslağı panoya ve seçili taslakları CSV'ye alıyor. [B6.1 birleşmesi](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/pull/5) · [B6.2 kararı](../architecture/adr/0032-versioned-draft-edit-and-export.md)
 
 ## Aktif iş
 
-- **Kimlik:** M1 B6.2
-- **Durum:** B6.1 PR'ı ekip tarafından `main`e alındıktan sonra başlar. Başlamadan önce aynı kimliğe ait uzak dalı ve açık PR'ı kontrol et. B6.1 hâlâ birleşmemişse onun PR'ına bak ve çalışmayı bekle.
-- **Dal:** `codex/m1-b6-2-edit-copy-csv`
-- **Kullanıcı sonucu:** Kullanıcı bir taslağın konusunu ve gövdesini düzenleyip kaydedebilsin, hazır taslağı kopyalayabilsin ve seçili taslakları güvenli CSV olarak dışa aktarabilsin. Hiçbir şey gönderilmez.
-- **B6'nın kalan sırası:** B6.3 silme ve eski işleyici yazımının engellenmesi. B7 çevrimdışı kabul bunlardan sonra gelir. [Uygulama kapsamı](../product/implementation-backlog.md)
+- **Kimlik:** M1 B6.3
+- **Durum:** B6.2 `origin/main` üzerinde doğrulanınca başlar. Uzak durumu kontrol et.
+- **Dal:** `codex/m1-b6-3-research-deletion`
+- **Kullanıcı sonucu:** Kullanıcı kendi araştırmasını ve bağlı sonuçlarla taslakları silebilsin. Geç kalan işleyici silinen kayıtları geri getiremesin.
+- **B6'nın ardından:** B7 çevrimdışı kabul. [Uygulama kapsamı](../product/implementation-backlog.md)
 
 ### İlk okunacak yerler
 
-1. B6.1'in taslak modeli ve kuralları: [ADR 0031](../architecture/adr/0031-evidence-grounded-template-drafts.md), [API sözleşmesi](../api/contract.md#kaynaklar), [veri modeli](../database/data-model.md#zorunlu-bütünlük). Düzenleme gövde kuralını gevşeteceği için ADR 0031'i değiştiren yeni bir ADR gerekir. [Teknik borç D12](../engineering/technical-debt.md) ortak kullanılabilirlik kuralını anar.
-2. [Taslak inceleme](../design/experience-spec.md#taslak-inceleme), [ürün](../../PRODUCT.md), [tasarım](../../DESIGN.md) ve [prospect-ui becerisi](../../.agents/skills/prospect-ui/SKILL.md). Kodda başlangıç noktaları [taslak ekranı](../../apps/web/src/workspace/draft-review.tsx) ve [`reviewDraft`](../../packages/domain/src/draft.ts).
-3. [Test stratejisi](../testing/strategy.md) ve mevcut [DB testi](../../scripts/test-database.mjs) ile [tarayıcı testi](../../apps/web/tests/demo.spec.ts).
+1. [Veri saklama kararı](../architecture/adr/0018-retention.md), [veri modeli](../database/data-model.md#zorunlu-bütünlük) ve [API sözleşmesi](../api/contract.md#kaynaklar).
+2. [İşleyici ve geç yazma sınırı](../architecture/adr/0028-local-fixture-research-worker.md), [B6.1 taslak kayıtları](../architecture/adr/0031-evidence-grounded-template-drafts.md) ve [B6.2 sürümleri](../architecture/adr/0032-versioned-draft-edit-and-export.md).
+3. [Ekran şartnamesi](../design/experience-spec.md), [ürün](../../PRODUCT.md), [tasarım](../../DESIGN.md) ve [prospect-ui becerisi](../../.agents/skills/prospect-ui/SKILL.md). Testler için [veri tabanı](../../scripts/test-database.mjs) ve [tarayıcı](../../apps/web/tests/demo.spec.ts) başlangıç noktalarıdır.
 
 ### Kabul ölçütleri
 
-- Düzenleme konu ve gövdeyi kaydeder, sürüm denetimiyle eşzamanlı düzenlemede 409 verir ve kaydedilmemiş içerik kaybolmaz. Düzenlenmiş metinde bir firma cümlesinin dayanağı belirsizleşirse bu görünür biçimde işaretlenir. Dayanaksız yeni firma iddiası kabul edilmez.
-- Kopyalama yalnız **Hazır** taslakta çalışır. **İnceleme gerekli** taslak (B6.1'de dayanağın süresi dolmuş) kopyalanamaz ve dışa aktarılamaz. Kopyalamadan sonra somut onay görünür. Otomatik gönderim yoktur.
-- CSV yalnız izinli alanları ve seçili, kullanıcının kendi çalışma alanındaki taslakları içerir. `=`, `+`, `-`, `@`, sekme ve satır başı ile başlayan hücreler etkisizleştirilir. Alıcı adresi alanı yoktur. İkinci örnek hesap başkasının taslağını düzenleyemez, kopyalayamaz veya dışa aktaramaz.
-- DB ve tarayıcı testleri geçici veri tabanında geçer. Masaüstü ve 390 pikselde düzenleme, kopyalama, dışa aktarma ve klavye doğrulanır. Örnek akış yerelde kalır.
+- Silme oturuma bağlı çalışır. İkinci örnek hesap başka çalışma alanındaki araştırmayı silemez. Aynı istek tekrar geldiğinde veri veya kota ikinci kez değişmez.
+- Silme, ilişkili aday, gözlem, taslak ve dayanak kayıtlarını kapsar. Araştırma verisi eski bir işleyici denemesiyle geri gelmez. Kullanım ve kayıt saklama davranışı veri sözleşmesine göre doğrulanır.
+- Geçici veri tabanında silme ile işleyici yayınına ait yarış sınanır. Masaüstü ve 390 pikselde silme onayı ve son durum klavyeyle kullanılabilir.
 
 ## Devam ve devir
 

@@ -4,7 +4,7 @@
 
 Prospect, küçük ajanslar ve bağımsız B2B hizmet sağlayıcıları için kanıta dayalı bir firma araştırma prototipi. Bir hizmet teklifinden yola çıkar, örnek adayları sürümlenmiş kurallarla puanlar ve her puan katkısını dayandığı gözleme bağlar.
 
-**Çalışan kapsam · M1 B6.1** — örnek hesap, teklif sürümleri, yerel araştırma, aday sıralaması, kanıt paneli ve kanıta bağlı tek yerel şablon taslağı. Taslak düzenleme, kopyalama, CSV ve silme B6.2–B6.3 kapsamında. [Yol haritası](docs/product/roadmap.md)
+**Yerel demo · M1 B6.2** — örnek hesap, teklif sürümleri, yerel araştırma, aday sıralaması ve kanıt paneli. Taslağın konusu, kapanışı ve kanıt sırası düzenlenebilir. Güncel taslak panoya veya CSV dosyasına alınabilir. [Yol haritası](docs/product/roadmap.md)
 
 ## Yerel demoyu çalıştır
 

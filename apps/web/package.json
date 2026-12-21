@@ -10,7 +10,7 @@
     "format:check": "prettier --check src scripts tests package.json tsconfig.json *.config.* ../../scripts/demo-stack.mjs ../../scripts/test-database.mjs ../../scripts/local-token.mjs",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "node --import ./scripts/disable-telemetry.mjs ./node_modules/next/dist/bin/next typegen && tsc --noEmit",
-    "test": "node --test tests/demo-config.test.ts",
+    "test": "node --test tests/*.test.ts",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {

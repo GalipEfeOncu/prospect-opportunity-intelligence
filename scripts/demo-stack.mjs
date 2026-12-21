@@ -353,6 +353,8 @@ async function testBrowser() {
               PROSPECT_SUPABASE_URL: origin,
               PROSPECT_SUPABASE_ANON_KEY: anonKey,
               PROSPECT_DEMO_PASSWORD: owners[0].password,
+              PROSPECT_TEST_SECOND_EMAIL: owners[1].email,
+              PROSPECT_TEST_SECOND_PASSWORD: owners[1].password,
             },
             stdio: "inherit",
           },

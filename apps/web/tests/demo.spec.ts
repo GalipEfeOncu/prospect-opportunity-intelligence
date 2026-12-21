@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import { readDemoConfig } from "../src/server/demo-config.ts";
 import { testDatabase } from "./stack-sql.ts";
 
@@ -197,9 +198,7 @@ test("creates and versions an offer, retries one research request, and keeps set
     page.getByText("Sentetik örnek · Yerel şablon · Hiçbir yere gönderilmez"),
   ).toBeVisible();
   await expect(page.locator(".run-status")).toHaveText("Hazır");
-  await expect(
-    page.getByRole("button", { name: /gönder|kopyala/i }),
-  ).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /gönder/i })).toHaveCount(0);
   const draftText = page.locator(".draft-body");
   await expect(draftText).toContainText(
     "Merhaba Örnek Ritim Hareket Atölyesi ekibi,",
@@ -253,6 +252,135 @@ test("creates and versions an offer, retries one research request, and keeps set
     "Merhaba Örnek Ritim Hareket Atölyesi ekibi,",
   );
 
+  const draftId = new URL(draftUrl).pathname.split("/").at(-1)!;
+  const editDraft = page.getByRole("button", { name: "Taslağı düzenle" });
+  await editDraft.focus();
+  await page.keyboard.press("Enter");
+  const form = page.getByRole("form", { name: "Taslağı düzenle" });
+  const draftSubject = form.getByRole("combobox", {
+    name: "Konu",
+    exact: true,
+  });
+  const draftClosing = form.getByRole("combobox", {
+    name: "Kapanış",
+    exact: true,
+  });
+  await expect(draftSubject).toBeFocused();
+  await draftSubject.selectOption("meeting");
+  await draftClosing.selectOption("details");
+  await form
+    .getByRole("button", { name: "1. cümleyi aşağı al", exact: true })
+    .click();
+  await expect(form.getByRole("checkbox").first()).not.toHaveAccessibleName(
+    /Seanslarımız/,
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.screenshot({
+    path: info.outputPath("draft-edit.png"),
+    fullPage: true,
+  });
+  await form.getByRole("button", { name: "Taslağı kaydet" }).click();
+  await expect(page.getByRole("status")).toContainText("Taslak kaydedildi");
+  await expect(draftText).toContainText(
+    "Dilerseniz ayrıntıları kısa bir görüşmede paylaşabilirim.",
+  );
+  const editedBody = await draftText.innerText();
+  expect(
+    editedBody.indexOf("Randevu taleplerini telefonla alıyoruz."),
+  ).toBeLessThan(editedBody.indexOf("Seanslarımız randevuyla yapılır."));
+  await expect(
+    page.getByText(`${name} için görüşme önerisi`, { exact: true }),
+  ).toBeVisible();
+
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], {
+    origin: baseURL,
+  });
+  await page.getByRole("button", { name: "Taslağı kopyala" }).click();
+  await expect(page.getByRole("status")).toContainText("panoya kopyalandı");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    `${name} için görüşme önerisi`,
+  );
+
+  const exportUrl = `${baseURL}/api/v1/exports`;
+  const exportInput = {
+    run_id: firstAcceptedId,
+    draft_ids: [draftId],
+    format: "csv",
+  };
+  expect((await request.post(exportUrl, { data: exportInput })).status()).toBe(
+    401,
+  );
+  const secondSession = await request.post(
+    `${config.origin}/auth/v1/token?grant_type=password`,
+    {
+      headers: { apikey: config.anonKey },
+      data: {
+        email: process.env.PROSPECT_TEST_SECOND_EMAIL,
+        password: process.env.PROSPECT_TEST_SECOND_PASSWORD,
+      },
+    },
+  );
+  expect(secondSession.status()).toBe(200);
+  const secondToken = (await secondSession.json()).access_token;
+  const secondExport = await request.post(exportUrl, {
+    headers: { Cookie: `prospect-demo-session=${secondToken}` },
+    data: exportInput,
+  });
+  expect(secondExport.status()).toBe(401);
+  expect(
+    (
+      await page.request.post(exportUrl, {
+        data: {
+          ...exportInput,
+          run_id: "00000000-0000-4000-8000-000000000000",
+        },
+      })
+    ).status(),
+  ).toBe(404);
+  await page
+    .getByRole("link", { name: "Araştırmanın taslaklarına dön" })
+    .click();
+  const draftsList = page.getByRole("region", {
+    name: "Araştırmanın taslakları",
+  });
+  await draftsList
+    .getByRole("checkbox", { name: /Örnek Ritim Hareket Atölyesi/ })
+    .check();
+  const downloadPromise = page.waitForEvent("download");
+  await draftsList
+    .getByRole("button", { name: "Seçilenleri CSV indir" })
+    .click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("prospect-taslaklar.csv");
+  const csv = await readFile(await download.path(), "utf8");
+  expect(csv).toContain('"Firma","Konu","Gövde","Teklif sürümü","Veri kökeni"');
+  expect(csv).toContain(`${name} için görüşme önerisi`);
+  expect(csv).toContain('"synthetic"');
+
+  await page.goto(draftUrl);
+  await editDraft.click();
+  await draftClosing.selectOption("meeting");
+  const otherEdit = await page.request.patch(
+    `${baseURL}/api/v1/drafts/${draftId}`,
+    {
+      headers: { "If-Match": '"2"' },
+      data: {
+        subject_style: "meeting",
+        closing_style: "details",
+        positions: [1, 2, 3, 4],
+      },
+    },
+  );
+  expect(otherEdit.status()).toBe(200);
+  await form.getByRole("button", { name: "Taslağı kaydet" }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "başka bir oturumda değişti" }),
+  ).toBeVisible();
+  await expect(draftClosing).toHaveValue("meeting");
+  await form.getByRole("button", { name: "Vazgeç" }).click();
+
   testDatabase(`
     update public.research_observation
     set observation = jsonb_set(observation, '{observedAt}', to_jsonb((observation->>'observedAt')::numeric - 2678400000))
@@ -261,6 +389,19 @@ test("creates and versions an offer, retries one research request, and keeps set
   `);
   await page.reload();
   await expect(page.locator(".run-status")).toHaveText("İnceleme gerekli");
+  await expect(
+    page.getByRole("button", { name: "Taslağı kopyala" }),
+  ).toBeDisabled();
+  expect(
+    (await page.request.post(exportUrl, { data: exportInput })).status(),
+  ).toBe(422);
+  expect(
+    (
+      await page.request.post(exportUrl, {
+        data: { ...exportInput, format: "clipboard", revision: 3 },
+      })
+    ).status(),
+  ).toBe(422);
   await expect(page.getByRole("status")).toContainText(
     "bazı dayanakları artık güncel değil",
   );

@@ -2,6 +2,11 @@
 
 Notable repository and product changes, newest first. Keep entries factual and user-visible; use `MEMORY.md` for session detail.
 
+## 2026-12-21 — M1 B6.2 taslak düzenleme ve çıktı
+
+- Yerel taslakta konu, kapanış ve kanıt cümlelerinin seçimi düzenlenebilir. Sürüm çakışmasında ekrandaki seçimler korunur.
+- Hazır taslak panoya kopyalanabilir. Aynı araştırmanın seçili hazır taslakları yalnız izinli alanlarla, hücre formüllerine karşı korunan CSV olarak indirilir. [ADR 0032](docs/architecture/adr/0032-versioned-draft-edit-and-export.md)
+
 ## 2026-12-20 — M1 B6.1 kanıta bağlı taslak
 
 - Aday panelinden tek yerel şablon taslağı hazırlanır ve önizlenir. Her cümle kayıtlı bir gözleme veya araştırmanın sabit teklif sürümüne bağlıdır. Taslak gönderilmez.

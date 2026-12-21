@@ -696,6 +696,64 @@ legend small {
   align-items: center;
   min-height: 44px;
 }
+.draft-actions,
+.draft-list {
+  margin-block: 16px;
+}
+.draft-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.draft-editor {
+  display: grid;
+  gap: 16px;
+  max-width: 44rem;
+}
+.draft-options {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.draft-options legend {
+  font-weight: 600;
+}
+.draft-order {
+  list-style: none;
+  padding: 0;
+}
+.draft-order li {
+  border-top: 1px solid var(--border);
+  padding-block: 8px;
+}
+.draft-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-block: 10px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.draft-choice input {
+  width: 1rem;
+  height: 1rem;
+  margin: 3px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.draft-choice small {
+  display: block;
+  color: var(--muted);
+}
+.draft-order a {
+  display: inline-block;
+  padding-block: 8px;
+}
+.draft-editor select {
+  max-width: 100%;
+}
 
 .evidence-observation {
   border-top: 1px solid var(--border);

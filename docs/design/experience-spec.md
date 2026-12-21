@@ -30,6 +30,8 @@ Firma listesi → düzenlenebilir konu/gövde → bağlı kanıt. Her taslak dur
 
 **B6.1 önizleme.** Aday kanıt panelinde **Taslak** bölümü, kullanılabilir gözlem varsa **Taslak hazırla**, varsa **Taslağı aç** gösterir. Kullanılabilir gözlem yoksa neden bir uyarıyla açıklanır ve taslak oluşmaz. Önizleme sayfası konu ve gövdeyi, “Sentetik örnek · Yerel şablon · Hiçbir yere gönderilmez” satırını ve **Dayanaklar** listesini gösterir. Her cümle kaynak adresi, kontrol zamanı ve **Kanıtı göster** bağlantısıyla (bağlı gözleme) ya da sabit teklif sürümüyle gösterilir. Durum etiketi **Hazır** veya **İnceleme gerekli**dir. Dayanağın süresi taslak oluştuktan sonra dolarsa taslak açıldığında **İnceleme gerekli** olur, sayfa başında açıklama çıkar ve ilgili cümle **Kanıtın süresi geçti** ya da **Kanıt kullanılamıyor** diye işaretlenir. Metin değişmez ve gizlenmez. Güncel taslak için araştırma yeniden çalıştırılır. [ADR 0031](../architecture/adr/0031-evidence-grounded-template-drafts.md)
 
+**B6.2 düzenleme ve çıktı.** **Taslağı düzenle** konu ve kapanış seçeneklerini ve kanıt cümlelerinin sırasını açar. Eski dayanak seçim listesinde işaretlenir. Kaydetme çakışırsa seçimler korunur ve yeni sürüm ayrı sekmede açılabilir. **Taslağı kopyala** kaydedilmiş hazır metni panoya yazar. Araştırma altındaki **Araştırmanın taslakları** bölümü seçili taslakları CSV olarak indirir. Sunucu, kopyalama ve indirme sırasında güncelliği yeniden denetler. [ADR 0032](../architecture/adr/0032-versioned-draft-edit-and-export.md)
+
 ## Zorunlu durumlar
 
 - Kaynak izni/plan yok: neden + kullanılabilir manuel domain yolu; görünmez hata veya sahte sonuç yok.

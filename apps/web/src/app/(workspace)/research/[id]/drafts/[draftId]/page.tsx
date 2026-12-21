@@ -18,5 +18,5 @@ export default async function DraftPage({
   if (!isUuid(id) || !isUuid(draftId)) notFound();
   const draft = await getDraft(workspace, id, draftId);
   if (!draft) notFound();
-  return <DraftReview draft={draft} runPath={`/research/${id}`} />;
+  return <DraftReview draft={draft} runId={id} />;
 }

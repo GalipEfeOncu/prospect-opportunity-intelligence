@@ -2,10 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isUuid } from "../../../../server/form-api";
 import {
-  getCandidateDraftId,
   getCandidates,
   getObservations,
   getResearch,
+  getResearchDrafts,
   requireDemoWorkspace,
 } from "../../../../server/workspace-data";
 import { regionName, runLabels } from "../../../../workspace/fields";
@@ -14,6 +14,7 @@ import {
   CandidateList,
 } from "../../../../workspace/research-results";
 import { ResearchProgress } from "../../../../workspace/research-progress";
+import { DraftList } from "../../../../workspace/draft-list";
 
 export const metadata = { title: "Araştırma ayrıntısı" };
 
@@ -44,7 +45,12 @@ export default async function ResearchDetail({
   const run = await getResearch(workspace, id);
   if (!run) notFound();
   const active = ["queued", "discovering", "analyzing"].includes(run.state);
-  const candidates = active ? [] : await getCandidates(workspace, id);
+  const [candidates, drafts] = active
+    ? [[], []]
+    : await Promise.all([
+        getCandidates(workspace, id),
+        getResearchDrafts(workspace, id),
+      ]);
   const reviewed = candidates.filter((item) => item.assessment).length;
   const eligible = candidates.filter(
     (item) => item.assessment?.eligibleForHighFit,
@@ -54,9 +60,12 @@ export default async function ResearchDetail({
   const observations = selected
     ? await getObservations(workspace, id, selected.id)
     : [];
-  const draftId = selected
-    ? await getCandidateDraftId(workspace, id, selected.id)
-    : null;
+  const draftId =
+    drafts.find(({ candidate_id }) => candidate_id === selected?.id)?.id ??
+    null;
+  const candidateNames = new Map(
+    candidates.map((candidate) => [candidate.id, candidate.name]),
+  );
   const runPath = `/research/${id}`;
   return (
     <>
@@ -151,6 +160,16 @@ export default async function ResearchDetail({
             </>
           )}
         </section>
+      )}
+      {drafts.length > 0 && (
+        <DraftList
+          runId={id}
+          drafts={drafts.map((draft) => ({
+            id: draft.id,
+            subject: draft.subject,
+            name: candidateNames.get(draft.candidate_id) ?? "Aday taslağı",
+          }))}
+        />
       )}
     </>
   );

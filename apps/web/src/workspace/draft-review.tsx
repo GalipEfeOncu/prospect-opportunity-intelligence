@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { DraftClaimState } from "@prospect/domain";
 import type { ResearchDraft } from "../server/workspace-data";
+import { DraftEditor } from "./draft-editor";
 
 const stateLabels: Record<DraftClaimState, string> = {
   offer_version: "Sabit teklif sürümü",
@@ -16,16 +17,23 @@ const formattedDate = new Intl.DateTimeFormat("tr-TR", {
 
 export function DraftReview({
   draft,
-  runPath,
+  runId,
 }: {
   draft: ResearchDraft;
-  runPath: string;
+  runId: string;
 }) {
+  const runPath = `/research/${runId}`;
   const candidatePath = `${runPath}?candidate=${draft.candidateId}`;
   const states = new Map(
     draft.review.claims.map(({ position, state }) => [position, state]),
   );
   const ready = draft.review.status === "ready";
+  const visibleClaims = draft.positions.flatMap((position) =>
+    draft.claims.filter((claim) => claim.position === position),
+  );
+  visibleClaims.push(
+    ...draft.claims.filter(({ subject }) => subject === "offer"),
+  );
   return (
     <>
       <Link className="back-link" href={`${candidatePath}#candidate-evidence`}>
@@ -46,8 +54,8 @@ export function DraftReview({
       {!ready && (
         <p className="notice" role="status">
           Bu taslağın bazı dayanakları artık güncel değil. Metin olduğu gibi
-          duruyor ve ilgili cümleler aşağıda işaretli. Güncel bir taslak için
-          araştırmayı yeniden çalıştır.
+          duruyor ve ilgili cümleler aşağıda işaretli. Eski cümleyi çıkar veya
+          yeni dayanak bulmak için araştırmayı yeniden çalıştır.
         </p>
       )}
       <section className="panel draft-panel" aria-labelledby="draft-text-title">
@@ -59,12 +67,16 @@ export function DraftReview({
           </div>
         </dl>
         <p className="draft-body">{draft.body}</p>
+        <DraftEditor draft={draft} runId={runId} />
         <p className="evidence-caption">
           Teklif: {draft.offer.name} · Sürüm {draft.offer.version} · Oluşturuldu{" "}
           <time dateTime={new Date(draft.createdAt).toISOString()}>
             {formattedDate.format(new Date(draft.createdAt))}
           </time>
         </p>
+        <Link href={`${runPath}#run-drafts`}>
+          Araştırmanın taslaklarına dön
+        </Link>
       </section>
       <section
         className="panel draft-panel"
@@ -76,7 +88,7 @@ export function DraftReview({
           sürümüne bağlıdır.
         </p>
         <ol className="draft-claims">
-          {draft.claims.map(({ position, subject, text, observation }) => {
+          {visibleClaims.map(({ position, subject, text, observation }) => {
             const state = states.get(position) ?? "unavailable";
             return (
               <li key={position} data-state={state}>

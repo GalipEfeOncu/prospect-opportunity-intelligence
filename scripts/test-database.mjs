@@ -387,6 +387,7 @@ export async function runDatabaseChecks(
       "20261211000300",
       "20261220000000",
       "20261221000000",
+      "20261221000100",
     ].join("\n"),
   );
   assert.equal(counts(stack, a.tenantId), "1|1|1|4");
@@ -1125,5 +1126,61 @@ export async function runDatabaseChecks(
   );
   console.log(
     "✓ Evidence that expires after creation leaves the stored draft unchanged for the app to flag",
+  );
+
+  const revise = (workspace, overrides = {}) =>
+    workspace.db("rpc/revise_candidate_draft", {
+      method: "POST",
+      body: JSON.stringify({
+        p_tenant_id: workspace.tenantId,
+        p_draft_id: draftId,
+        p_expected_revision: 1,
+        p_subject_style: "meeting",
+        p_closing_style: "details",
+        p_positions: [2],
+        ...overrides,
+      }),
+    });
+  rejected(await revise(b), 404, "draft_not_found");
+  rejected(
+    await revise(b, { p_tenant_id: a.tenantId }),
+    404,
+    "workspace_not_found",
+  );
+  rejected(await revise(a, { p_positions: [2, 2] }), 422, "invalid_draft_edit");
+  rejected(await revise(a, { p_positions: [3] }), 422, "invalid_draft_edit");
+  rejected(
+    await revise(a, { p_positions: [1, 2] }),
+    422,
+    "draft_evidence_required",
+  );
+  const edits = await Promise.all([revise(a), revise(a)]);
+  assert.deepEqual(edits.map(({ status }) => status).sort(), [200, 409]);
+  assert.deepEqual(edits.find(({ status }) => status === 200).body, {
+    revision: 2,
+  });
+  rejected(
+    edits.find(({ status }) => status === 409),
+    409,
+    "draft_version_conflict",
+  );
+  const [edited] = (
+    await a.db(
+      `research_draft?select=revision,body,subject,selected_positions&id=eq.${draftId}`,
+    )
+  ).body;
+  assert.equal(edited.revision, 2);
+  assert.equal(edited.subject, "Randevu Talebi A için görüşme önerisi");
+  assert.deepEqual(edited.selected_positions, [2]);
+  assert.ok(edited.body.includes(sources.usable[1].excerpt));
+  assert.ok(!edited.body.includes(sources.usable[0].excerpt));
+  assert.ok(
+    edited.body.includes(
+      "Dilerseniz ayrıntıları kısa bir görüşmede paylaşabilirim.",
+    ),
+  );
+  assert.equal(claimCount(), "8");
+  console.log(
+    "✓ Draft revision is tenant-scoped, uses current original claims and rejects simultaneous stale writes",
   );
 }
