@@ -6,6 +6,7 @@ Notable repository and product changes, newest first. Keep entries factual and u
 
 - Aday panelinden tek yerel şablon taslağı hazırlanır ve önizlenir. Her cümle kayıtlı bir gözleme veya araştırmanın sabit teklif sürümüne bağlıdır. Taslak gönderilmez.
 - İstemci metin gönderemez. Metin veri tabanında kayıtlı gözlemden üretilir, uydurma veya eski dayanak reddedilir. Dayanağın süresi sonradan dolarsa taslak **İnceleme gerekli** olarak açılır. [ADR 0031](docs/architecture/adr/0031-evidence-grounded-template-drafts.md)
+- Dört tam uzunlukta gözlem alıntısı şablona sığar. Veri tabanı sonraki taslak ve dayanak yazmalarında da metin bütünlüğünü korur.
 
 ## 2026-12-16 — GitHub depo düzeni
 

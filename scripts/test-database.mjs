@@ -380,7 +380,14 @@ export async function runDatabaseChecks(
     stack.sql(
       "select version from supabase_migrations.schema_migrations order by version;",
     ),
-    "20261211000000\n20261211000100\n20261211000200\n20261211000300\n20261220000000",
+    [
+      "20261211000000",
+      "20261211000100",
+      "20261211000200",
+      "20261211000300",
+      "20261220000000",
+      "20261221000000",
+    ].join("\n"),
   );
   assert.equal(counts(stack, a.tenantId), "1|1|1|4");
   assert.equal(counts(stack, b.tenantId), "2|2|2|5");
@@ -651,11 +658,25 @@ export async function runDatabaseChecks(
       ),
     ],
     race: [
-      evidence(ids.race, "market", "Elazığ'da randevulu hizmet veriyoruz."),
+      evidence(
+        ids.race,
+        "appointment_service",
+        "Örnek randevu hizmeti.".padEnd(1000, "a"),
+      ),
+      evidence(
+        ids.race,
+        "manual_intake",
+        "Örnek telefon randevusu.".padEnd(1000, "b"),
+      ),
+      evidence(
+        ids.race,
+        "market",
+        "Örnek Elazığ pazar gözlemi.".padEnd(1000, "c"),
+      ),
       evidence(
         ids.race,
         "intake_issue",
-        "İki kontrolde rezervasyon bağlantısı 404 verdi.",
+        "İki kontrolde rezervasyon bağlantısı 404 verdi.".padEnd(1000, "d"),
         {
           signal: { kind: "intake_issue", repeatedStatus: 404 },
           source: { kind: "public_get_check" },
@@ -807,8 +828,26 @@ export async function runDatabaseChecks(
     true,
   ]);
   assert.equal(draftCount(), "2");
-  assert.equal(claimCount(), "6");
+  assert.equal(claimCount(), "8");
+  const longDraftId = raceOne.body.draft_id;
+  const longDraft = await a.db(
+    `research_draft?select=body&id=eq.${longDraftId}`,
+  );
+  assert.equal(longDraft.status, 200);
+  assert.ok(longDraft.body[0].body.length > 4000);
+  const longClaims = await a.db(
+    `research_draft_claim?select=text&draft_id=eq.${longDraftId}&subject=eq.company&order=position`,
+  );
+  assert.equal(longClaims.status, 200);
+  assert.deepEqual(
+    longClaims.body.map(({ text }) => text),
+    sources.race.map(({ excerpt }) => excerpt),
+  );
+  for (const { excerpt } of sources.race) {
+    assert.ok(longDraft.body[0].body.includes(excerpt));
+  }
   console.log("✓ Two simultaneous draft requests create one draft");
+  console.log("✓ Four maximum-length evidence excerpts are stored in full");
 
   rejected(
     await createDraft(b, ids.usable, { p_tenant_id: a.tenantId }),
@@ -987,6 +1026,44 @@ export async function runDatabaseChecks(
     ),
     "draft_claim_immutable",
   );
+  const draftScope = `tenant_id = '${a.tenantId}' and id = '${draftId}'`;
+  const claimScope = `tenant_id = '${a.tenantId}' and draft_id = '${draftId}'`;
+  const deleteFirstClaim = `delete from public.research_draft_claim where ${claimScope} and position = 1`;
+  assert.equal(
+    attempt(
+      `update public.research_draft set subject = 'Başka konu' where ${draftScope}`,
+    ),
+    "draft_not_rendered_from_claims",
+  );
+  assert.equal(
+    attempt(
+      `update public.research_draft set body = 'Başka gövde' where ${draftScope}`,
+    ),
+    "draft_not_rendered_from_claims",
+  );
+  assert.equal(
+    attempt(
+      insertClaim(9, "company", ids.usable, real.observation.id, real.excerpt),
+    ),
+    "draft_not_rendered_from_claims",
+  );
+  assert.equal(attempt(deleteFirstClaim), "draft_not_rendered_from_claims");
+  assert.equal(
+    attempt(
+      `update public.research_draft set body = public.render_draft_body(
+        'Örnek Taslak Atölyesi', 'Randevu Talebi A', array[$t$${sources.usable[1].excerpt}$t$],
+        'Randevu taleplerini WhatsApp üzerinden düzenler.') where ${draftScope}`,
+      deleteFirstClaim,
+    ),
+    "accepted",
+  );
+  assert.equal(
+    attempt(
+      `delete from public.research_draft_claim where ${claimScope}`,
+      `delete from public.research_draft where ${draftScope}`,
+    ),
+    "accepted",
+  );
   const forged = (body, withClaims = true) => [
     `insert into public.research_draft (tenant_id, id, run_id, candidate_id, offer_version_id, subject, body, generation_method, data_origin)
      values ('${a.tenantId}', '${draftUuid(50)}', '${draftRunId}', '${ids.excluded}', '${offerA}', 'Randevu Talebi A hakkında kısa bir not', ${body}, 'template', 'synthetic')`,
@@ -1022,7 +1099,7 @@ export async function runDatabaseChecks(
     true,
   );
   assert.equal(draftCount(), "2");
-  assert.equal(claimCount(), "6");
+  assert.equal(claimCount(), "8");
   assert.equal(
     stack.sql(
       `select text from public.research_draft_claim where draft_id = '${draftId}' and position = 1;`,
@@ -1030,7 +1107,7 @@ export async function runDatabaseChecks(
     "Seanslarımız randevuyla yapılır.",
   );
   console.log(
-    "✓ Invented, stale, refuting, cross-candidate, edited and mis-rendered text is rejected at the data boundary",
+    "✓ The transaction keeps the stored draft and its claims consistent after inserts, updates and deletes",
   );
 
   stack.sql(`
