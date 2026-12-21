@@ -1,0 +1,62 @@
+name: prospect-local-demo
+
+services:
+  db:
+    image: public.ecr.aws/supabase/postgres:17.12.0.006@sha256:1fe65f6411963e7aee04b9bbf4dbec784879cf179e447ca54b040454bb01e6a7
+    command: [postgres, -D, /etc/postgresql, -c, log_statement=none]
+    environment:
+      POSTGRES_PASSWORD: ${PROSPECT_DB_PASSWORD}
+      POSTGRES_USER: supabase_admin
+      POSTGRES_DB: postgres
+      POSTGRES_HOST: /var/run/postgresql
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-prospect-roles.sql:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, supabase_admin, -d, postgres]
+      interval: 2s
+      timeout: 2s
+      retries: 45
+
+  auth:
+    image: public.ecr.aws/supabase/gotrue:v2.199.0@sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      API_EXTERNAL_URL: http://127.0.0.1:54321
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${PROSPECT_DB_PASSWORD}@db:5432/postgres
+      GOTRUE_SITE_URL: http://127.0.0.1:3000
+      GOTRUE_DISABLE_SIGNUP: "true"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_JWT_SECRET: ${PROSPECT_JWT_SECRET}
+      GOTRUE_JWT_EXP: 900
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+
+  rest:
+    image: public.ecr.aws/supabase/postgrest:v16.7@sha256:0afce71736e4864fddcfe3c77b8cea5861e62252dba3639dc449ebfea6c643b4
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${PROSPECT_DB_PASSWORD}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${PROSPECT_JWT_SECRET}
+
+  gateway:
+    image: docker.io/library/nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5
+    depends_on: [auth, rest]
+    ports:
+      - "127.0.0.1:${PROSPECT_GATEWAY_PORT:-54321}:8080"
+    volumes:
+      - ./gateway.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  pgdata:

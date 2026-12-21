@@ -1,6 +1,6 @@
-# Önceden tanımlı değerlendirme protokolü v1
+# Önceden tanımlı değerlendirme protokolü v2
 
-Durum: plan, sonuç yok. Tarih 2026-10-05. İlk aile: appointment-intake-v1.
+Durum: plan, sonuç yok. Tarih 2026-10-07. v2 değişikliği: kullanıcı tercihiyle eski model karşılaştırması kaldırıldı; ücretsiz B temel yöntemi ve C altında OpenAI adayı korundu. Henüz deney yapılmadığından sonuç sonrası ölçüt değişimi yok. İlk aile: appointment-intake-v1.
 
 ## Sorular
 
@@ -20,7 +20,7 @@ Olgu destekli/desteksiz/kararsız ve hizmet uygun/uygunsuz/yetersiz. İnsan değ
 
 ## Karşılaştırmalar
 
-A: sektör/bölge eşlemesi. B: aynı adaylarda deterministik çıkarma+rubric. C: aynı adaylarda kurallar+AI çıkarma+aynı rubric. GPT-6 Luna ve Gemini 3.5 Flash-Lite C altında aynı veri/prompt amacı/bütçeyle karşılaştırılır. Taslak: genel teklif şablonu vs kanıtlı taslak; isimler/gösterim sırası körlenir. Keşif etkisi, sıralama etkisinden ayrı raporlanır.
+A: sektör/bölge eşlemesi. B: aynı adaylarda deterministik çıkarma+rubric. C: aynı adaylarda kurallar+AI çıkarma+aynı rubric. C için canlı aday GPT-6 Luna; Gemini deney/fallback kapsamı dışıdır (ADR0020). B ve C aynı adaylar ve aynı rubric ile karşılaştırılır; çok sağlayıcı kullanmak şart değildir. M1de C için fixture kullanımı gerçek AI ölçümü sayılmaz; M2 canlı deney yapılmadan RQ2 yanıtlandı denmez. Taslak: genel teklif şablonu vs kanıtlı taslak; isimler/gösterim sırası körlenir. Keşif etkisi, sıralama etkisinden ayrı raporlanır.
 
 ## Ölçüler ve teknik kapı
 

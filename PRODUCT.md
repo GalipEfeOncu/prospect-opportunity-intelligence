@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Delegated: kullanıcı 2026-10-05te teknoloji ve profesyonel UI/UX seçimini agent'a bıraktı. [ADR dizini](docs/architecture/adr/README.md) geçerli; kurulum henüz yok.
+Yerel uygulama Next.js, TypeScript ve Supabase kullanır. Teknoloji ve ekran kararları [ADR dizininde](docs/architecture/adr/README.md) kayıtlıdır.
 
 ## Users
 
@@ -28,7 +28,7 @@ Araştırma ve karşılaştırma masaüstünde; sonuç inceleme/düzenleme dar e
 
 ## Capabilities and Constraints
 
-İlk aile randevu talebi toplama/WhatsApp yönlendirme. Uygunluk satın alma yüzdesi değil. Gönderim/kişi email toplama yok. Denemede uçtan uca akış ve birkaç draft var. Bütün bunlar hedef davranış; mevcut uygulama yok.
+İlk aile randevu talebi toplama ve WhatsApp yönlendirmedir. B5'e kadar yerel teklif, araştırma, sentetik sonuç ve kanıt paneli çalışır. Taslak ve dışa aktarma [sonraki M1 adımlarında](docs/product/implementation-backlog.md) yer alır.
 
 ## Brand Commitments
 
@@ -36,7 +36,7 @@ Kullanıcı: profesyonel layout, açık hiyerarşi, tutarlı renkler; klasik AI 
 
 ## Evidence on Hand
 
-Araştırma/ADR belgeleri var; müşteri, gerçek değerlendirme sonucu, testimonial, ekran veya canlı demo yok. Örnekler sentetik işaretlenmeli.
+Yerel ekranlarda sentetik demo işareti görünür. Tarayıcı testlerinin kapsamı [test stratejisinde](docs/testing/strategy.md) kayıtlıdır. Müşteri ve pazar doğrulaması kendi aşamalarında yürütülür.
 
 ## Product Principles
 

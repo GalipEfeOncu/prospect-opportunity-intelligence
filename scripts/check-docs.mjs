@@ -1,6 +1,6 @@
 // Repository document validation only; this does not test an application.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -16,7 +16,7 @@ function walk(directory) {
 const markdown = walk(root).filter((path) => path.endsWith('.md'));
 let links = 0;
 for (const path of markdown) {
-  const name = relative(root, path);
+  const name = relative(root, path).split(sep).join('/');
   const body = readFileSync(path, 'utf8');
   const prose = body.replace(/```[\s\S]*?```/g, '');
   for (const match of prose.matchAll(/\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g)) {
@@ -45,12 +45,13 @@ for (const path of markdown) {
     }
   }
 }
-const adrs = markdown.filter((path) => /\/adr\/\d{4}-.+\.md$/.test(path));
-const index = readFileSync(join(root, 'docs/architecture/adr/README.md'), 'utf8');
+const adrDirectory = join(root, 'docs', 'architecture', 'adr');
+const adrs = markdown.filter((path) => dirname(path) === adrDirectory && /^\d{4}-.+\.md$/.test(basename(path)));
+const index = readFileSync(join(adrDirectory, 'README.md'), 'utf8');
 const ids = new Set();
 for (const path of adrs) {
   const body = readFileSync(path, 'utf8');
-  const name = path.split('/').at(-1);
+  const name = basename(path);
   const id = name.slice(0, 4);
   if (ids.has(id)) errors.push(`Duplicate ADR ID: ${id}`);
   ids.add(id);

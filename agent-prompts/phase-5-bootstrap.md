@@ -6,7 +6,7 @@ M0 docs/ADRs, PRODUCT, DESIGN.
 
 ## İş
 
-Runtime pin/lockfile koru. Next/TypeScript strict, gerekli UI/test/DB araçlarını tam sürümle ekle; dependency gerekçesi/lisans/advisory kontrolü. Local Supabase; fixture provider varsayılan.
+Runtime pin/lockfile koru. Next/TypeScript strict, gerekli UI/test/DB araçlarını tam sürümle ekle; dependency gerekçesi/lisans/advisory kontrolü. Local Supabase; fixture provider varsayılan. ADR0020/0021 ve docs/architecture/execution-profiles.md zorunlu: Gemini yok; kurulum sonrası ücretsiz/internetsiz sunum, aynı domain/API/SQL, yerel görevler ve şablon taslak. Dış secret/font/CDN/telemetry zorunlu bağımlılığı ekleme; olmayan dev/demo komutunu varmış gibi yazma.
 
 ## Çıktı
 

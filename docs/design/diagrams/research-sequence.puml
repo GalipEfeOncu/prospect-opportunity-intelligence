@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontColor #17212B
+skinparam sequenceArrowColor #526171
+skinparam sequenceParticipantBorderColor #0F655B
+skinparam sequenceParticipantBackgroundColor #E5F2EE
+skinparam shadowing false
+hide footbox
+
+actor "Ajans kullanıcısı" as Owner
+boundary "Web / API" as API
+control ResearchService as Service
+database PostgreSQL as DB
+participant "İş dağıtıcı" as Dispatch
+control ResearchWorker as Worker
+
+Owner -> API : Araştırmayı başlat
+API -> Service : start(girdi, Idempotency-Key)\nSunucudan çözülen çalışma alanı
+Service -> DB : Teklif sürümü ve istek anahtarı\nYeni ise atomik kota + iş + outbox kaydı
+DB --> Service : Kabul sonucu
+alt Aynı anahtar ve aynı içerik
+  Service --> API : Var olan run_id ve durum
+else Aynı anahtar ve farklı içerik
+  Service --> API : 409 · istek çakışması
+else Yeni istek, kota yetersiz
+  Service --> API : 429 · reset_at
+else Yeni istek kabul edildi
+  Service --> API : 202 · run_id, queued ve rezervasyon
+end
+API --> Owner : İş durumu veya düzeltilebilir hata
+
+par Arka plan
+  opt Yeni iş kaydedildiyse
+    Dispatch -> DB : Süreli işleme hakkıyla outbox kaydını al
+    DB --> Dispatch : tenant_id, run_id
+    Dispatch ->> Worker : Araştırma işini başlat
+    Worker -> DB : Alan, durum ve denemeyi doğrula
+    Worker -> Worker : Sentetik keşif, gözlem ve puan
+    Worker -> DB : Geçerliyse sonucu ve tüketimi kaydet
+  end
+else Kullanıcı akışı
+  opt Kullanıcı sonucu açarsa
+    Owner -> API : Araştırma durumunu al
+    API -> DB : Yetkili kapsamda sonuçları oku
+    DB --> API : Durum, kanıt ve varsa kısmi sonuç
+    API --> Owner : Sonuç ve durma nedeni
+  end
+end
+@enduml

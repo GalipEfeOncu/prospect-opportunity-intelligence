@@ -1,8 +1,9 @@
 # ADR 0012: Workspace ve tekrarlanabilir kurulum
 
-- Status: accepted
+- Status: superseded
 - Date: 2026-10-05
 - Owner: proje yürütücüsü
+- Superseded by: [ADR 0024](0024-local-web-foundation.md)
 - Scope: geliştirme tasarımı; production/sağlayıcı hesabı onayı değildir.
 - History: Önceki öneri 2026-10-05 ürün düzenlemesiyle geliştirme kararı olarak güncellendi; eski metin accepted değildi.
 

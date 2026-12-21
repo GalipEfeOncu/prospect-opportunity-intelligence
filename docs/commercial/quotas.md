@@ -1,10 +1,10 @@
 # Kota ve maliyet sınırları
 
-Durum: başlangıç geliştirme politikası; uygulama yok, harcama yetkisi değil. Tek kaynak olarak tüm API/UI/worker bu belgeyi izleyecek.
+B3 yerel demoda çalışma alanı başına beş analiz hakkı tanımlar. Araştırmanın analiz tavanı kabul işleminde ayrılır. Aynı isteği tekrarlamak yeni hak ayırmaz. Aşağıdaki ticari ve sağlayıcı sınırları geliştirme politikasını tanımlar. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md)
 
 ## Demo ve deneme
 
-- M1 demo: live provider flagleri kapalı; gerçek API harcaması 0.
+- M1 demo: live provider flagleri kapalı; gerçek API harcaması 0 hedefi. Yerel DB/Auth/görev/şablon ile ilk kurulum sonrası internet olmadan; dış hesap/kredi kartı/ücretsiz trial kotası gerekmemeli (ADR0021). Henüz uygulama testi yapılmadı.
 - M3 önerilen deneme: hesap başına toplam 10 tamamlanmış firma analizi, 3 başarılı taslak; deneme kendiliğinden yenilenmez. Ticari kullanıcı davranışıyla revize edilir.
 - Ücretli kota ve fiyat M4te maliyet/ödeme isteğine göre; sınırsız plan/overage/otomatik top-up yok.
 
@@ -19,6 +19,8 @@ Firma başına 4 sayfa, derinlik 1, 3 redirect, decoded 512 KiB/sayfa ve 2 MiB/f
 Başlamadan kullanıcı hakkı ve global sağlayıcı bütçesi atomik ayrılır. Her dış çağrı önce kalan tavanı kontrol eder. Başarıda gerçekleşen kullanıcı tüketimi kesinleşir; kullanılmayan rezervasyon serbest kalır. Tamamlanmış analiz uygunluk eşiğini geçmese de tüketimdir; bu önceden açıklanır. Salt fetch/policy/provider başarısızlığı kullanıcı analiz hakkını tüketmez. Sağlayıcı başarısız çağrı için ücret aldıysa gider ledgerında kalır.
 
 Aynı idempotency key yeniden tüketmez. Yeni bilinçli araştırma yeni hak kullanır. Rezervasyonun timeout/worker-crash sonrası uzlaştırıcısı olmalı; açık rezervasyon sonsuza kadar kalmaz. İptalde yeni çağrı yok; uçuşta tüketim uzlaştırılır.
+
+B5 yerel demoda değerlendirilmiş aday sayısını hak tüketimi olarak kesinleştirir. Eşik altındaki tamamlanmış değerlendirme sayılır. Ulaşılamayan örnek kaynak, boş keşif ve yayın öncesi iptal hak tüketmez. Süresi dolan iş üç denemeden sonra başarısız olur ve ayrılan hak serbest kalır. [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
 
 ## Global sınır
 

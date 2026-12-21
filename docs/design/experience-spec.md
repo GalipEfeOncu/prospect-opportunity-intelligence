@@ -1,18 +1,23 @@
 # Ekran ve etkileşim şartnamesi
 
-Durum: M1 için plan. Mode: **Operate** — kullanıcı araştırma ve seçim işini tamamlar. [Tasarım tokenları](../../DESIGN.md).
+B4 çalışma alanı, teklif ve araştırma formlarını sağlar. B5 sonuç listesini ve bağlı kanıt panelini uygular. B6.1 aday panelinden tek taslak üretir ve önizler. Düzenleme, kopyalama ve dışa aktarma B6.2, silme B6.3 kapsamındadır. [Tasarım tokenları](../../DESIGN.md) · [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
 
 ## Gezinme
 
-Sol menü: **Araştırmalar, Teklifler, Taslaklar**. M5te **Pazar Araştırması** yeteneği hazırsa eklenir; boş “yakında” menüleri ilk sürümü doldurmaz. Sol altta yardım; sağ üst hesap menüsünden **Ayarlar** ve çıkış.
-Ayarların kendi sol alt menüsü: Profil, Görünüm ve Dil, Çalışma Alanı, Kullanım ve Plan, Veri ve Gizlilik. “Tema” ve “Dil” ana ürün menüsüne dağılmaz. Kullanıcı panelinde provider/model/prompt seçici veya geliştirici ölçümü yok.
+İş menüsü B4'te **Araştırmalar** ve **Teklifler** içerir. Taslaklar B6'da, Pazar Araştırması M5'te akışları hazır olduğunda eklenir. Sağ üst **Hesap** menüsünde **Ayarlar** ve çıkış yer alır.
+
+Ayarlar görünüm, dil ve çalışma alanı bilgisini ayrı sayfada gösterir. Açık, koyu veya sistem teması seçilebilir. Arayüz dili Türkçedir. Profil, kullanım ve veri tercihleri ilgili akışlar hazır olduğunda eklenir.
 
 ## Araştırmalar
 
-İlk kullanımda rastgele KPI kartları yerine “İlk araştırmanı oluştur” ve sentetik örneği inceleme. Teklif yoksa önce kısa teklif formu. Kullanıcı serbest metin girebilir; AI şablon önerisini açık alanlara dönüştürür, son onay kullanıcıda.
+Araştırma listesi kayıt durumunu ve kalan analiz hakkını gösterir. Teklif yoksa form kayıtlı teklif ister. B4 teklif metni kullanıcı tarafından yazılır ve düzenleme yeni sürüm yaratır.
 Yeni araştırma: Teklif → Pazar ve sınırlar → Özet ve başlat (3 adım). Sektör/bölge, hedef sayı, min uygunluk; tüketim üst sınırı ve keşif kısıtı eylemden önce. Teknik token/crawl parametreleri gösterilmez.
 
+Kabulden sonra araştırma ayrıntısı açılır. Seçilen teklif sürümü ve analiz tavanı **Araştırma koşulları** altında gösterilir. İş sürüyorsa gerçek kayıt durumuna göre bilgi ve iptal eylemi görünür.
+
 ## Sonuç çalışma alanı
+
+B5, masaüstünde aday listesi ve kanıtı yan yana gösterir. Dar ekranda aday seçilince kanıt görünümü açılır ve kullanıcı adaylara dönebilir. Uygunluk puanı ve kanıt kapsamı ayrı alanlardadır. Kural bağlantısı metin olarak saklanan sentetik kaynak gözlemine gider. Çoklu seçim ve taslağa geçiş B6 kapsamında kalır.
 
 Desktop varsayımı: 224px sol menü, esnek liste, seçildiğinde 360–440px kanıt paneli; 1100px altında panel ayrı görünüm/drawer, dar görünümde tam sayfa. Kesin kırılma noktası içerik testiyle ayarlanır.
 Üstte araştırma adı, teklif, “İncelenen / uygun / bilgi yetersiz” sayıları, filtre ve seçili sayısı. Ana liste: firma, sektör/bölge, uygunluk, kısa gerekçe, kanıt kapsamı, son kontrol, seçim. Satıra tıklama kanıt açar; checkbox yalnız seçim yapar. Ekran okuyucu adları farklı.
@@ -22,6 +27,8 @@ Seçim olduğunda bağlamsal araç çubuğu: “3 firma için taslak oluştur”
 ## Taslak inceleme
 
 Firma listesi → düzenlenebilir konu/gövde → bağlı kanıt. Her taslak durum etiketi: hazırlanıyor, hazır, inceleme gerekli, başarısız. Düzenlemede kaydet/geri al; kaydedilmemiş içerik kaybolmaz. Toplu işte tek firmanın hatası diğerini silmez. Kopyala/export sonrası somut onay; otomatik gönderim yok. Eski/silinmiş kanıt görünür uyarı ve yeniden inceleme ister.
+
+**B6.1 önizleme.** Aday kanıt panelinde **Taslak** bölümü, kullanılabilir gözlem varsa **Taslak hazırla**, varsa **Taslağı aç** gösterir. Kullanılabilir gözlem yoksa neden bir uyarıyla açıklanır ve taslak oluşmaz. Önizleme sayfası konu ve gövdeyi, “Sentetik örnek · Yerel şablon · Hiçbir yere gönderilmez” satırını ve **Dayanaklar** listesini gösterir. Her cümle kaynak adresi, kontrol zamanı ve **Kanıtı göster** bağlantısıyla (bağlı gözleme) ya da sabit teklif sürümüyle gösterilir. Durum etiketi **Hazır** veya **İnceleme gerekli**dir. Dayanağın süresi taslak oluştuktan sonra dolarsa taslak açıldığında **İnceleme gerekli** olur, sayfa başında açıklama çıkar ve ilgili cümle **Kanıtın süresi geçti** ya da **Kanıt kullanılamıyor** diye işaretlenir. Metin değişmez ve gizlenmez. Güncel taslak için araştırma yeniden çalıştırılır. [ADR 0031](../architecture/adr/0031-evidence-grounded-template-drafts.md)
 
 ## Zorunlu durumlar
 

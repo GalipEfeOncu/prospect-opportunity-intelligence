@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontColor #17212B
+skinparam usecaseBackgroundColor #E5F2EE
+skinparam usecaseBorderColor #0F655B
+skinparam rectangleBorderColor #526171
+skinparam ArrowColor #526171
+
+actor "Ajans kullanıcısı" as Owner
+rectangle "Prospect · M1 kapsamı" {
+  usecase "Teklifi tanımla" as Offer
+  usecase "UC-01\nFirma araştırması başlat" as Start
+  usecase "Sonuçları ve kanıtı incele" as Review
+  usecase "Seçili firma için\ntaslak hazırla" as Draft
+  usecase "Araştırmayı sil" as Delete
+}
+
+Owner -- Offer
+Owner -- Start
+Owner -- Review
+Owner -- Draft
+Owner -- Delete
+@enduml

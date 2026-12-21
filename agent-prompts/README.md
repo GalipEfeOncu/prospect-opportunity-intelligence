@@ -1,6 +1,6 @@
 # Agent görev rehberi
 
-Küçük ve doğrulanabilir işler. Bu dosyalar kalıcı model seçimi/otomatik delegasyon talimatı değil. Kullanıcının mevcut modeli korunur. AGENTS ortak protokol. Faz numarası doküman görevi; M0–M5 ürün milestone’udur.
+Bugünkü işe [aktif iş kaydından](../docs/operations/agent-handoff.md) başla ve [ortak çalışma protokolünü](../AGENTS.md) izle. Aşağıdaki dosyalar, önceki hazırlık fazlarının görev rehberleridir. Faz numarası belge çalışmasına, M0–M5 ürün aşamasına karşılık gelir.
 
 - [0 — Hedef ve kapsam](phase-0-charter.md)
 - [1 — Tarihli araştırma](phase-1-market.md)
@@ -12,4 +12,4 @@ Küçük ve doğrulanabilir işler. Bu dosyalar kalıcı model seçimi/otomatik 
 - [7 — M2 kalite ve sunum](phase-7-eval-hardening.md)
 - [8 — M3 ücretsiz pilot, M4 ücretli yayın](phase-8-beta-launch.md)
 
-[Master](master-orchestrator.md). M0 sonrası faz 5/M1 bootstrap. Araştırmaları her seferinde sıfırdan yapma. Her iş sonrası sade açıklama ve öğrenme kaydı.
+[İlk planlama rehberi](master-orchestrator.md)

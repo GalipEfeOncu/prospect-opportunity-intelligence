@@ -1,10 +1,18 @@
 # Doğrulama stratejisi
 
-Şu an uygulama yok. `node scripts/check-docs.mjs` yalnız doküman yolu/ADR/runtime/tutarlılık denetimidir. Test/benchmark sonucu yerine geçmez.
+`node scripts/check-docs.mjs` doküman yolu, ADR ve sürüm tutarlılığını denetler. Çalışan akışın kontrolleri aşağıdadır.
 
 ## M1 test yapısı
 
-Vitest: saf rubric/normalization/schema ve sentetik HTML fixture. PostgreSQL/Supabase disposable integration: RLS, composite FK, idempotency, atomik quota/outbox. Playwright: ana UI yolu ve erişilebilir etkileşim; aynı araç ileride browser fallback için kullanılsa da test/üretim yetkileri ayrıdır. Bağımlılıklar M1de tam pinlenecek, henüz kurulu değil.
+- B1: `pnpm check:web` sırayla biçim, lint, TypeScript, Node birim testleri ve derlemeyi çalıştırır. [Birim testi](../../apps/web/tests/demo-config.test.ts) yalnız demo profilinin ve yerel veri bağlantısının çalışmasına izin veren ayarları denetler.
+- B1 ve B4: `pnpm test:browser` masaüstü ve 390 piksel için ayrı geçici Supabase projesi açar. Gerçek yerel oturum, yetkili okuma, klavye ve odak, ayarların saklanması, teklif sürümü, teklif/araştırma hataları ve bağlantı kaybından sonra aynı isteğin tekrar gönderilmesi sınanır. Kullanılan demo verileri korunur. [Tarayıcı testi](../../apps/web/tests/demo.spec.ts)
+- B2: `pnpm check:domain` biçim, lint, tip, sentetik puanlama testleri ve derlemeyi çalıştırır. [Domain testleri](../../packages/domain/tests/scoring.test.ts) teklif sürümünü, kaynak izini, kapsamı, tazeliği, eşdeğer çözümü ve eleme koşullarını güvenceye alır.
+- B3: `pnpm test:db` geçici Supabase projesinde sıfırdan migration uygular ve ikinci uygulamada veriyi koruduğunu doğrular. [DB testi](../../scripts/test-database.mjs) kullanıcılara gerçek yerel Auth oturumu açar. Çapraz okuma ve yazma, eşzamanlı tekrar, farklı içerik, kota yarışı ve işlem geri alma denetlenir. Test projesi ve hacmi bitişte kaldırılır.
+- B5: geçici veri tabanında çalışma alanı ayrımı, iş sahipliği yenileme, eski veya iptal edilmiş sahiplikten yayın, boş sonuç ve kota serbest bırakma sınanır. Tarayıcı testinde gerçek yerel işleyici beklenir. Puan katkısına klavyeyle gidilir, kaynak gözlemi açılır ve kısmi, boş, ulaşılamayan kaynak ve kota durumları doğrulanır.
+- B6.1: `pnpm test:db` taslağın kayıtlı gözlemden ve sabit teklif sürümünden üretildiğini sınar. Dört adet 1.000 karakterlik alıntı kesilmeden saklanır. Konu ve gövde, taslak güncellemesinde ve dayanak ekleme veya silme sonrasında işleme yazılan son hâlle karşılaştırılır. Bütün taslağın dayanaklarıyla tek işlemde kaldırılabildiği sınanır. Uydurma, eski, çürüten ve başka adaya ait cümle, metin parametreli çağrı, başka çalışma alanı ve yanlış teklif sürümü reddedilir. Eşzamanlı tekrar tek taslak döndürür. `pnpm check:domain` açılış anındaki dayanak durumunu (`reviewDraft`) sınar. Tarayıcı testi taslağı açar, kanıta klavyeyle gider, yenilemede aynı kaydı bulur ve dayanak süresi dolunca **İnceleme gerekli** durumunu doğrular. Süreyi geçici veri tabanında SQL ile geriye alır.
+- B6.2–B7: düzenleme, dışa aktarma, silme ve çevrimdışı kabul kendi koşullarıyla sınanır.
+
+[UC-01 izlenebilirlik tablosu](research-traceability.md), ilgili kabul koşullarını tasarıma ve beklenen kontrollere bağlar.
 
 ## Risk temelli zorunlu vakalar
 
@@ -16,6 +24,10 @@ Vitest: saf rubric/normalization/schema ve sentetik HTML fixture. PostgreSQL/Sup
 - Draft claim/source uyuşmazlığı ve injection; şirket adı değişip eski firma kanıtı kalması; HTML/CSV injection.
 - UI: boş/dolu/kısmi/hata/kota/unsupported, keyboard/focus/390px, uzun Türkçe, seçim korunması.
 - M4 webhook signature/replay/order/refund/cancel/sandbox-live ayrımı; browser dönüşüyle hak verilememesi.
+
+## Ücretsiz demo kabulü
+
+[Çalışma profilleri](../architecture/execution-profiles.md) M1 kapanış kapsamını tanımlar. B1 yerel giriş ve yalnız demo yapılandırmasını sınar. B7'de internet kapalı yeniden başlatma ve tam akış, tüm dış bağlantıların gözlemi, taslak/veri kökeni ve güvenli reset kanıtı gerekir.
 
 ## AI eval
 

@@ -1,6 +1,6 @@
 # İlk ürün: tekliften kanıtlı aday ve taslağa
 
-Durum: onaylı yön; uygulanmadı. Aşamalar için [yol haritası](roadmap.md).
+Aşağıdaki akış MVP hedefini tanımlar. Yerel çalışma alanı, teklif sürümü ve araştırma kabulü B4'e kadar uygulanmıştır. [Uygulama durumu](implementation-backlog.md) · [Yol haritası](roadmap.md)
 
 ## Dahil
 
@@ -28,7 +28,7 @@ Genel şirket veri tabanı, otomatik mail gönderme, kişisel iletişim zenginle
 - AC7: İstek tekrarı iş/kota tüketimini çoğaltmaz. Başarısız analiz kullanıcı kotasından düşmez; sağlayıcı gideri muhasebeleştirilir.
 - AC8: İptal/silme sonrası çalışan iş yeni sonuç yazamaz. Tenantlar arasında API, DB, görev, export ve taslak erişimi reddedilir.
 - AC9: Masaüstü ve 390px görünümde temel iş tamamlanır; klavye, odak, ekran okuyucu etiketleri kontrol edilir.
-- AC10: Sentetik demo gerçek firma/başarı gibi görünmez. Demo modunda canlı ağ ve ödeme kapalıdır.
+- AC10: Sentetik demo gerçek firma/AI başarısı gibi görünmez; şablon taslak etiketlidir. İlk kurulum/indirmeden sonra dış internet/API anahtarı olmadan yeniden başlatılıp tüm akış sunulabilir. Yalnız gerekli yerel ağ bağlantıları; dış ağ ve ödeme kapalı. Aynı domain/API/SQL korunur; [profil kabul koşulları](../architecture/execution-profiles.md) doğrulanır.
 
 ## Deney
 

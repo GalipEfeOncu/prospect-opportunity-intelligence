@@ -18,6 +18,8 @@ Web sitesi olmayan firma araştırması ayrıca lisanslı işletme kaynağı ist
 ## İş durumu
 
 `queued → discovering → analyzing → completed | partial | failed | canceled`. Manuel girdi discoveryyi atlar. Görev gecikmesinde `delayed` reason gösterilir, sahte yüzde ilerleme yok. İptal yeni maliyetli adımı durdurur; uçuşta olan sağlayıcı çağrısı anında iptal edilemeyebilir.
+
+B5 bu durumları yerel örnek keşif için uygular. Hedef karşılanmazsa değerlendirilmiş adaylar kısmi sonuç olarak görünür. Bölgeye ait örnek bulunmadığında sıfır analizle tamamlanır. Kayıt yayınlanmadan gerçekleşen iptal, ayrılan hakkı serbest bırakır. [ADR 0028](../architecture/adr/0028-local-fixture-research-worker.md)
 Silme `deletion_requested` tombstone oluşturur, işleri iptal eder; worker her yazma öncesi tombstone/lease kontrol eder. Retry terminal sonucu değiştirmek yerine yeni attempt kaydı açar, aynı işin yayınını çoğaltmaz.
 
 ## Mail kalitesi

@@ -1,28 +1,72 @@
 # Kısa teknik sözlük
 
+- **Yazılım mimarisi:** Sistemin ana parçaları, ilişkileri ve önemli kararlarının gerekçesi. Bizde arayüz, araştırma işleri, veri tabanı ve dış sağlayıcı sınırları.
+- **Yazılım tasarımı:** Bileşenlerin iç sorumluluklarını ve birlikte çalışma biçimini belirlemek. Bizde kanıt doğrulama, puan hesaplama ve sağlayıcı arayüzlerinin ayrıntıları; mimariyle sınırı kesin değildir.
+
 - **ADR:** Teknik kararın gerekçesi. “Neden PostgreSQL?” sorusunun kayıtlı cevabı.
 - **Modüler monolit:** Tek ürün/kod tabanı içinde sorumlulukları ayrılmış parçalar. Mikroservis yönetmeden düzen sağlar.
 - **API:** Ekranın sunucudan bir iş/veri istemesi için tanımlı kapı. Örneğin araştırma başlatmak.
+- **Bileşen (component):** Ekranın bir işi üstlenen parçası. Prospect'te teklif formu ve iş menüsü ayrı bileşenlerdir.
+- **Ekran durumu (state):** Bir bileşenin o anda tuttuğu bilgiler. Araştırma formu geçerli adımı, girdi değerlerini ve gönderim durumunu saklar.
+- **Klavye odağı:** Klavye tuşlarının o anda hangi öğeye uygulanacağı. Prospect, araştırma adımı değişince klavye odağını yeni adımın başlığına taşır.
 - **Schema/şema:** Verinin hangi alanlardan oluşacağını belirleyen sözleşme; şeklin doğru olması içeriğin doğru olduğunu kanıtlamaz.
 - **Migration:** Veri tabanı yapısına sürümlü değişiklik; herkesin aynı yapıyı kurmasını sağlar.
 - **Scraping:** Sayfayı programla okuyup gerekli bilgiyi çıkarmak. Herkese açık olmak sınırsız kullanım izni değildir.
 - **Crawler:** Hangi sayfaları hangi sırayla okuyacağını yöneten gezgin. Bizimki sınırlı ve izin kontrollü.
 - **SSRF:** Kullanıcının verdiği URL aracılığıyla sunucuyu iç ağ/özel adreslere istek attırma saldırısı. Bağlanılan adresi denetleriz.
 - **Queue/worker:** Uzun işi sıraya koyan yapı / işi arka planda yapan yürütücü. Kullanıcı ekranı bekleyerek donmaz.
-- **Idempotency:** Aynı istek tekrar geldiğinde aynı işin iki kez oluşmaması. Çift tıklama çift tüketim yapmaz.
-- **Outbox:** İş başlatma niyetinin DB işlemiyle birlikte kaydı; kuyruk geçici bozulunca iş kaybolmaz.
+- **Idempotency / tekrar güvenliği:** Aynı anahtar ve içerikle tekrar gelen istek mevcut sonucu döndürür. B3'te ikinci araştırma, iş veya rezervasyon oluşmaz.
+- **Outbox:** Daha sonra çalıştırılacak işin veri tabanındaki kaydı. Prospect bu kaydı araştırmayla birlikte yazar ve yerel işleyici onu sıradan alır.
+- **Geçici iş sahipliği (lease):** İşleyicinin bir işi belirli süre boyunca yayınlama hakkı. Süre dolduğunda yeni işleyici farklı bir anahtar alabilir. Eski anahtar sonuç yazamaz.
+- **Transaction / veri tabanı işlemi:** Birkaç yazmanın tamamının birlikte kalıcı olması. B3'te kota kaydı yazılamazsa o araştırmanın iş kaydı ve araştırma satırı da geri alınır.
+- **Ertelenmiş kısıt:** Veri tabanının işlemin sonundaki durumu denetleyen kuralı. B6.1'de taslak ve dayanakları ayrı adımlarda yazılabilir. Kaydedilmeden önce birbirine uymaları gerekir.
+- **Satır kilidi:** Eşzamanlı isteklerin aynı kaydı değiştirmeden önce birbirini beklemesini sağlar. B3 kabul işlemleri kendi çalışma alanı satırında sıraya girer.
+- **Kota rezervasyonu:** Bir işin kullanabileceği en yüksek hakkı önceden ayırma. B3 hedef sonuç sayısını ve ayrılan analiz hakkını ayrı tutar.
 - **Tenant/RLS:** Tenant müşterinin çalışma alanı; RLS veritabanının hangi satırı kimin okuyacağını sınırlar.
 - **Structured output:** AIdan belirlenen JSON biçiminde sonuç istemek. Uydurma bilgiye tek başına engel olmaz.
-- **Provenance/kanıt izi:** Bir bilginin hangi kaynaktan ne zaman ve nasıl çıkarıldığını bilmek.
-- **Rubric:** Puanlamada kullanılan açık kurallar. Aynı olgular aynı sürümde aynı puanı verir.
+- **Provenance / kanıt izi:** Bir bilginin kaynağını, gözlem zamanını ve yöntemini bilmek. Prospect'te puan katkısı ilgili gözlem kaydına bağlantı verir.
+- **Rubrik:** Puanlamada kullanılan açık kurallar ve ağırlıklar. `appointment-intake-v1` beş kuralı ve toplam 100 puanı tanımlar.
+- **Kanıt kapsamı:** Kuralların toplam ağırlığının ne kadarı geçerli kanıtla değerlendirilebildi. Örneğin eldeki tek kanıt 25 ağırlıklı bir kuralı açıkça çürütüyorsa kapsam %25, puan 0 olur.
 - **Fixture:** Deneyde kullanılan kontrollü örnek. Bizde gerçek müşteri yerine sentetik sayfalar.
 - **Precision@10:** İlk 10 adaydan kaçının insan değerlendirmesine göre uygun olduğu. Satış oranı değildir.
 - **Ablation:** Bir parçayı çıkarıp etkisini ölçmek; örneğin AI olmadan kalite ne oluyor?
+- **Baseline / temel karşılaştırma:** Önerilen yöntemin faydasını kıyasladığımız basit yöntem; bizde sektör/bölge eşlemesi. Karşılaştırmayı kolay kazanmak için yapay biçimde zayıflatılmaz.
+- **Araştırma boşluğu:** İlgili çalışmaların henüz yeterince cevaplamadığı belirli soru. Bir ürün özelliğinin piyasada farklı görünmesi tek başına bilimsel boşluk değildir.
 - **Webhook:** Ödeme gibi olayları sağlayıcının sunucumuza bildirmesi. İmzası doğrulanmadan güvenmeyiz.
 - **Entitlement:** Kullanıcının ürün içinde sahip olduğu kullanım hakkı; ödeme şirketinden bağımsız tutulur.
 - **Merchant of Record:** Müşteriye satışta sözleşmesel satıcı rolünü üstlenen ödeme modeli. Kendi ülkemizdeki gelir/vergi yükümlülüğümüzün otomatik bittiği anlamına gelmez.
 - **Repo:** Dosyaların ve değişiklik geçmişinin tutulduğu proje deposu.
 - **Commit / push:** Commit yerelde kayıtlı değişiklik paketi; push bu kayıtları GitHub'a aktarır.
 - **Branch / PR:** Branch ayrı çalışma dalı; PR değişikliği ana dala almadan inceleme talebi.
-- **CI:** Her değişiklikte otomatik kontrollerin çalışması. Bizde şimdilik belge denetimi; uygulama yayını değildir.
+- **Taslak PR:** Commit'leri ekip incelemesine açan, hazır durumuna alınana kadar birleştirilemeyen PR. Prospect'te her küçük işin kabul ölçütü ve test sonucu burada görülür. [GitHub çalışma düzeni](../operations/github-workflow.md)
+- **Dal koruması:** GitHub'ın belirli bir dalı değiştirmek için uyguladığı koşullar. Prospect'te `main` güncellenmeden önce PR, başarılı CI ve çözülmüş inceleme konuşmaları gerekir. [GitHub çalışma düzeni](../operations/github-workflow.md)
+- **SSH / depo anahtarı:** SSH, Git'in uzak depoya şifreli bağlantı kurması için kullanılan protokoldür. Depo anahtarı yalnız bağlı olduğu GitHub deposuna erişim verir. Açık anahtar GitHub'a kaydedilir, özel anahtar bilgisayarda kalır.
+- **Fast-forward:** Dalın geçmişini yeniden yazmadan ilerideki commit'e taşınması. Yerel `main`, ders commit'lerini mevcut geçmişini koruyarak alabilir.
+- **CI:** Her değişiklikte otomatik kontrollerin çalışması. Bizde GitHub Actions belge kontrolü, derleme ve tarayıcı testini çalıştırır.
+- **Workspace / lockfile:** Workspace, aynı depodaki paketleri birlikte yönetir. Lockfile, doğrudan ve dolaylı paketlerin hangi sürümlerinin kurulduğunu kaydeder. Temiz kurulum `pnpm-lock.yaml` dosyasını kullanır.
+- **TypeScript / build:** TypeScript kodun hangi veri türleriyle çalıştığını tarif eder. Build bu kodu uygulamayı başlatabilecek dosyalara dönüştürür. Prospect'te `check:web` tip kontrolünü ve build'i çalıştırır.
+- **Docker Compose:** Birlikte çalışması gereken servisleri tek dosyada tarif eder. Bizde kimlik doğrulama, veri tabanı ve API geçidi yerelde bu tarifle açılır.
+- **HttpOnly çerez:** Tarayıcının isteklerde taşıdığı ve sayfadaki JavaScript'in okuyamadığı küçük veri. Prospect oturum belirtecini bu çerezde 15 dakika taşır.
+- **Playwright:** Tarayıcıda kullanıcı adımlarını otomatik yapan test aracı. Bizde klavyeyle demo girişi, çalışma alanı okuma ve çıkışı sınar.
 - **SaaS:** Kullanıcının tarayıcıdan hizmet olarak kullandığı yazılım; kullanım hakkı plan/kotayla yönetilebilir.
+- **Adapter / port:** Port beklenen işin sözleşmesi, adapter onu yapan bağlantıdır. Aynı araştırma akışı demoda yerel veri, canlıda izinli arama sağlayıcısı kullanabilir.
+- **Çalışma profili:** Uygulamanın hangi bağlantılarla açıldığı; bizde yerel demo veya canlı ortam. Ürün kodunun ikinci kopyası değildir.
+- **Deterministik:** Aynı girdi aynı sonucu üretir. Prospect'te teklif sürümü, gözlemler, rubrik ve değerlendirme zamanı sabitse puan da sabittir.
+- **Değişmez teklif sürümü:** Kaydedilmiş teklif koşullarının sonradan düzenlenmeyen kopyası. Prospect yeni koşullar için yeni sürüm oluşturur, eski sürümle yapılan hesabı korur.
+- **Demo / MVP:** Demo akışı göstermek içindir; örnek verili olabilir. MVP gerçek kullanıcıya dar bir kapsamda değer sunup varsayımı sınayan ilk kullanılabilir üründür. Demo tek başına pazar doğrulaması değildir.
+
+- **UML:** Bir sistemin yapı ve davranışını ortak sembollerle anlatan modelleme dili. Ders planımızda Class, Use Case ve Sequence görünümleri var.
+- **Use Case / kullanım senaryosu:** Bir aktörün sistemle gerçekleştirdiği hedef ve bu hedefe ulaşma akışı. Bizde ajans kullanıcısının firma araştırması başlatması.
+- **Class Diagram / sınıf diyagramı:** Sınıfları, arayüzleri, alanları, işlemleri ve ilişkileri gösterir. Çokluk, bir ilişki ucunda kaç nesne bulunabileceğini belirtir. Örneğin bir araştırmanın sıfır veya daha çok adayı olabilir.
+- **Sequence Diagram / sıra diyagramı:** Katılımcıların mesaj ve yanıtlarını zaman sırasıyla gösterir. Bizde araştırma API'sinin kabul yanıtı ve daha sonra çalışan analiz görevi görünür.
+- **Uyum ve bağımlılık (cohesion/coupling):** Uyum bir modülün görevlerinin birbiriyle yakınlığını, bağımlılık modülün başka parçaların ayrıntılarına ne ölçüde bağlı olduğunu anlatır. Puanlama yalnız kendi kurallarına odaklanır ve keşif sağlayıcısını bilmez.
+- **SOLID:** Sorumlulukları, genişletmeyi, sözleşmeye uyumu, arayüzlerin kapsamını ve bağımlılık yönünü ele alan beş tasarım ilkesi. Bağımlılığı tersine çevirme ilkesiyle araştırma akışı sağlayıcı SDK'sı yerine bir arayüz kullanır.
+- **DRY / KISS / YAGNI:** Aynı iş kuralını tek yerde tut, ihtiyacı sade çözümlerle karşıla ve doğrulanmamış özellikleri ertele. Prospect'te puan kuralı çekirdekte tutulur ve ilk demo tek hizmet ailesine odaklanır.
+- **Facade:** Birden çok alt sistemin işini istemciye basit bir girişle sunan desen. Araştırma başlatma işleminin yetki, kota ve iş kaydını tek girişte koordine etmesi tasarım adayıdır.
+- **İzlenebilirlik:** Gereksinimin hangi tasarım kararıyla karşılanacağını ve hangi testle doğrulanacağını takip etme. Örneğin çevrimdışı demo koşulu ADR 0021 ve internet kapalı yeniden başlatma testiyle ilişkilendirilir.
+- **PlantUML ve SVG:** PlantUML metinle yazılan bir modeli diyagrama dönüştürür. SVG yakınlaştırıldığında okunabilirliğini koruyan vektör önizlemesidir. Depoda `.puml` kaynakları ve karşılık gelen `.svg` görselleri birlikte saklanır.
+- **Proje becerisi:** Belirli bir işi tekrar edilebilir biçimde yürütmek için kullanılan kısa yönerge. Prospect becerisi aynı değişikliğin senaryo, ADR, diyagram ve test planındaki karşılığını kontrol eder.
+- **Dayanaklı üretim (grounding):** Üretilen her cümlenin kayıtlı bir kaynağa bağlanması. Prospect'te taslağın firma cümleleri bir gözlemin alıntısıdır, teklif cümlesi sabit teklif sürümünden gelir. [ADR 0031](../architecture/adr/0031-evidence-grounded-template-drafts.md)
+- **Tetikleyici (trigger):** Veri tabanının bir satır yazılırken kendiliğinden çalıştırdığı kural. B6.1'de cümle metni kayıtlı alıntıyla uyuşmuyorsa yazma reddedilir. Uygulama kodunu atlayan doğrudan SQL de aynı kuralla karşılaşır.
+- **Veri sınırı:** Bir kuralın uygulamaya güvenmeden veri tabanında zorlanması. İstemci metin gönderemez, çünkü fonksiyon metin parametresi almaz ve tablolara doğrudan yazma izni yoktur.
+- **Şablon taslak:** Model kullanmadan, sabit cümle kalıplarını kayıtlı gözlem alıntılarıyla doldurarak yazılan taslak. Hangi cümlenin hangi gözleme dayandığı kesin bilinir, bu yüzden B6.1'de model yerine şablon kullanılır.
