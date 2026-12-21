@@ -1,5 +1,10 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-21 — M1 B6.2 taslak düzenleme ve çıktı
+
+- İnsan, sıradaki işe doğrudan `main` üzerinde devam edilmesini istedi.
+- Codex düzenleme, çıktı ve arayüzü uyguladı. Kanıt ilişkisini koruyan seçim biçimini ADR 0032'de kaydetti. Geçici DB ve tarayıcı akışına sürüm çakışması, kopyalama ve CSV testleri ekledi. İnsan incelemesi henüz yapılmadı. [Oturum kaydı](../learning/sessions/2026-12-21-m1-b6-2-draft-edit-export.md)
+
 ## 2026-12-21 — M1 B6.1 PR inceleme düzeltmeleri
 
 - İnsan, PR #5'teki uzun alıntı ve tutarlılık bulgularının aynı dalda düzeltilmesini, kontrollerin çalışmasını ve birleşme kararının ekipte kalmasını istedi.

@@ -70,3 +70,4 @@
 - **Tetikleyici (trigger):** Veri tabanının bir satır yazılırken kendiliğinden çalıştırdığı kural. B6.1'de cümle metni kayıtlı alıntıyla uyuşmuyorsa yazma reddedilir. Uygulama kodunu atlayan doğrudan SQL de aynı kuralla karşılaşır.
 - **Veri sınırı:** Bir kuralın uygulamaya güvenmeden veri tabanında zorlanması. İstemci metin gönderemez, çünkü fonksiyon metin parametresi almaz ve tablolara doğrudan yazma izni yoktur.
 - **Şablon taslak:** Model kullanmadan, sabit cümle kalıplarını kayıtlı gözlem alıntılarıyla doldurarak yazılan taslak. Hangi cümlenin hangi gözleme dayandığı kesin bilinir, bu yüzden B6.1'de model yerine şablon kullanılır.
+- **Sürüm denetimi:** Kaydetme isteği, kullanıcının düzenlemeye başladığı sürümü belirtir. Prospect'te `If-Match` içindeki sürüm eskidiyse sunucu 409 döndürür ve önce kaydedilen düzenlemeyi korur.
