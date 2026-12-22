@@ -4,6 +4,8 @@
 
 ## Current state
 
+- **Architecture course (2026-12-22):** [UC-01 design patterns and SOLID](docs/design/patterns-and-solid.md) maps problems and trade-offs to implementation, target UML and existing test sources. This course-only work uses `codex/course-solid-patterns` from `origin/main`. The separate local `main` retains B6.2 at `3aec572` with notes at `6b1acf8`. Confirm the formal course rubric when provided.
+
 - **Project:** `prospect-opportunity-intelligence`; current Windows checkout under `Documents/GitHub`. Working name not trademark/domain-cleared.
 - **Milestone:** M1 B1–B5 implemented and verified on `main`. B6.1 is under team review in [draft PR #5](https://github.com/GalipEfeOncu/prospect-opportunity-intelligence/pull/5). B6.2 edit/copy/CSV, B6.3 deletion and B7 offline acceptance remain.
 - **Resume:** Use the [active work and acceptance criteria](docs/operations/agent-handoff.md). It specifies the current branch and minimal reading. The dated logs below are for targeted lookups.
@@ -48,6 +50,13 @@ Follow the [active work and acceptance criteria](docs/operations/agent-handoff.m
 Before changes, original files were backed up to `/tmp/prospect-before-alignment-836mi_kq/workspace.tar.gz` with SHA-256 manifest. Temporary backup may expire; the initial Git commit e7aab93 now provides the aligned foundation baseline. Restore only intended files against exact change list, preserve unrelated work. Historical session logs below remain byte-for-byte preserved before this session's appended entry. No runtime/database/provider state to undo.
 
 ## Session log
+
+### 2026-12-22 — UC-01 course patterns and SOLID
+
+- DoD: course note covers implemented architecture, outbox and facade-like entry, proposed Adapter, five SOLID principles and two design examples. Code, ADR and test links accompany the examples. The active product work item remains B6.2 on `origin/main`.
+- Exact files: `docs/design/patterns-and-solid.md`, `docs/design/README.md`, `docs/design/class-diagram.md`, `docs/academic/course-and-capstone.md`, `docs/academic/ai-contribution-log.md`, `docs/learning/glossary.md`, `docs/learning/sessions/2026-12-22-course-solid-patterns.md`, `MEMORY.md`.
+- Verification: compared source and existing test cases against the note. `node scripts/check-docs.mjs` and the corrected `git diff --check` exit 0. Local docs check used Node 24.20.0. No application, diagram source, data, provider or runtime changes.
+- Open: provider substitutability is a design condition. Formal rubric and student presentation review remain open. Next course step is to rehearse UC-01 with the linked code and tests. Roll back with a revert of this docs commit.
 
 ### 2026-12-21 — M1 B6.1 PR #5 review fixes
 

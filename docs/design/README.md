@@ -6,6 +6,7 @@ Bu dizin M1 için hedeflenen tasarımı gösterir. UML kaynakları ve önizlemel
 | --- | --- |
 | Kullanıcının hedefi ve sistem sınırı | [Use Case diyagramı ve UC-01 metni](use-cases.md) |
 | Nesnelerin sorumlulukları ve ilişkileri | [Class diyagramı ve tasarım gerekçesi](class-diagram.md) |
+| Hangi problem için hangi kalıp ve SOLID ilkesi | [UC-01 tasarım kalıpları ve SOLID](patterns-and-solid.md) |
 | Araştırmanın çağrı, yanıt ve arka plan akışı | [Sequence diyagramı](research-sequence.md) |
 | Gereksinim, karar ve beklenen kontrol | [İzlenebilirlik tablosu](../testing/research-traceability.md) |
 | Ekran ve bileşen davranışı | [Etkileşim şartnamesi](experience-spec.md), [tasarım yönü](../../DESIGN.md) |

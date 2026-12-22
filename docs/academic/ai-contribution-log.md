@@ -1,5 +1,11 @@
 # AI katkı ve insan doğrulama kaydı
 
+## 2026-12-22 — UC-01 tasarım kalıpları ve SOLID
+
+- İnsan: kullanılan kalıpların probleme göre gerekçesini, SOLID ilkelerini ve ders hedeflerine göre ilerlemeyi istedi.
+- Agent: kod ve test kaynaklarını mevcut UML ve ADR'lerle karşılaştırdı. [Ders özeti](../design/patterns-and-solid.md) ve [öğrenme kaydını](../learning/sessions/2026-12-22-course-solid-patterns.md) hazırladı.
+- Öğrenci savunması veya öğretim üyesi değerlendirmesi henüz yapılmadı. Çalışma ders belgeleriyle sınırlıydı. Komut sonuçları oturum kaydında.
+
 ## 2026-12-21 — M1 B6.1 PR inceleme düzeltmeleri
 
 - İnsan, PR #5'teki uzun alıntı ve tutarlılık bulgularının aynı dalda düzeltilmesini, kontrollerin çalışmasını ve birleşme kararının ekipte kalmasını istedi.
