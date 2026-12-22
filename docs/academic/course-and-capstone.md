@@ -1,10 +1,10 @@
 # Mimari dersi ve bitirme projesi için kapsam
 
-2026-10-07. Kullanıcı Fırat Üniversitesi Yazılım Mühendisliğinde okuyor; aynı projeyi devam ettirmeyi sorun olarak görmüyor ve proje kalitesini soruyor. Bu belge bir kurum yönetmeliği incelemesi veya hocadan alınmış onay değildir; kalite ve teslim kapsamı önerisidir. Uygulama/deney sonucu henüz yok.
+2026-10-07. Bu belge, Prospect için ders ve bitirme kapsamı önerisidir. Kurumsal teslim koşulları için dersin güncel yönergesi esas alınır.
 
 ## Yazılım tasarımı ve mimarisi dersi
 
-2026-12-10 ders incelemesi. Prospect için ders çalışması, ajansın **firma araştırması başlatması** etrafında kurulur. [UC-01 tasarım paketi](../design/README.md) kullanıcı hedefini, tasarım modelini ve mimari kararları doğrulama planıyla birlikte gösterir. Sonuç inceleme ve seçilen firmaya taslak hazırlama, sistem sınırında ayrı kullanıcı hedefleri olarak görünür. Çalışan uygulama ve dönem sonu teslim rubriği henüz doğrulanmadı.
+Prospect için ders çalışması, ajansın **firma araştırması başlatması** etrafında kurulur. Sonuç inceleme ve taslak hazırlama ayrı kullanıcı hedefleridir. Yerel araştırma akışı sentetik verilerle çalışır. Dönem sonu teslim rubriği henüz doğrulanmadı. [UC-01 tasarım paketi](../design/README.md) · [Tasarım kalıpları ve SOLID](../design/patterns-and-solid.md)
 
 ### Slaytlarla eşleştirme
 
@@ -25,8 +25,8 @@ Sayfa numaraları PDF görüntüleyicisindeki sırayı kullanır. Kaynaklar Doç
 Mevcut modüler monolit kararı, tek ürün içinde sorumlulukları ayırır. `apps/web` ekranı, API'yi ve araştırma akışının koordinasyonunu üstlenir. `packages/domain` teklif, kanıt ve puanlama kurallarını tutar. `packages/providers` veri ve iş yürütücüsü gibi dış bağlantıların sözleşmelerini ve uygulanışlarını taşır. `packages/evaluation` sentetik değerlendirme örneklerini ve test düzenini tutar. Puanlama çekirdeği ağ, veri tabanı ve model SDK'sı kullanmadan çalışacak şekilde tasarlanmıştır. [Sistem tasarımı](../architecture/system-design.md), [ADR 0002](../architecture/adr/0002-backend-framework.md)
 
 - **Sorumluluk ve tek kaynak.** Teklif sürümünü bağlama, araştırma başlatma ve gözlem puanlama ayrı işlere hizmet eder. Puan kuralı `domain` içinde bir kez tanımlanır. Ekran o kuralın sonucunu gösterir. Bu, SOLID'in tek sorumluluk ilkesini ve DRY'ın aynı kuralı tek yerde tutma hedefini somutlaştırır. [Puanlama sözleşmesi](../product/scoring.md)
-- **Bağımlılık ve Adapter.** İş akışı beklediği `SearchProvider` sözleşmesini çağırır. Yerel kaynak adaptörü örnek kayıtları bu sözleşmenin aday biçimine dönüştürür. İleride izinli bir keşif sağlayıcısı kendi yanıt biçimini aynı sözleşmeye uyarlar. Böylece iş akışı sağlayıcının teknik ayrıntılarından bağımsız kalır. Her adaptörün sözleşme ve hata davranışı doğrulanmalıdır. [Çalışma profilleri](../architecture/execution-profiles.md)
-- **Koordinasyon ve sadelik.** Araştırma API'si tek giriş sunar. Uygulama servisi yetki, kota ve iş kaydını koordine eder. Bu sınır Facade fikrini gösterebilir. Bir ek sınıf ancak uygulamada ihtiyaç doğarsa açılır. Proxy, Decorator, Bridge, Composite ve Flyweight için mevcut M1 akışında ayrı desen katmanı gerektiren bir ihtiyaç belirlenmedi. [ADR 0004](../architecture/adr/0004-background-jobs.md), [M1 iş sırası](../product/implementation-backlog.md)
+- **Bağımlılık ve Adapter.** Hedef tasarımda iş akışı `SearchProvider` sözleşmesine bağlıdır. Yerel işleyici bugün sentetik kaynağı doğrudan çağırır. [Tasarım kalıpları ve SOLID](../design/patterns-and-solid.md)
+- **Koordinasyon ve sadelik.** Araştırma API'si tek giriş sunar. API oturumu ve girdiyi doğrular. PostgreSQL fonksiyonu araştırma, kota ve iş kaydını birlikte oluşturur. Bu giriş Facade yaklaşımını örnekler. İşin aynı işlemle kalıcı kayda alınması Transactional Outbox kullanımıdır. [ADR 0026](../architecture/adr/0026-atomic-research-admission.md)
 
 ### Belge envanteri ve çalışma sırası
 

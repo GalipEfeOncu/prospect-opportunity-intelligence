@@ -16,7 +16,7 @@
 - **SSRF:** Kullanıcının verdiği URL aracılığıyla sunucuyu iç ağ/özel adreslere istek attırma saldırısı. Bağlanılan adresi denetleriz.
 - **Queue/worker:** Uzun işi sıraya koyan yapı / işi arka planda yapan yürütücü. Kullanıcı ekranı bekleyerek donmaz.
 - **Idempotency / tekrar güvenliği:** Aynı anahtar ve içerikle tekrar gelen istek mevcut sonucu döndürür. B3'te ikinci araştırma, iş veya rezervasyon oluşmaz.
-- **Outbox:** Daha sonra çalıştırılacak işin veri tabanındaki kaydı. Prospect bu kaydı araştırmayla birlikte yazar ve yerel işleyici onu sıradan alır.
+- **Transactional Outbox:** Daha sonra çalıştırılacak işi ilgili verilerle aynı veri tabanı işlemi içinde kaydeden kalıp. Prospect iş satırını araştırma ve kota rezervasyonuyla birlikte yazar. Yerel işleyici bu satırı sonradan alır. [UC-01 tasarım kalıpları](../design/patterns-and-solid.md)
 - **Geçici iş sahipliği (lease):** İşleyicinin bir işi belirli süre boyunca yayınlama hakkı. Süre dolduğunda yeni işleyici farklı bir anahtar alabilir. Eski anahtar sonuç yazamaz.
 - **Transaction / veri tabanı işlemi:** Birkaç yazmanın tamamının birlikte kalıcı olması. B3'te kota kaydı yazılamazsa o araştırmanın iş kaydı ve araştırma satırı da geri alınır.
 - **Ertelenmiş kısıt:** Veri tabanının işlemin sonundaki durumu denetleyen kuralı. B6.1'de taslak ve dayanakları ayrı adımlarda yazılabilir. Kaydedilmeden önce birbirine uymaları gerekir.
@@ -60,9 +60,9 @@
 - **Class Diagram / sınıf diyagramı:** Sınıfları, arayüzleri, alanları, işlemleri ve ilişkileri gösterir. Çokluk, bir ilişki ucunda kaç nesne bulunabileceğini belirtir. Örneğin bir araştırmanın sıfır veya daha çok adayı olabilir.
 - **Sequence Diagram / sıra diyagramı:** Katılımcıların mesaj ve yanıtlarını zaman sırasıyla gösterir. Bizde araştırma API'sinin kabul yanıtı ve daha sonra çalışan analiz görevi görünür.
 - **Uyum ve bağımlılık (cohesion/coupling):** Uyum bir modülün görevlerinin birbiriyle yakınlığını, bağımlılık modülün başka parçaların ayrıntılarına ne ölçüde bağlı olduğunu anlatır. Puanlama yalnız kendi kurallarına odaklanır ve keşif sağlayıcısını bilmez.
-- **SOLID:** Sorumlulukları, genişletmeyi, sözleşmeye uyumu, arayüzlerin kapsamını ve bağımlılık yönünü ele alan beş tasarım ilkesi. Bağımlılığı tersine çevirme ilkesiyle araştırma akışı sağlayıcı SDK'sı yerine bir arayüz kullanır.
+- **SOLID:** Sorumlulukları, genişletmeyi, sözleşmeye uyumu, arayüzlerin kapsamını ve bağımlılık yönünü ele alan beş tasarım ilkesi. Prospect'te puanlama yapılandırılmış gözlemleri kullanır. Değiştirilebilir arama adaptörü UML'de tasarlanmıştır. [Beş ilkenin örnekleri](../design/patterns-and-solid.md)
 - **DRY / KISS / YAGNI:** Aynı iş kuralını tek yerde tut, ihtiyacı sade çözümlerle karşıla ve doğrulanmamış özellikleri ertele. Prospect'te puan kuralı çekirdekte tutulur ve ilk demo tek hizmet ailesine odaklanır.
-- **Facade:** Birden çok alt sistemin işini istemciye basit bir girişle sunan desen. Araştırma başlatma işleminin yetki, kota ve iş kaydını tek girişte koordine etmesi tasarım adayıdır.
+- **Facade:** Birden çok alt işlemi istemciye tek ve basit bir girişle sunan desen. Prospect'te araştırma başlatma API'si, istemcinin kota ve iş tablolarını ayrı ayrı yönetmesine gerek bırakmaz. [UC-01 tasarım kalıpları](../design/patterns-and-solid.md)
 - **İzlenebilirlik:** Gereksinimin hangi tasarım kararıyla karşılanacağını ve hangi testle doğrulanacağını takip etme. Örneğin çevrimdışı demo koşulu ADR 0021 ve internet kapalı yeniden başlatma testiyle ilişkilendirilir.
 - **PlantUML ve SVG:** PlantUML metinle yazılan bir modeli diyagrama dönüştürür. SVG yakınlaştırıldığında okunabilirliğini koruyan vektör önizlemesidir. Depoda `.puml` kaynakları ve karşılık gelen `.svg` görselleri birlikte saklanır.
 - **Proje becerisi:** Belirli bir işi tekrar edilebilir biçimde yürütmek için kullanılan kısa yönerge. Prospect becerisi aynı değişikliğin senaryo, ADR, diyagram ve test planındaki karşılığını kontrol eder.
