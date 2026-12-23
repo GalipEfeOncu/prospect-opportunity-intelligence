@@ -34,3 +34,7 @@ GitHub Actions belge, biçim, tip, birim testi, derleme, geçici veri tabanı ve
 ## Katkı ve güvenlik
 
 Ekip üyeleri ilk oturumda [başlangıç rehberini](docs/START-HERE.md) kullanır. Küçük dallar, taslak PR ve ekip incelemesi için [katkı rehberi](CONTRIBUTING.md) geçerlidir. Güvenlik bildirimleri için [güvenlik politikası](SECURITY.md) izlenir.
+
+## Lisans
+
+Kaynak kod ve belgeler [MIT Lisansı](LICENSE) ile sunulur. Üçüncü taraf bileşenler kendi lisanslarına tabidir.
